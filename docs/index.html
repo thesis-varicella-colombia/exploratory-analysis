@@ -2712,7 +2712,7 @@
             de incidencia (SIR)</strong>, por sus siglas en inglés. Este cociente expresa cuántas veces
             las notificaciones observadas equivalen a las esperadas según la referencia por edad.</p>
 
-        <div class="formula">
+        <div class="formula" id="sir-spec">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
                   aria-label="Casos esperados igual a la suma de población por grupo de edad multiplicada por tasa nacional del grupo; SIR igual a casos observados divididos por esperados">
                 <msub><mi>SIR</mi><mrow><mi>m</mi><mo>,</mo><mi>p</mi></mrow></msub><mo>=</mo>
@@ -2740,7 +2740,7 @@
             notificaciones esperadas (SIR ≥ 1) y si su cobertura administrativa alcanza el corte seleccionado
             (<em>p</em><sub>c</sub>). El cruce produce cuatro grupos que pueden explorarse con los mismos
             controles de período, dosis y corte en la matriz, el diagrama y el mapa.</p>
-        <p>La <a href="https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/vaccine_coverage/README.md">fuente PAI procesada</a>
+        <p id="cover-vacc-lag">La <a href="https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/vaccine_coverage/README.md">fuente PAI procesada</a>
             etiqueta cada cobertura con el año de la hoja original <strong>más uno</strong>.
             Así, el dato etiquetado 2022 corresponde a dosis registradas en 2021 y se cruza con el
             SIR del período que contiene 2022. No se aplica un segundo rezago. Para 2015–2019 solo
