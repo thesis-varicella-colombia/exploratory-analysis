@@ -29,6 +29,8 @@ Los cinco insumos locales se copiaron de [`data-processing`](https://github.com/
 
 El [README de datos](data/README.md) registra las rutas de origen, las sumas SHA-256 y el uso de cada insumo. La [ficha técnica de los tres Parquet](data/INTEGRATED_DATASETS.md) documenta sus 141 columnas y las diferencias entre variantes. El conjunto integrado también incorpora [cobertura de vacunación](https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/vaccine_coverage/README.md) y [variables climáticas](https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/climate/README.md).
 
+El [análisis climático semanal](scripts/analyze_climate_lags.py) compara CHIRPS con ERA5 y relaciona anomalías climáticas con notificaciones a rezagos de 0–4 semanas, por departamento y piso térmico, con referencia común 2008–2019. La temperatura se evalúa dentro de pisos y departamentos, sin agregado nacional. La [segunda etapa](scripts/analyze_climate_robustness.py) añade sensibilidad de referencia y tendencia, diagnósticos de autocorrelación y comprobación temporal retrospectiva con ajuste hasta 2019 y evaluación 2022–2025. Los [resultados interactivos](docs/index.html#climate-lags-title), CSV y parámetros están en `docs/data_processed/`; el alcance y la regeneración se explican en [data/README.md](data/README.md).
+
 ## Alcance de los datos
 
 Cada fila corresponde a una entidad DIVIPOLA de **residencia** y una combinación de año y semana epidemiológicos calculados desde **`FEC_NOT`**. La entidad puede ser un municipio, un área no municipalizada o San Andrés (`Isla`). Solo aparecen combinaciones con al menos una notificación: una semana ausente no equivale automáticamente a cero casos.

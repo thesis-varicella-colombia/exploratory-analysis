@@ -1,0 +1,55 @@
+{
+  "main_reference": "common_2008_2019",
+  "reference_years": [
+    2008,
+    2019
+  ],
+  "minimum_reference_years": 8,
+  "sensitivity_reference_years": [
+    2008,
+    2014
+  ],
+  "sensitivity_minimum_years": 5,
+  "schemes": [
+    "common_2008_2019",
+    "common_2008_2019_detrended",
+    "common_2008_2014",
+    "period_reference"
+  ],
+  "training_years": [
+    2008,
+    2019
+  ],
+  "rolling_cv_years": [
+    2015,
+    2019
+  ],
+  "assessment_years": [
+    2022,
+    2025
+  ],
+  "excluded_validation_years": [
+    2020,
+    2021
+  ],
+  "assessment_kind": "retrospective_conditional_not_prospective_or_causal",
+  "lag_selection": "minimum_pooled_rolling_origin_mse_2015_2019_minimum_3_folds",
+  "benchmark": "seasonal_reference_plus_linear_trend_vs_same_plus_one_observed_climate_variable",
+  "bootstrap_blocks_weeks": [
+    4,
+    13,
+    26
+  ],
+  "bootstrap_repetitions": 400,
+  "acf_lags": [
+    1,
+    4,
+    13,
+    52
+  ],
+  "acf_method": "unadjusted_calendar_covariance_over_variance_no_missing_compression",
+  "estimated_assessments": 160,
+  "positive_mse_gain": 53,
+  "nominal_gain_interval_above_zero_block13": 33,
+  "causal_effect": false
+}

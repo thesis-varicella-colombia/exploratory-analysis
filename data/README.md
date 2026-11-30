@@ -29,6 +29,110 @@ Los Parquet integrados contienen además columnas de [cobertura municipal de vac
 .venv/bin/python scripts/generate_climate_map.py --source-root ../data-processing/data/processed
 ```
 
+## Comparación climática y rezagos semanales
+
+`scripts/analyze_climate_lags.py` lee los Parquet climáticos semanales completos de
+`data-processing/data/processed`, no únicamente las semanas con casos del Parquet
+integrado. Para regenerar los CSV publicados:
+
+```bash
+.venv/bin/python scripts/analyze_climate_lags.py --source-root ../data-processing/data/processed
+```
+
+El script exige ≥95 % de cobertura de área y días por municipio y variable.
+Compara CHIRPS y ERA5 en las mismas semanas municipales (cobertura, diferencia
+ERA5 − CHIRPS, diferencia absoluta y correlaciones). CHIRPS es la precipitación
+principal por cobertura y por ser una estimación satelital independiente de ERA5;
+ERA5 es sensibilidad. La humedad específica ERA5 es la variable de humedad
+principal; la humedad relativa ERA5 es sensibilidad, no otra fuente independiente.
+La temperatura media semanal ERA5 (°C) define pisos térmicos a partir del promedio
+municipal de 2015–2019, con al menos 208 de 260 semanas válidas: frío &lt;18 °C,
+templado 18–24 °C (incluidos los límites) y cálido &gt;24 °C. Sus rezagos se
+evalúan dentro de cada piso y departamento, no en el agregado nacional.
+
+Las notificaciones se unen al calendario climático completo de 2008–2025; una
+semana municipal sin fila de notificación se cuenta como cero únicamente si hay
+notificaciones en algún municipio del país durante esa semana. La disponibilidad
+nacional se determina antes de filtrar por cobertura climática o población.
+Las semanas nacionales sin observaciones, como 2008-S52, conservan casos, tasa y
+anomalía de notificaciones ausentes; la suma regional no los convierte en cero.
+El campo `notification_week_observed` identifica esta disponibilidad en el CSV
+regional. Los valores climáticos observados se mantienen para la comparación de
+fuentes y las exposiciones rezagadas. Se agrega por
+departamento, Colombia y piso térmico, con clima ponderado por población
+municipal y un mínimo de 90 % de cobertura poblacional semanal.
+
+La vista principal aplica una referencia estacional fija de **2008–2019** a todos
+los períodos: para cada región y semana epidemiológica se calcula la media del
+clima y de `log(1 + tasa semanal por 100.000)`, con al menos ocho años válidos por
+variable. Los datos de 2020–2025 no intervienen en ese perfil. Se calculan Pearson
+y Spearman para clima en `t − k` frente a notificaciones en `t`, con rezagos de
+0–4 semanas y emparejamiento por fecha exacta. Se excluyen las semanas 53 y se
+exigen 30 parejas para estimar un coeficiente. El cambio de referencia no elimina
+las tendencias ni identifica efectos de clima, vacunación o vigilancia.
+
+`analyze_climate_lags.py` invoca además
+[`analyze_climate_robustness.py`](../scripts/analyze_climate_robustness.py).
+Para repetir esta segunda etapa desde el panel regional ya extraído:
+
+```bash
+.venv/bin/python scripts/analyze_climate_robustness.py
+```
+
+El selector de sensibilidad compara cuatro tratamientos: referencia común
+2008–2019; la misma retirando una tendencia lineal por región, período y variable;
+referencia común prevacunal 2008–2014 (mínimo cinco años válidos); y la referencia
+anterior calculada dentro de cada período. Esta última se conserva para comparar,
+no como evidencia independiente de estabilidad: con dos años de referencia,
+las anomalías de 2020 y 2021 son opuestas y sus correlaciones anuales a rezago cero
+coinciden por construcción. El detrendido por período usa todo el período y es
+una sensibilidad descriptiva, no la evaluación temporal reservada.
+
+Los resultados principales son `climate_weekly_regions.csv`,
+`climate_lag_correlations.csv` y `climate_lag_correlations_annual.csv`. En el archivo
+anual, `baseline_period` identifica la referencia fija y `outcome_period` el período
+de las semanas de notificación. Los archivos `climate_lag_sensitivity.csv` y
+`climate_lag_sensitivity_annual.csv` añaden la columna `reference` para los cuatro
+tratamientos. `climate_seasonal_reference.csv` conserva medias y número de años
+válidos por semana y variable. Las fuentes y pisos térmicos siguen en
+`climate_source_comparison.csv` y `climate_thermal_floors.csv`.
+
+`climate_temporal_diagnostics.csv` publica pendientes por año y ACF a 1, 4, 13 y
+52 semanas de las anomalías comunes, antes y después del detrendido lineal. La
+ACF usa la covarianza no ajustada dividida por la varianza: los pares se buscan
+por diferencia exacta de fechas, conservando huecos, y la media/varianza usan las
+observaciones válidas del período. No es simplemente el Pearson entre dos series
+recortadas ni se publican p-valores que supongan semanas independientes.
+
+`climate_temporal_validation.csv` separa el ajuste de la evaluación. Por variable
+y territorio, se elige el rezago de 0–4 por el menor ECM agrupado en orígenes
+móviles 2015–2019, con al menos tres años evaluables: cada referencia y ajuste de
+un año usa solo 2008 hasta el año anterior. Todos los rezagos se comparan sobre
+las mismas fechas evaluables. Se fija después el perfil y los coeficientes con
+2008–2019 y se evalúa 2022–2025, excluyendo 2020–2021 del ajuste y de la puntuación.
+El modelo de referencia combina estacionalidad fija y tendencia lineal; el
+alternativo añade una variable climática observada. Se conservan RMSE en escala
+log(1 + tasa), Pearson de las anomalías y ganancia relativa de ECM, junto con
+los coeficientes ajustados. La comparación usa las mismas parejas para ambos
+modelos; un cambio de correlación no sustituye la comparación de errores.
+
+Los intervalos nominales de la ganancia usan 400 remuestreos de bloques pareados
+de 4, 13 y 26 semanas consecutivas, con semillas reproducibles. No unen semanas
+separadas por huecos o por una semana 53 excluida. No incorporan incertidumbre
+del ajuste o selección del rezago ni corrección por comparaciones múltiples;
+ninguna longitud de bloque garantiza cubrir toda la dependencia temporal.
+
+Esta es una **comprobación retrospectiva condicional con clima observado**, sobre
+años que el proyecto ya había explorado. No es una validación prospectiva
+independiente, pronóstico operativo ni efecto causal ajustado. Un referente lineal
+puede fallar ante cambios de etapa; las variables climáticas se evalúan por
+separado y no se controla toda la confusión. Los parámetros, particiones y
+recuentos están en `climate_robustness_metadata.json`.
+
+Definiciones de ACF y separación temporal consultadas:
+[documentación de statsmodels](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.acf.html)
+y [Hyndman y Athanasopoulos, evaluación temporal](https://otexts.com/fpp3/tscv.html).
+
 Al generar el extracto climático el 26 de octubre de 2026, la copia local de
 `data-processing` tenía `HEAD` en `9f3c872d250eff5b196a935e11fe7524d34b0ef0`.
 Ese commit no identifica por sí solo los Parquet climáticos; el SHA-256 del
