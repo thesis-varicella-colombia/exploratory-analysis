@@ -1,0 +1,28 @@
+{
+  "coverage": "administrative percentages capped at 100 per year before arithmetic mean; finite nonnegative complete years; never dose/reference-population ratio",
+  "cutoffs": [
+    80.0,
+    90.0,
+    92.9,
+    95.0
+  ],
+  "reference": 92.9,
+  "reference_source": {
+    "formula": "100 * (1 - 1 / R0) / epsilon",
+    "R0_proxy": 6.8636,
+    "epsilon_assumed": 0.92,
+    "unrounded_percent": 92.85911563712285,
+    "rounding": "one decimal percentage point; use 92.9 for classification",
+    "documentation": "docs/data_processed/varicela_grupo_edad/README_r0_individual_age.md"
+  },
+  "precision": "shared eight-decimal percentage comparisons",
+  "eligibility": "same municipality-period-dose set across all cutoffs; complete finite nonnegative annual values capped at 100%, finite SIR",
+  "sir": "age-adjusted SIR with reference specific to period, threshold SIR>=1",
+  "lisa": "existing eight-neighbor local Moran; nominal and BH-adjusted flags retained, not recalculated per cutoff",
+  "continuous": "Spearman of administrative coverage and SIR among all eligible entities, unchanged by cutoff",
+  "group_comparison": "n/N and percentages of SIR>=1 within each coverage side, not causal risk ratios",
+  "context": "recent booster only, same annual measures and summary functions as original follow-up; groups and annual low-coverage flags reclassified per cutoff",
+  "climate": "municipal means with at least three years of sufficient climate, same missingness criteria as existing follow-up",
+  "limits": "illustrative scenarios, overlapping groups and dependent outcomes; no choice of cutoff from statistical significance, no independent validation or causal effects",
+  "preserved": "sensitivity does not modify the main 92.9% groups or follow-up datasets"
+}

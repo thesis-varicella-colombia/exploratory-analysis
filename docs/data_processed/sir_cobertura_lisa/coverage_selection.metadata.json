@@ -1,0 +1,20 @@
+{
+  "selection_source": "age_standardized_sir_coverage_periods.csv",
+  "summary_universe": "1102 municipalities of the age-standardized SIR panel, not all Colombian territorial entities",
+  "groups": "mutually exclusive; complete usable coverage with finite SIR split into unmodified and annually capped; invalid/missing excluded",
+  "person_years": "sum of annual populations over each period, not distinct individuals",
+  "notifications": "all-age notifications in that same panel and period",
+  "comparisons": "percentages use the same total panel denominator; not surveillance completeness or national representativeness",
+  "covariate_source": "original PAI percentages with shared geographic harmonization; analysis year retained, never shifted again",
+  "covariate_population": "same complete 1102 municipalities, 2008-2025; annual covariates for joining to the weekly response, not a change of model time scale",
+  "model_policy": {
+    "join": "left, many-to-one on normalized code and existing analysis year; preserve all case/population records",
+    "recorded_value": "retain administrative percentage in a separate auditable column",
+    "usable_value": "finite nonnegative annual percentages capped at 100 before analysis; recorded values preserved; missing, negative and nonfinite values remain missing",
+    "municipality_retention": "one invalid coverage year does not remove other valid years or the municipality from the count panel",
+    "structural_missingness": "source starts 2016; pre-2019 missing boosters marked separately; no automatic zero before source years",
+    "future_fit": "models using coverage require explicit missing-covariate handling fitted within training data and reporting of exclusions; compare to a no-coverage reference on a common evaluation set",
+    "pending": "no imputation, measurement-error model, regression fit, or change of original datasets implemented"
+  },
+  "limits": "selection by recorded administrative coverage is not random; valid coverage does not imply valid incidence or sufficient surveillance"
+}

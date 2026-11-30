@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+class Element{constructor(value=''){this.value=value;this.children=[];this.textContent='';this.listeners={};}append(...x){this.children.push(...x);}replaceChildren(){this.children=[];}addEventListener(name,fn){this.listeners[name]=fn;}}
+const ids=['comparable-incidence-table','comparable-incidence-status','spatial-sensitivity-table','seasonal-sensitivity-table','rt-information-table','rt-information-width','rt-information-status'];
+const nodes=Object.fromEntries(ids.map(x=>['#'+x,new Element(x==='rt-information-width'?'1':'')]));
+const context=vm.createContext({Intl,console,document:{querySelector:id=>nodes[id],createElement:()=>new Element(),addEventListener(){}}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs/comparability.js'),'utf8'),context);
+const row={code:'05001',name:'MEDELLÍN',horizon:'2008-2014',cases:0,crude_all_age:0,adjusted_pre_weights:0,difference_from_pre:0,ratio_to_pre:null,adjusted_2025_weights:0,unknown_age_pct:null};
+context.renderComparable([row],'05001');assert.equal(nodes['#comparable-incidence-table'].children.length,1);
+assert.equal(nodes['#comparable-incidence-table'].children[0].children[5].textContent,'No calculable');
+assert.equal(nodes['#comparable-incidence-table'].children[0].children[3].textContent,'0,00');
+context.renderComparable([row],'050');assert.equal(nodes['#comparable-incidence-table'].children.length,0);
+context.renderSpatialSensitivity([{period:'2022-2025',neighbors:8,global_i:.17,p_positive:.0001,hh_nominal:1,hh_fdr:0,hh_jaccard_fdr:null,hh_added_fdr:0,hh_removed_fdr:0}],'2022-2025');
+assert.equal(nodes['#spatial-sensitivity-table'].children[0].children[5].textContent,'Sin HH ajustados en ambas vecindades');
+context.renderSeasonalSensitivity([{horizon:'2025',width:5,departments:32,median_peak_shift:0,p90_peak_shift:0,departments_shift_over_4:0}],'2025');
+assert.equal(nodes['#seasonal-sensitivity-table'].children[0].children.length,5);
+assert.equal(nodes['#seasonal-sensitivity-table'].children[0].children[4].textContent,'0');
+const national=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/data_processed/numero_reproductivo/rt_information/national.json'),'utf8'));
+context.rtTestData=national;vm.runInContext('rtInformationData=rtTestData;',context);context.renderRtInformation();
+assert.equal(nodes['#rt-information-table'].children.length,8);
+assert(nodes['#rt-information-table'].children[0].children[7].textContent.includes('días'));
+assert.equal(context.comparisonValue(null),'No calculable');
+console.log('Comparable rates, zero/missing values, empty HH overlap, seasonal peak shifts and original-daily Rt tables verified.');

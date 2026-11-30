@@ -9,8 +9,6 @@ El script lee los CSV locales de microdatos de varicela individual del evento
 831 de Sivigila, documentados en [`data/sivigila/README.md`](../../../data/sivigila/README.md).
 Los microdatos individuales no se publican en este directorio; el archivo
 derivado contiene solo agregados nacionales por año epidemiológico.
-Si los CSV locales están fuera de este checkout, la ruta se indica con la
-variable `SIVIGILA_CSV_DIR` al ejecutar el script.
 
 ## Selección y conversión de edad
 

@@ -56,12 +56,12 @@ modal.addEventListener("close", () => {
   modalTooltip.replaceChildren();
 });
 
-function showModalTooltip(handler, event, item, value) {
+function showChartTooltip(tooltip, event, value) {
   if (value == null || value === "") {
-    modalTooltip.hidden = true;
+    tooltip.hidden = true;
     return;
   }
-  modalTooltip.replaceChildren();
+  tooltip.replaceChildren();
   if (typeof value === "object" && !Array.isArray(value)) {
     const list = document.createElement("dl");
     for (const [label, content] of Object.entries(value)) {
@@ -71,14 +71,18 @@ function showModalTooltip(handler, event, item, value) {
       detail.textContent = String(content);
       list.append(name, detail);
     }
-    modalTooltip.append(list);
+    tooltip.append(list);
   } else {
-    modalTooltip.textContent = String(value);
+    tooltip.textContent = String(value);
   }
-  modalTooltip.hidden = false;
-  const bounds = modalTooltip.getBoundingClientRect();
-  modalTooltip.style.left = `${Math.max(8, Math.min(event.clientX + 12, window.innerWidth - bounds.width - 8))}px`;
-  modalTooltip.style.top = `${Math.max(8, Math.min(event.clientY + 12, window.innerHeight - bounds.height - 8))}px`;
+  tooltip.hidden = false;
+  const bounds = tooltip.getBoundingClientRect();
+  tooltip.style.left = `${Math.max(8, Math.min(event.clientX + 12, window.innerWidth - bounds.width - 8))}px`;
+  tooltip.style.top = `${Math.max(8, Math.min(event.clientY + 12, window.innerHeight - bounds.height - 8))}px`;
+}
+
+function showModalTooltip(handler, event, item, value) {
+  showChartTooltip(modalTooltip, event, value);
 }
 
 async function visibleChartPng(view, chart, zoom) {
@@ -202,7 +206,10 @@ async function openChartModal(title, description, spec) {
   modalChart.textContent = "Cargando gráfico…";
   modal.showModal();
   try {
-    const modalSpec = { ...spec, width: CHART_WIDTH };
+    const nativeVega = spec.$schema?.includes("/schema/vega/");
+    const modalSpec = nativeVega
+      ? { ...spec, width: Math.max(650, modalChart.clientWidth - 32), height: Math.max(450, Math.min(650, window.innerHeight * .65)) }
+      : { ...spec, width: CHART_WIDTH };
     const result = await vegaEmbed(modalChart, modalSpec, { ...EMBED_OPTIONS, tooltip: showModalTooltip });
     if (!modal.open) {
       result.view.finalize();
@@ -1482,15 +1489,26 @@ function infantProtectionSpec(rows) {
 }
 
 async function loadAgeCharts() {
-  const chartIds = ["#chart-annual-age-population", "#chart-age-cases", "#chart-age-rates", "#chart-age-shift", "#chart-age-shift-ratio", "#chart-infant-protection"];
+  const chartIds = ["#chart-annual-age-population", "#chart-age-cases", "#chart-age-rates", "#chart-age-shift", "#chart-age-shift-ratio", "#chart-r0-threshold", "#chart-infant-protection"];
   try {
-    const response = await fetch(AGE_DATA_URL);
+    const [response, r0Response] = await Promise.all([fetch(AGE_DATA_URL), fetch(R0_AGE_DATA_URL)]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!r0Response.ok) throw new Error(`HTTP ${r0Response.status}`);
     const rows = parseAgeCsv(await response.text());
+    const individualAges = parseR0AgeCsv(await r0Response.text());
     if (rows.length !== 114 || rows.some((row) => !row.age_label) || rows[0].year !== 2007 || rows.at(-1).year !== 2025) {
       throw new Error("The age-group series is incomplete");
     }
+    for (const row of individualAges) {
+      const sameYear = rows.filter((item) => item.year === row.year);
+      if (sameYear.reduce((sum, item) => sum + (item.age_group === "unknown" ? 0 : item.notifications), 0) !== row.knownCases ||
+          sameYear.find((item) => item.age_group === "unknown")?.notifications !== row.unknownCases) {
+        throw new Error(`Individual/grouped age totals differ in ${row.year}`);
+      }
+    }
     const ratioRows = ageShiftRatioRows(rows);
+    const r0Summary = ageR0Proxy(individualAges);
+    fillAgeR0Proxy(r0Summary);
     const unknown = rows.filter((row) => row.age_group === "unknown")
       .reduce((total, row) => total + row.notifications, 0);
     document.querySelector("#age-unknown-note").textContent =
@@ -1505,7 +1523,8 @@ async function loadAgeCharts() {
         field: "notification_rate_per_100k", title: "Incidencia notificada por grupo de edad" }),
       renderChart(chartIds[3], "Composición etaria de las notificaciones", ageShiftSpec(rows)),
       renderChart(chartIds[4], "Razón de incidencias 15–49 / 1–4", ageShiftRatioSpec(ratioRows)),
-      renderChart(chartIds[5], "Incidencia en menores de 1 año y de 1–4 años", infantProtectionSpec(rows)),
+      renderChart(chartIds[5], "Cobertura crítica del escenario R₀", ageR0ThresholdSpec(r0Summary)),
+      renderChart(chartIds[6], "Incidencia en menores de 1 año y de 1–4 años", infantProtectionSpec(rows)),
     ]);
   } catch (error) {
     showError(error);
@@ -1516,22 +1535,6 @@ async function loadAgeCharts() {
       const chart = document.querySelector(id);
       if (!chart.querySelector("svg")) chart.textContent = `No se pudieron cargar los gráficos por edad: ${error.message}`;
     }
-    console.error(error);
-  }
-}
-
-async function loadR0Chart() {
-  const chart = document.querySelector("#chart-r0-threshold");
-  if (!chart) return;
-  try {
-    const response = await fetch(R0_AGE_DATA_URL);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const summary = ageR0Proxy(parseR0AgeCsv(await response.text()));
-    fillAgeR0Proxy(summary);
-    if (typeof vegaEmbed !== "function") throw new Error("Vega-Lite could not be loaded");
-    await renderChart("#chart-r0-threshold", "Cobertura crítica del escenario R₀", ageR0ThresholdSpec(summary));
-  } catch (error) {
-    chart.textContent = `No se pudo cargar el escenario R₀: ${error.message}`;
     console.error(error);
   }
 }
@@ -1646,5 +1649,4 @@ async function main() {
 main();
 loadWeeklyCharts();
 loadAgeCharts();
-loadR0Chart();
 loadLatitudeHeatmap();

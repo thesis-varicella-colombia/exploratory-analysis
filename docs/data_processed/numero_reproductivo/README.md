@@ -162,7 +162,9 @@ $$
 
 Aquí $\alpha$ es la **forma** y $\beta$ la **tasa** de la Gamma; la escala es
 $1/\beta$. Son **hiperparámetros conocidos y fijados antes del análisis**,
-sin una distribución previa propia en este modelo. Los scripts usan $\alpha=1$
+sin una distribución previa propia en este modelo. Se llaman hiperparámetros
+porque describen la distribución del parámetro $R_t$, en lugar de ser valores
+de $R_t$ o conteos observados. Los scripts usan $\alpha=1$
 y $\beta=0{,}2$; por tanto, la escala previa es 5. Con esta parametrización:
 
 $$
@@ -171,9 +173,33 @@ $$
 \mathrm{Var}(R_t)=\frac{\alpha}{\beta^2}.
 $$
 
-La previa expresa incertidumbre sobre Rₜ antes de incorporar los conteos de la
-ventana. No describe diferencias de contagios entre personas. Con los valores
-fijados, su media es 5, su varianza es 25 y su desviación estándar es 5.
+La interpretación en términos de los datos se entiende al actualizar la
+estimación: la media posterior es el total de casos de la ventana más $\alpha$,
+dividido por la infectividad acumulada de la ventana más $\beta$. Así,
+**$\alpha$ aporta un equivalente previo de casos al numerador y $\beta$ aporta
+un equivalente previo de infectividad al denominador**. Son aportes del modelo,
+no casos adicionales registrados en Sivigila ni personas infecciosas observadas.
+La infectividad se calcula ponderando los casos anteriores con los pesos del
+intervalo serial, como se explicó arriba.
+
+Con $\alpha=1$ y $\beta=0{,}2$, la previa aporta el equivalente de un caso y
+0,2 unidades de infectividad. Su cociente, $\alpha/\beta=5$, representa la
+**media previa del número de casos secundarios por caso**, antes de incorporar
+la información de la ventana. No es un promedio calculado con los registros
+colombianos ni implica que cada persona contagie a cinco personas. La varianza
+previa, $\alpha/\beta^2=25$, expresa cuánta incertidumbre se asigna a ese valor
+de Rₜ; **no mide la variación real de contagios entre personas ni las
+diferencias de transmisión entre municipios**.
+
+El peso de estos aportes depende de cuánta información contenga la ventana.
+Por ejemplo, con 100 casos y una infectividad acumulada de 100, la media
+posterior es $101/100{,}2\approx1{,}008$, cercana al cociente observado de 1.
+Con un caso y una unidad de infectividad, es $2/1{,}2\approx1{,}67$: la previa
+tiene más influencia. A diferencia de un modelo empírico que estima la tasa
+típica y la variación entre municipios a partir de los datos, aquí los
+hiperparámetros se fijan de antemano y representan supuestos sobre Rₜ antes de
+analizar cada ventana.
+
 Es una previa relativamente vaga, elegida siguiendo la
 [configuración predeterminada de EpiEstim](https://github.com/mrc-ide/EpiEstim/blob/master/R/make_config.R#L291-L292).
 Su amplitud busca limitar su influencia y permitir que la verosimilitud Poisson,

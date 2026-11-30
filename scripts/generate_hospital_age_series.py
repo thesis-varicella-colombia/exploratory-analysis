@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 
+ALIASES = {"27086": "27493", "94663": "94343", "88000": "88001"}
 AGE_GROUPS = {
     "under_1": ("casos_menor_1", "poblacion_menor_1"),
     "1_4": ("casos_1_4", "poblacion_1_4"),
@@ -10,6 +11,18 @@ AGE_GROUPS = {
     "50_plus": ("casos_50_mas", "poblacion_50_mas"),
     "unknown": ("casos_edad_desconocida", None),
 }
+
+def epidemiological_year(dates):
+    """Week one starts on the Sunday of the week containing January 4."""
+    calendar_year = dates.dt.year
+    first = pd.to_datetime(calendar_year.astype(str) + "-01-04")
+    first -= pd.to_timedelta((first.dt.weekday + 1) % 7, unit="D")
+    following = pd.to_datetime((calendar_year + 1).astype(str) + "-01-04")
+    following -= pd.to_timedelta((following.dt.weekday + 1) % 7, unit="D")
+    return calendar_year.where(dates.ge(first), calendar_year - 1).where(
+        dates.lt(following), calendar_year + 1
+    ).astype("int64")
+
 
 def age_group(age, unit):
     """Match the age-unit conversion of calculate_weekly_sivigila.py."""
