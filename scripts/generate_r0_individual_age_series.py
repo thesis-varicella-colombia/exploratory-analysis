@@ -1,23 +1,21 @@
 """Summarize individual notification ages for the illustrative R0 scenario.
 
-Run with python scripts/generate_r0_individual_age_series.py.
-Set SIVIGILA_CSV_DIR when the local source files are stored outside this checkout.
+Run with .venv/bin/python scripts/generate_r0_individual_age_series.py.
 The source CSVs are local microdata and are never copied to the website.
 """
 
 import csv
-import os
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from generate_hospital_age_series import age_group
+from generate_hospital_age_series import ALIASES, age_group, epidemiological_year
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = Path(os.environ.get("SIVIGILA_CSV_DIR", ROOT / "data/sivigila/csv"))
+RAW = ROOT / "data/sivigila/csv"
 DIVIPOLA = ROOT / "data/sivigila/DIVIPOLA-_Códigos_municipios_20261007.csv"
 GROUPED = ROOT / "docs/data_processed/varicela_grupo_edad/age_group_series_2007_2025.csv"
 OUTPUT = ROOT / "docs/data_processed/varicela_grupo_edad/r0_individual_age_2008_2025.csv"
@@ -27,19 +25,6 @@ COLUMNS = ["ANO", "COD_EVE", "COD_DPTO_R", "COD_MUN_R", "AJUSTE",
            "FEC_NOT", "EDAD", "UNI_MED"]
 AGE_DIVISORS = {1: 1, 2: 12, 3: 365.25, 4: 365.25 * 24,
                 5: 365.25 * 24 * 60}
-ALIASES = {"27086": "27493", "94663": "94343", "88000": "88001"}
-
-
-def epidemiological_year(dates):
-    """Week one starts on the Sunday of the week containing January 4."""
-    calendar_year = dates.dt.year
-    first = pd.to_datetime(calendar_year.astype(str) + "-01-04")
-    first -= pd.to_timedelta((first.dt.weekday + 1) % 7, unit="D")
-    following = pd.to_datetime((calendar_year + 1).astype(str) + "-01-04")
-    following -= pd.to_timedelta((following.dt.weekday + 1) % 7, unit="D")
-    return calendar_year.where(dates.ge(first), calendar_year - 1).where(
-        dates.lt(following), calendar_year + 1
-    ).astype("int64")
 
 
 def read_grouped_counts():
