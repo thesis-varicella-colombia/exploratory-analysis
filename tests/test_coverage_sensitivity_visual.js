@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+class Element{constructor(){this.children=[];this.textContent='';}append(...children){this.children.push(...children);}replaceChildren(){this.children=[];}}
+const nodes=Object.fromEntries(['coverage-threshold-table','coverage-threshold-status','coverage-threshold-context-table'].map(id=>['#'+id,new Element()]));
+const csv=text=>{const [head,...lines]=text.trim().split(/\r?\n/);const fields=head.split(',');return lines.map(line=>Object.fromEntries(line.split(',').map((value,i)=>[fields[i],value])));};
+const context=vm.createContext({Intl,console,vega:{read:csv},document:{querySelector:id=>nodes[id],createElement:()=>new Element(),addEventListener(){}}});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../docs/coverage_sensitivity.js'),'utf8'),context);
+const base=path.join(__dirname,'../docs/data_processed/sir_cobertura_lisa');
+const rows=context.parseCoverageSensitivity(fs.readFileSync(path.join(base,'coverage_threshold_sensitivity.csv'),'utf8'));
+const groups=csv(fs.readFileSync(path.join(base,'coverage_threshold_context_2022_2025.csv'),'utf8')).map(row=>{for(const key of Object.keys(row))if(key!=='group')row[key]=row[key]===''?null:Number(row[key]);return row;});
+context.renderCoverageSensitivity(rows,groups);
+const table=nodes['#coverage-threshold-table'];assert.equal(table.children.length,4);
+assert(table.children.every(tr=>tr.children.length===5));
+assert.deepEqual(table.children.map(tr=>tr.children[3].textContent),['5','42','63','68']);
+assert.deepEqual(table.children.map(tr=>tr.children[4].textContent),['0','0','0','0']);
+assert(table.children[2].children[1].textContent.includes('267 / 854 (31,3 %)'));
+assert(nodes['#coverage-threshold-status'].textContent.includes('1.102 municipios'));assert(nodes['#coverage-threshold-status'].textContent.includes('+0,190'));
+assert.equal(nodes['#coverage-threshold-context-table'].children.length,4);
+assert.equal(nodes['#coverage-threshold-context-table'].children[1].children[5].textContent,'11,8 / 12,3');
+assert.equal(nodes['#coverage-threshold-context-table'].children[2].children[5].textContent,'10,5 / 11,3');
+const altered=rows.map(row=>({...row}));altered.find(row=>row.period==='2022-2025'&&row.dose==='booster').eligible=10;
+assert.throws(()=>context.renderCoverageSensitivity(altered,groups),/mismo universo/);
+assert.equal(context.coverageSensitivityNumber(null),'Sin dato');
+console.log('Administrative-cutoff sensitivity tables verified.');

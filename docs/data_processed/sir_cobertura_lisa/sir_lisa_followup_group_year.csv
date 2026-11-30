@@ -1,0 +1,17 @@
+year,group,municipalities,annual_sir_ge_1,annual_coverage_low,annual_joint,median_annual_sir,climate_complete
+2022,candidate_without_hh,204,111,164,82,1.093043,197
+2022,high_coverage_high_sir,90,62,33,23,1.518176,89
+2022,other_valid,745,108,546,72,0.325399,724
+2022,triple_nominal,63,50,45,34,1.621627,62
+2023,candidate_without_hh,204,150,165,123,1.426435,197
+2023,high_coverage_high_sir,90,66,22,16,1.495820,89
+2023,other_valid,745,95,541,64,0.349066,724
+2023,triple_nominal,63,44,50,35,1.239383,62
+2024,candidate_without_hh,204,115,127,74,1.112864,197
+2024,high_coverage_high_sir,90,49,15,9,1.170147,89
+2024,other_valid,745,106,397,58,0.349791,724
+2024,triple_nominal,63,47,34,26,1.268136,62
+2025,candidate_without_hh,204,131,135,84,1.264670,197
+2025,high_coverage_high_sir,90,57,31,19,1.150657,89
+2025,other_valid,745,87,461,48,0.352562,724
+2025,triple_nominal,63,47,37,32,1.318855,62

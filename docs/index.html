@@ -93,7 +93,7 @@
 
         .toc ul {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: .6rem;
             margin: 1rem 0 0;
             padding: 0;
@@ -138,12 +138,6 @@
             font-size: 1.15rem;
         }
 
-        .phase-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-            gap: 1rem;
-        }
-
         .seasonal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
@@ -152,6 +146,66 @@
 
         .seasonal-grid > div {
             min-width: 0;
+        }
+
+        .severity-chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+            gap: 1rem;
+        }
+
+        .severity-chart-grid > div {
+            min-width: 0;
+        }
+
+        .severity-chart-grid .severity-count {
+            grid-column: 1 / -1;
+        }
+
+        .secondary-age-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: 1rem 0;
+            padding: .7rem;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .secondary-age-options legend {
+            padding: 0 .3rem;
+            font-weight: 700;
+        }
+
+        .secondary-age-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .35rem .55rem;
+            border-radius: .4rem;
+            background: #f3f7f9;
+            cursor: pointer;
+        }
+
+        .secondary-age-swatch {
+            display: inline-block;
+            width: .75rem;
+            height: .75rem;
+            border-radius: 50%;
+            flex: none;
+        }
+
+        .coverage-incidence-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem 1rem;
+            margin: .75rem 0;
+        }
+
+        .coverage-incidence-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
         }
 
         .component-title {
@@ -393,6 +447,10 @@
             color: #425c68;
         }
 
+        .legend li[hidden] {
+            display: none;
+        }
+
         .legend li {
             display: flex;
             align-items: center;
@@ -441,6 +499,96 @@
         .table-scroll {
             overflow-x: auto;
             margin-top: .9rem;
+        }
+
+        .rt-priority-scroll {
+            max-height: 25rem;
+            overflow: auto;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .rt-priority-scroll table {
+            min-width: 70rem;
+        }
+
+        .rt-priority-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #ecf4f4;
+        }
+
+        .rt-priority-scroll:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        .rt-priority-sort {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            border: 0;
+            border-radius: .25rem;
+            padding: .2rem;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: inherit;
+            cursor: pointer;
+        }
+
+        .rt-priority-sort:hover {
+            background: #dcebe8;
+        }
+
+        .rt-priority-sort:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        .rt-priority-sort .sort-arrow {
+            flex-shrink: 0;
+            color: #176b68;
+        }
+
+        .municipal-priority-scroll {
+            max-height: 27rem;
+            overflow: auto;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .municipal-priority-scroll table {
+            min-width: 1150px;
+        }
+
+        .municipal-priority-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #e9f4f3;
+        }
+
+        .municipal-priority-scroll td:nth-child(8),
+        .municipal-priority-scroll td:nth-child(9) {
+            min-width: 15rem;
+            text-align: left;
+        }
+
+        .municipal-priority-scroll td:nth-child(5),
+        .municipal-priority-scroll td:nth-child(6),
+        .municipal-priority-scroll td:nth-child(7) {
+            text-align: left;
+            min-width: 11rem;
+        }
+
+        .municipal-priority-group-start > * {
+            border-top: 3px solid #176b68;
+        }
+
+        .municipal-priority-scroll strong {
+            display: block;
         }
 
         table {
@@ -512,6 +660,11 @@
             width: 100%;
         }
 
+        .data-specifications {
+            font-style: italic;
+            text-align: right;
+        }
+
         .age-note {
             margin-top: 1rem;
             color: #425c68;
@@ -563,7 +716,7 @@
             font-weight: 600;
         }
 
-        .weekly-filter select {
+        .weekly-filter select, .weekly-filter input {
             max-width: 100%;
             border: 1px solid #a9c5ca;
             border-radius: .5rem;
@@ -573,7 +726,53 @@
             font: inherit;
         }
 
-        .weekly-filter select:focus-visible {
+        .weekly-filter select:focus-visible, .weekly-filter input:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        #rt-filters {
+            min-width: 0;
+            margin: 1.2rem 0;
+            padding: 1rem;
+            border: 1px solid #d4e2e7;
+            border-radius: .65rem;
+        }
+
+        #rt-filters legend, .rt-filter-control label {
+            font-weight: 600;
+        }
+
+        .rt-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+            gap: 1rem;
+            margin-bottom: .8rem;
+        }
+
+        .rt-filter-control:not([hidden]) {
+            display: flex;
+            flex-direction: column;
+            gap: .35rem;
+            min-width: 0;
+        }
+
+        #rt-territory-control:not([hidden]) {
+            display: contents;
+        }
+
+        .rt-filter-control select {
+            width: 100%;
+            min-width: 0;
+            padding: .5rem .7rem;
+            border: 1px solid #a9c5ca;
+            border-radius: .5rem;
+            background: white;
+            color: #173042;
+            font: inherit;
+        }
+
+        .rt-filter-control select:focus-visible {
             outline: 3px solid #176b68;
             outline-offset: 2px;
         }
@@ -590,6 +789,7 @@
         }
 
         .spatial-controls select,
+        .spatial-controls input[type="number"],
         .spatial-combobox input {
             box-sizing: border-box;
             width: min(100%, 28rem);
@@ -602,6 +802,7 @@
         }
 
         .spatial-controls select:focus-visible,
+        .spatial-controls input[type="number"]:focus-visible,
         .spatial-combobox input:focus-visible {
             outline: 3px solid #176b68;
             outline-offset: 2px;
@@ -650,214 +851,6 @@
             border: 1px solid #dce6e8;
             border-radius: .5rem;
             z-index: 0;
-        }
-
-        .spatial-legend {
-            padding: .7rem .8rem;
-            border-radius: .4rem;
-            background: #fff;
-            box-shadow: 0 1px 8px #17304244;
-            color: #173042;
-            font: 12px/1.5 system-ui, sans-serif;
-        }
-
-        .spatial-legend strong {
-            display: block;
-            margin-bottom: .25rem;
-        }
-
-        .spatial-legend-swatch {
-            display: inline-block;
-            width: 1rem;
-            height: .75rem;
-            margin-right: .4rem;
-            border: 1px solid #526b74;
-            vertical-align: middle;
-        }
-
-        footer {
-            padding: 0 0 2rem;
-            color: #4b6470;
-            font-size: .9rem;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                padding: 2.6rem 0;
-            }
-
-            .toc ul {
-                grid-template-columns: 1fr;
-            }
-
-            .chart {
-                min-height: 320px;
-            }
-
-            .scroll-hint {
-                display: block;
-            }
-
-            .spatial-map {
-                height: 440px;
-            }
-        }
-        .climate-map-player button {
-            padding: .45rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-            cursor: pointer;
-        }
-        .climate-map-player {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: .65rem;
-        }
-        .climate-map-player input[type="range"] {
-            flex: 1 1 14rem;
-            accent-color: #176b68;
-        }
-        .climate-map-player select {
-            width: auto;
-            padding: .45rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-        }
-        .secondary-age-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            margin: 1rem 0;
-            padding: .7rem;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-        .secondary-age-options legend {
-            padding: 0 .3rem;
-            font-weight: 700;
-        }
-        .secondary-age-options label {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-            padding: .35rem .55rem;
-            border-radius: .4rem;
-            background: #f3f7f9;
-            cursor: pointer;
-        }
-        .secondary-age-swatch {
-            display: inline-block;
-            width: .75rem;
-            height: .75rem;
-            border-radius: 50%;
-            flex: none;
-        }
-        .data-specifications {
-            font-style: italic;
-            text-align: right;
-        }
-        .rt-priority-scroll {
-            max-height: 25rem;
-            overflow: auto;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-
-        .rt-priority-scroll table {
-            min-width: 70rem;
-        }
-
-        .rt-priority-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: #ecf4f4;
-        }
-
-        .rt-priority-scroll:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
-        }
-
-        .rt-priority-sort {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            border: 0;
-            border-radius: .25rem;
-            padding: .2rem;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            text-align: inherit;
-            cursor: pointer;
-        }
-
-        .rt-priority-sort:hover {
-            background: #dcebe8;
-        }
-
-        .rt-priority-sort:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
-        }
-
-        .rt-priority-sort .sort-arrow {
-            flex-shrink: 0;
-            color: #176b68;
-        }
-
-        #rt-filters {
-            min-width: 0;
-            margin: 1.2rem 0;
-            padding: 1rem;
-            border: 1px solid #d4e2e7;
-            border-radius: .65rem;
-        }
-
-        #rt-filters legend, .rt-filter-control label {
-            font-weight: 600;
-        }
-
-        .rt-filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-            gap: 1rem;
-            margin-bottom: .8rem;
-        }
-
-        .rt-filter-control:not([hidden]) {
-            display: flex;
-            flex-direction: column;
-            gap: .35rem;
-            min-width: 0;
-        }
-
-        #rt-territory-control:not([hidden]) {
-            display: contents;
-        }
-
-        .rt-filter-control select {
-            width: 100%;
-            min-width: 0;
-            padding: .5rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-        }
-
-        .rt-filter-control select:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
         }
 
         .climate-map-controls {
@@ -995,6 +988,12 @@
             transition: fill .3s ease;
         }
 
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+            gap: 1rem;
+        }
+
         .phase-map-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1010,6 +1009,31 @@
 
         .phase-map {
             height: 400px;
+        }
+
+        .anomaly-chart {
+            min-height: 430px;
+        }
+
+        .anomaly-map {
+            height: 510px;
+        }
+
+        .anomaly-lisa-map {
+            height: 520px;
+        }
+
+        .anomaly-toggle {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            margin: 1rem 0 .4rem;
+            font-weight: 600;
+        }
+
+        .anomaly-toggle input {
+            width: 1.1rem;
+            height: 1.1rem;
         }
 
         .lisa-swatch {
@@ -1034,71 +1058,60 @@
             align-items: center;
         }
 
-        @media (max-width: 700px) {
-            .phase-map-grid { grid-template-columns: 1fr; }
-            .phase-map-year-card { max-width: none; }
+        .spatial-legend {
+            padding: .7rem .8rem;
+            border-radius: .4rem;
+            background: #fff;
+            box-shadow: 0 1px 8px #17304244;
+            color: #173042;
+            font: 12px/1.5 system-ui, sans-serif;
         }
 
-        .coverage-incidence-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .6rem 1rem;
-            margin: .75rem 0;
-        }
-
-        .coverage-incidence-legend span {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-        }
-
-        .municipal-priority-scroll {
-            max-height: 27rem;
-            overflow: auto;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-
-        .municipal-priority-scroll table {
-            min-width: 1150px;
-        }
-
-        .municipal-priority-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: #e9f4f3;
-        }
-
-        .municipal-priority-scroll td:nth-child(8),
-        .municipal-priority-scroll td:nth-child(9) {
-            min-width: 15rem;
-            text-align: left;
-        }
-
-        .municipal-priority-scroll td:nth-child(5),
-        .municipal-priority-scroll td:nth-child(6),
-        .municipal-priority-scroll td:nth-child(7) {
-            text-align: left;
-            min-width: 11rem;
-        }
-
-        .municipal-priority-group-start > * {
-            border-top: 3px solid #176b68;
-        }
-
-        .municipal-priority-scroll strong {
+        .spatial-legend strong {
             display: block;
+            margin-bottom: .25rem;
         }
 
-        .anomaly-chart {
-            min-height: 430px;
+        .spatial-legend-swatch {
+            display: inline-block;
+            width: 1rem;
+            height: .75rem;
+            margin-right: .4rem;
+            border: 1px solid #526b74;
+            vertical-align: middle;
         }
 
-        .anomaly-map {
-            height: 510px;
+        footer {
+            padding: 0 0 2rem;
+            color: #4b6470;
+            font-size: .9rem;
         }
 
+        @media (max-width: 700px) {
+            header {
+                padding: 2.6rem 0;
+            }
+
+            .chart {
+                min-height: 320px;
+            }
+
+            .scroll-hint {
+                display: block;
+            }
+
+            .spatial-map {
+                height: 440px;
+            }
+
+            .phase-map-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-map-year-card {
+                max-width: none;
+            }
+        }
     </style>
     <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1106,19 +1119,20 @@
     <script defer src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0/build/vega-embed.min.js"></script>
     <script defer src="annual_territories.js?v=20261107-section-folders"></script>
-    <script defer src="charts.js?v=20261116-r0-individual-age"></script>
-    <script defer src="comparability.js?v=20261107-section-folders"></script>
+    <script defer src="charts.js?v=20261115-r0-individual-age"></script>
+    <script defer src="comparability.js?v=20261122-coverage-evolution"></script>
+    <script defer src="population_density.js?v=20261107-section-folders"></script>
     <script defer src="rt_filters.js?v=20261107-section-folders"></script>
     <script defer src="rt_municipal_priorities.js?v=20261109-decline-note"></script>
-    <script defer src="population_density.js?v=20261107-section-folders"></script>
     <script defer src="spatial.js?v=20261107-section-folders"></script>
     <script defer src="climate_map.js?v=20261107-section-folders"></script>
-    <script defer src="moran_lisa.js?v=20261107-section-folders"></script>
     <script defer src="phase.js?v=20261115-department-selection-fix"></script>
+    <script defer src="moran_lisa.js?v=20261107-section-folders"></script>
+    <script defer src="anomalies.js?v=20261122-annual-cap-100"></script>
     <script defer src="vaccine_coverage_comparison.js?v=20261107-section-folders"></script>
     <script defer src="coverage_incidence.js?v=20261107-section-folders"></script>
     <script defer src="municipal_priority.js?v=20261107-section-folders"></script>
-    <script defer src="anomalies.js?v=20261122-annual-cap-100"></script>
+    <script defer src="sir_coverage_lisa.js?v=20261122-annual-cap-100"></script>
 </head>
 <body>
 <header>
@@ -1143,12 +1157,12 @@
     <nav class="panel toc" aria-labelledby="toc-title">
         <h2 id="toc-title">Contenido</h2>
         <ul>
-            <li><a href="#year-total">Varicela totales por año</a></li>
+            <li><a href="#year-total">1. Varicela totales por año</a></li>
             <li><a href="#age-title">2. Varicela por grupo de edad</a></li>
             <li><a href="#weekly-title">3. Evolución por semana epidemiológica</a></li>
             <li><a href="#rt-title">4. Número reproductivo instantáneo (Rₜ)</a></li>
-            <li><a href="#seasonality-title">Estacionalidad y Gradiente Latitudinal</a></li>
-            <li><a href="#age-shift-title">Impacto vacunación y cambios en la distribución etaria</a></li>
+            <li><a href="#seasonality-title">5. Estacionalidad y Gradiente Latitudinal</a></li>
+            <li><a href="#age-shift-title">6. Impacto vacunación y cambios en la distribución etaria</a></li>
             <li><a href="#r0-age-proxy-title">7. Número reproductivo básico (R₀): escenario prevacunal</a></li>
             <li><a href="#spatial-title">8. Heterogeneidad espacial</a></li>
             <li><a href="#vaccine-comparison-title">9. Cobertura administrativa y dosis sobre población de referencia</a></li>
@@ -1156,9 +1170,8 @@
             <li><a href="#method-title">Datos y método</a></li>
         </ul>
     </nav>
-    <p class="intro">En las series cronológicas con eje de años se señalan tres hitos: 2015, introducción de la vacuna contra la varicela;
-        2019, introducción del refuerzo; y 2020–2021, pandemia. Las líneas discontinuas marcan los dos primeros años
-        y la franja sombreada marca el periodo de pandemia.</p>
+    <!-- <p class="intro">En algunas series temporales se destacan tres hitos: introducción de la vacuna (2015) y del refuerzo
+        (2019), mediante líneas discontinuas, y la pandemia (2020–2021), mediante una franja sombreada.</p> -->
     <section class="panel" aria-labelledby="year-total">
         <h2 id="year-total">1. Varicela totales por año</h2>
         <fieldset id="annual-territory-controls" disabled>
@@ -1223,7 +1236,7 @@
             </div>
 
         </div>
-        <p><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md">Serie anual de notificaciones: Especificaciones de los datos</a>.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md">Serie anual de notificaciones: Especificaciones de los datos</a>.</p>
         <h3 class="component-title" id="population-density-title">Casos e incidencia según la densidad poblacional</h3>
         <p>Cada punto representa una entidad municipal en el año seleccionado. La densidad usa la población total
             de ese año y el área del municipio, expresada en km² y registrada en el campo <code>mpio_narea</code>
@@ -1273,7 +1286,7 @@
             para todos los años, con códigos históricos homologados a esa geografía; estas gráficas no reconstruyen límites históricos.
             La densidad es un promedio territorial, no una medida de hacinamiento. Ambas razones usan la población como parte del cálculo:
             su asociación descriptiva no demuestra un efecto causal de la densidad sobre la incidencia.</p>
-        <p><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
         <div>
             <!--      <section class="panel" aria-labelledby="annual-findings-title">-->
             <h3 id="annual-findings-title">Conclusiones de las series anuales · Colombia</h3>
@@ -1882,7 +1895,7 @@
     </section>
 
     <section class="panel" aria-labelledby="age-shift-title">
-        <h2 id="age-shift-title">Impacto vacunación y cambios en la distribución etaria</h2>
+        <h2 id="age-shift-title">6. Impacto vacunación y cambios en la distribución etaria</h2>
         <p class="intro">Las comparaciones entre periodos de la razón de incidencias y de la incidencia en menores de
             1 año se resumen con la <strong>mediana</strong> de los valores anuales. Se usa la mediana porque es más
             robusta frente a años con valores atípicos que la media aritmética. Los gráficos muestran todos los valores
@@ -2668,6 +2681,7 @@
         </div>
     </section>
 
+
     <section class="panel" aria-labelledby="anomalies-title">
         <h2 id="anomalies-title">10. Anomalías (O/E) y cobertura (p<sub>c</sub>)</h2>
         <p class="intro">Esta sección examina cómo se distribuyen las notificaciones de varicela entre municipios
@@ -2816,6 +2830,71 @@
             Las comparaciones con p<sub>c</sub> usan ocho decimales, la precisión del CSV, para que los límites de los cuadrantes
             sean idénticos en los cálculos y en el navegador.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/anomalias_cobertura/README_sir_coverage.md">Cruce municipal de SIR y cobertura: Especificaciones de los datos</a>.</p>
+        <h3 id="sir-coverage-lisa-title" class="component-title">Cruce de SIR, cobertura y agrupamiento espacial</h3>
+        <p>Este cruce localiza municipios que reúnen tres señales en el mismo período:
+            exceso relativo de notificaciones ajustado por edad, cobertura administrativa por debajo
+            del corte de referencia y pertenencia a un clúster local High–High (HH).</p>
+        <div class="formula">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                  aria-label="SIR mayor o igual que uno, cobertura menor que p sub c y LISA High High">
+                <mtext>SIR</mtext><mo>≥</mo><mn>1</mn><mspace width="0.7em"/>
+                <mo>∧</mo><mspace width="0.7em"/>
+                <mtext>Cobertura</mtext><mo>&lt;</mo><msub><mi>p</mi><mi>c</mi></msub>
+                <mspace width="0.7em"/><mo>∧</mo><mspace width="0.7em"/>
+                <mtext>LISA</mtext><mo>=</mo><mtext>High–High</mtext>
+            </math>
+        </div>
+        <p>Se usó el <a href="#sir-spec">SIR</a> y la
+            <a href="#cover-vacc-lag">cobertura con un año de rezago</a>
+            descritos en el análisis de anomalías y cobertura, con <em>p</em><sub>c</sub> = 92,9 % como corte
+            descriptivo. Se requiere cobertura anual finita y no negativa en todos los años del período;
+            los porcentajes superiores a 100 % se limitan a 100 % antes de promediarlos. El LISA procede de <a href="#moran-lisa-title">los mapas de Moran</a> sobre
+            tasas municipales del mismo período: HH significa una tasa alta rodeada por tasas altas
+            según los ocho vecinos definidos allí. Para 2015–2019, el SIR usa los cinco años,
+            pero la cobertura rezagada disponible comienza en el año de análisis 2016.</p>
+        <p>Se distingue <strong>HH nominal</strong> (<em>p</em> local ≤ 0,05 sin ajuste) de
+            <strong>HH ajustado</strong> (<em>q</em> ≤ 0,05 tras Benjamini–Hochberg entre las
+            1.102 pruebas locales del período). El primero sirve para explorar y el segundo
+            resiste ese ajuste por comparaciones múltiples. La significación corresponde al
+            <strong>LISA</strong>, no a una prueba conjunta de las tres condiciones: el SIR y LISA
+            se calculan a partir de las mismas notificaciones.</p>
+        <div class="table-scroll">
+            <table>
+                <thead><tr>
+                    <th scope="col">Período y dosis</th>
+                    <th scope="col">Cobertura válida</th>
+                    <th scope="col">SIR ≥ 1 y cobertura &lt; p<sub>c</sub></th>
+                    <th scope="col">Además HH nominal</th>
+                    <th scope="col">Además HH ajustado</th>
+                </tr></thead>
+                <tbody id="sir-coverage-lisa-table"><tr><td colspan="5">Calculando intersecciones…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="spatial-controls">
+            <label for="sir-coverage-lisa-period">Período del mapa</label>
+            <select id="sir-coverage-lisa-period">
+                <option value="2015-2019" selected>2015–2019 · transición / primera dosis</option>
+                <option value="2020-2021">2020–2021 · pandemia</option>
+                <option value="2022-2025">2022–2025 · etapa posterior al refuerzo</option>
+            </select>
+            <label for="sir-coverage-lisa-dose">Cobertura usada</label>
+            <select id="sir-coverage-lisa-dose">
+                <option value="first_dose" selected>Primera dosis · cohorte de un año</option>
+                <option value="booster">Refuerzo · cohorte de cinco años</option>
+            </select>
+        </div>
+        <div id="sir-coverage-lisa-legend" class="phase-legend"
+             aria-label="Leyenda del cruce de SIR, cobertura y LISA"></div>
+        <div id="sir-coverage-lisa-map" class="spatial-map anomaly-lisa-map" role="img"
+             aria-label="Mapa municipal del cruce entre exceso relativo, baja cobertura y clúster High High"></div>
+        <p id="sir-coverage-lisa-status" class="age-note" role="status">Cargando cruce espacial…</p>
+        <p class="age-note">El mapa distingue el cruce HH que resiste el ajuste, el cruce solo
+            nominal y los municipios con SIR ≥ 1 y cobertura baja sin HH. Los municipios con
+            cobertura incompleta o inválida se muestran en gris claro. Los porcentajes superiores a 100 %
+            se incluyen con el tope anual. La tabla incluye también 2020–2021 y ambas dosis cuando
+            existen datos. No compare sus recuentos como si las poblaciones seleccionadas y
+            las dosis fueran iguales entre períodos.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/sir_cobertura_lisa/README_data.md">Cruce municipal de SIR, cobertura y agrupamiento espacial: Especificaciones de los datos</a>.</p>
         <h3>Conclusiones de anomalías y cobertura</h3>
         <p>Las notificaciones se distribuyen de forma desigual entre municipios, incluso al considerar
             su composición por edad. Aunque la mayoría registra menos de lo esperado según la referencia
@@ -2836,6 +2915,13 @@
             las reducciones de los grupos de primera dosis son distintas; frente a los años de pandemia,
             ambos grupos de refuerzo presentan un repunte. En conjunto, no aparece una relación uniforme
             entre menor cobertura reciente y peor evolución de las notificaciones en todas las etapas.</p>
+        <p>El cruce espacial identifica 172 municipios con SIR ≥ 1 y cobertura de primera dosis inferior
+            a 92,9 % en 2015–2019: 48 son HH nominales y 18 mantienen HH tras Benjamini–Hochberg
+            (q ≤ 0,05). La significación corresponde al LISA, no a una prueba conjunta de SIR y cobertura.</p>
+        <p>En 2020–2021 hay 18 HH nominales con primera dosis y 41 con refuerzo; en 2022–2025,
+            56 y 63, respectivamente. Ninguno mantiene HH ajustado con ocho vecinos en esos dos períodos.
+            Los 63 del refuerzo reciente proceden de 267 municipios con SIR ≥ 1 y cobertura baja;
+            otros 90 municipios tienen SIR ≥ 1 y cobertura igual o superior a 92,9 %.</p>
         <p>El análisis permite describir qué municipios combinan cobertura baja y exceso relativo,
             pero no atribuir ese exceso a la vacunación. Los grupos se forman con cobertura reciente,
             no con la historia de vacunación de las personas, y sus diferencias pueden depender también

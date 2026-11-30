@@ -6,6 +6,25 @@ function comparisonValue(value,format=comparisonRate){return value===null||value
 function comparisonRow(body,values){const tr=document.createElement('tr');for(const [index,value] of values.entries()){const cell=document.createElement(index===0?'th':'td');if(index===0)cell.scope='row';cell.textContent=String(value);tr.append(cell);}body.append(tr);}
 async function comparisonCsv(url,numbers){const response=await fetch(url);if(!response.ok)throw new Error('No se pudo cargar '+url);return vega.read(await response.text(),{type:'csv'}).map(row=>{for(const field of numbers)row[field]=row[field]===''?null:Number(row[field]);return row;});}
 
+function renderComparable(rows,code){
+  const body=document.querySelector('#comparable-incidence-table'),status=document.querySelector('#comparable-incidence-status');
+  body.replaceChildren();const selected=rows.filter(row=>row.code===code);
+  if(!selected.length){status.textContent='Selecciona una entidad de la lista o introduce su código DIVIPOLA completo.';return;}
+  for(const row of selected)comparisonRow(body,[row.horizon.replaceAll('-','–'),comparisonValue(row.cases,comparisonNumber),comparisonValue(row.crude_all_age),comparisonValue(row.adjusted_pre_weights),comparisonValue(row.difference_from_pre),comparisonValue(row.ratio_to_pre),comparisonValue(row.adjusted_2025_weights),comparisonValue(row.unknown_age_pct)]);
+  status.textContent=`${selected[0].name} · misma referencia de edad 2008–2014 en todos los períodos. Diferencias en notificaciones, no efectos causales de vacunación.`;
+}
+async function initComparable(){
+  const input=document.querySelector('#comparable-incidence-entity'),status=document.querySelector('#comparable-incidence-status');
+  if(!input||!status)return;
+  try{
+    const rows=await comparisonCsv('data_processed/anomalias_cobertura/comparable_incidence_periods.csv?v=20261102-mapiripana-population',['cases','crude_all_age','adjusted_pre_weights','difference_from_pre','ratio_to_pre','adjusted_2025_weights','unknown_age_pct']);
+    const list=document.querySelector('#comparable-incidence-options');
+    for(const row of rows.filter(row=>row.horizon==='2008-2014')){const option=document.createElement('option');option.value=row.code==='all'?'Panel nacional':`${row.code} · ${row.name}`;option.label=row.name;list.append(option);}
+    const update=()=>{const value=input.value.trim();const code=value==='Panel nacional'?'all':value.match(/^\d{5}/)?.[0]||rows.find(row=>row.name.toLocaleLowerCase('es')===value.toLocaleLowerCase('es'))?.code||value;renderComparable(rows,code);};
+    input.disabled=false;input.addEventListener('input',update);update();
+  }catch(error){status.textContent=error.message;console.error(error);}
+}
+
 function renderSpatialSensitivity(rows,period){
   const body=document.querySelector('#spatial-sensitivity-table');body.replaceChildren();
   for(const row of rows.filter(row=>row.period===period))comparisonRow(body,[comparisonValue(row.neighbors,comparisonNumber),comparisonValue(row.global_i,comparisonRho),comparisonValue(row.p_positive,new Intl.NumberFormat('es-CO',{minimumFractionDigits:4})),comparisonValue(row.hh_nominal,comparisonNumber),comparisonValue(row.hh_fdr,comparisonNumber),row.hh_jaccard_fdr===null?'Sin HH ajustados en ambas vecindades':comparisonValue(row.hh_jaccard_fdr,comparisonRho),comparisonValue(row.hh_added_fdr,comparisonNumber),comparisonValue(row.hh_removed_fdr,comparisonNumber)]);
@@ -65,6 +84,6 @@ async function loadRtInformation(selection){
 }
 document.addEventListener('rt-selection-changed',event=>{rtInformationSelection=event.detail;if(document.readyState!=='loading')loadRtInformation(event.detail);});
 document.addEventListener('DOMContentLoaded',()=>{
-  initSpatialSensitivity();initSeasonalSensitivity();
+  initComparable();initSpatialSensitivity();initSeasonalSensitivity();
   document.querySelector('#rt-information-width').addEventListener('change',renderRtInformation);loadRtInformation(rtInformationSelection);
 });
