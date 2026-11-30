@@ -399,7 +399,7 @@ períodos con ocho vecinos.
   ($p\le 0{,}05$ sin ajuste), que son exploratorios y abundantes; el selector de la
   página permite ver los que sobreviven al ajuste. Las etiquetas comparan cada
   municipio con la media de su propio período.
-- **Sensibilidad a la vecindad.** La [sección de heterogeneidad espacial del sitio](../../../index.html#spatial-sensitivity-title)
+- **Sensibilidad a la vecindad.** La [sección de heterogeneidad espacial del sitio](https://thesis-varicella-colombia.github.io/exploratory-analysis/#spatial-sensitivity-title)
   incluye una comprobación breve que repite el cálculo con 4, 8 y 12 vecinos sobre
   el mismo universo. Muestra que la I global permanece positiva pero que los
   clústeres HH locales dependen de la especificación. Esa sensibilidad no cubre
