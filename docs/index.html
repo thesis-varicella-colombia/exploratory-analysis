@@ -1135,6 +1135,7 @@
     <script defer src="sir_coverage_lisa.js?v=20261122-annual-cap-100"></script>
     <script defer src="climate_lags.js?v=20261107-section-folders"></script>
     <script defer src="climate_robustness.js?v=20261107-section-folders"></script>
+    <script defer src="secondary.js?v=20261107-section-folders"></script>
 </head>
 <body>
 <header>
@@ -1171,6 +1172,7 @@
             <li><a href="#anomalies-title">10. Anomalías (O/E) y cobertura (p<sub>c</sub>)</a></li>
             <li><a href="#climate-lags-title">11. Clima y rezagos semanales</a></li>
                         <td><a href="#climate-lags-title">Tabla, líneas y matriz climática</a>: referencia común 2008–2019, sensibilidad de tendencia, ACF y comprobación temporal con ajuste separado.</td>
+            <li><a href="#secondary-title">12. Análisis secundarios</a></li>
             <li><a href="#method-title">Datos y método</a></li>
         </ul>
     </nav>
@@ -3238,6 +3240,102 @@
 
     </section>
 
+    <section class="panel" aria-labelledby="secondary-title">
+        <h2 id="secondary-title">12. Análisis secundarios</h2>
+        <p>Estas series complementan las tasas y los patrones espaciales anteriores. Usan las
+            notificaciones de 2008–2025 por año de notificación y la población municipal anual,
+            contada una sola vez por municipio. Las cifras corresponden a los casos notificados a Sivigila.
+            Las diferencias entre territorios o años pueden deberse a cambios en la enfermedad,
+            en el acceso a los servicios de salud o en la forma de registrar y notificar los casos.
+            La tabla de seguimiento espacial ya resume medianas municipales de demora &gt;7 días,
+            notificación fuera del municipio de residencia y proporción de menores de 15 años;
+            aquí se examina su contexto temporal y se añaden resultados de severidad y área.</p>
+
+        <h3>Hospitalizaciones registradas</h3>
+        <p>Se muestran la cantidad anual de notificaciones con hospitalización, su tasa por 100.000
+            habitantes (<em>hospitalizados / población × 100.000</em>) y su proporción por 100
+            notificaciones (<em>hospitalizados / casos notificados × 100</em>). Esta última depende
+            también de cuántos casos se detectan y notifican; no mide por sí sola la gravedad clínica.
+            Las casillas muestran u ocultan cada grupo de edad en las tres gráficas. En cada línea
+            por edad, los denominadores corresponden a ese grupo. «Todos» incluye registros sin edad interpretable.</p>
+        <fieldset id="secondary-hospital-age-options" class="secondary-age-options">
+            <legend>Grupos de edad visibles en hospitalizaciones</legend>
+        </fieldset>
+        <div class="severity-chart-grid">
+            <div class="severity-count"><h4>Cantidad</h4><div id="secondary-hospital-count" class="chart" role="img"
+                 aria-label="Cantidad anual de hospitalizaciones por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Por población</h4><div id="secondary-hospital-pop" class="chart" role="img"
+                 aria-label="Hospitalizaciones por 100.000 habitantes, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Entre notificaciones</h4><div id="secondary-hospital-case" class="chart" role="img"
+                 aria-label="Hospitalizaciones por 100 notificaciones, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+        </div>
+
+        <h3>Fallecimientos registrados</h3>
+        <p>Se usan los registros cuya condición final figura como fallecido en Sivigila. Se muestran
+            cantidad anual, fallecimientos por 100.000 habitantes y fallecimientos por 100
+            notificaciones, con los mismos denominadores anteriores. Esta marca no establece que
+            la varicela haya sido la causa de muerte; además, algunos registros carecen de condición
+            final conocida. Las casillas muestran u ocultan cada grupo en las tres gráficas, con denominadores
+            propios de cada grupo; «Todos» incluye registros sin edad interpretable.</p>
+        <fieldset id="secondary-death-age-options" class="secondary-age-options">
+            <legend>Grupos de edad visibles en fallecimientos</legend>
+        </fieldset>
+        <div class="severity-chart-grid">
+            <div class="severity-count"><h4>Cantidad</h4><div id="secondary-death-count" class="chart" role="img"
+                 aria-label="Cantidad anual de fallecimientos registrados por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Por población</h4><div id="secondary-death-pop" class="chart" role="img"
+                 aria-label="Fallecimientos registrados por 100.000 habitantes, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Entre notificaciones</h4><div id="secondary-death-case" class="chart" role="img"
+                 aria-label="Fallecimientos registrados por 100 notificaciones, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+        </div>
+
+        <h3>Cabecera y rural</h3>
+        <p>Las tasas anuales usan numeradores y poblaciones distintos: cabecera municipal
+            (<em>casos de cabecera / población de cabecera</em>) y rural (<em>casos de centro poblado
+            + rural disperso / población rural</em>), ambas por 100.000. Así se conserva la
+            definición rural del archivo de población.</p>
+        <div id="secondary-urban-rural" class="chart" role="img"
+             aria-label="Tasas anuales de notificación en cabecera y rural, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_annual.md">Series anuales de área de residencia y demora: Especificaciones de los datos</a>.</p>
+
+        <h3>Oportunidad de notificación</h3>
+        <p>La demora va del inicio de síntomas a la notificación y se desglosa en 0, 1–3, 4–7 y
+            más de 7 días. Las barras muestran el porcentaje de <strong>todas</strong> las
+            notificaciones; se añade «sin fecha o fecha inversa» para que el faltante sea visible.
+            En 2013, aproximadamente 58,7 % no tuvo fecha interpretable para esta demora, por lo que
+            los porcentajes de los otros intervalos requieren especial cautela.</p>
+        <div id="secondary-delay" class="chart" role="img"
+             aria-label="Distribución anual de la demora entre síntomas y notificación, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_annual.md">Series anuales de área de residencia y demora: Especificaciones de los datos</a>.</p>
+
+        <details>
+            <summary>Desglose complementario: BAI, criterio diagnóstico, régimen, estrato y grupos especiales</summary>
+            <p>Seleccione un año y un grupo de variables. Cada porcentaje usa como denominador
+                todas las notificaciones de ese año. Las categorías no siempre cubren todos los
+                registros y los grupos especiales pueden superponerse; por ello sus porcentajes
+                no necesariamente suman 100 %. Fuente de notificación y estrato no tienen datos
+                clasificados antes de 2018; esos años se muestran como «Sin dato».</p>
+            <label for="secondary-year">Año</label>
+            <select id="secondary-year"></select>
+            <label for="secondary-dimension">Grupo de variables</label>
+            <select id="secondary-dimension"></select>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Categoría</th><th scope="col">Notificaciones</th>
+                        <th scope="col">% del total anual</th></tr></thead>
+                    <tbody id="secondary-breakdown-table"><tr><td colspan="3">Cargando desglose…</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_breakdown.md">Desglose complementario de las notificaciones: Especificaciones de los datos</a>.</p>
+
+    </section>
     <section class="panel" aria-labelledby="method-title">
         <h2 id="method-title">Datos y método</h2>
         <p>El numerador suma notificaciones del evento 831 por año epidemiológico reportado. El denominador suma una vez
