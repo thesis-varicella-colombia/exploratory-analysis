@@ -93,7 +93,7 @@
 
         .toc ul {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: .6rem;
             margin: 1rem 0 0;
             padding: 0;
@@ -138,12 +138,6 @@
             font-size: 1.15rem;
         }
 
-        .phase-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-            gap: 1rem;
-        }
-
         .seasonal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
@@ -152,6 +146,66 @@
 
         .seasonal-grid > div {
             min-width: 0;
+        }
+
+        .severity-chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+            gap: 1rem;
+        }
+
+        .severity-chart-grid > div {
+            min-width: 0;
+        }
+
+        .severity-chart-grid .severity-count {
+            grid-column: 1 / -1;
+        }
+
+        .secondary-age-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: 1rem 0;
+            padding: .7rem;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .secondary-age-options legend {
+            padding: 0 .3rem;
+            font-weight: 700;
+        }
+
+        .secondary-age-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .35rem .55rem;
+            border-radius: .4rem;
+            background: #f3f7f9;
+            cursor: pointer;
+        }
+
+        .secondary-age-swatch {
+            display: inline-block;
+            width: .75rem;
+            height: .75rem;
+            border-radius: 50%;
+            flex: none;
+        }
+
+        .coverage-incidence-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem 1rem;
+            margin: .75rem 0;
+        }
+
+        .coverage-incidence-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
         }
 
         .component-title {
@@ -393,6 +447,10 @@
             color: #425c68;
         }
 
+        .legend li[hidden] {
+            display: none;
+        }
+
         .legend li {
             display: flex;
             align-items: center;
@@ -441,6 +499,96 @@
         .table-scroll {
             overflow-x: auto;
             margin-top: .9rem;
+        }
+
+        .rt-priority-scroll {
+            max-height: 25rem;
+            overflow: auto;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .rt-priority-scroll table {
+            min-width: 70rem;
+        }
+
+        .rt-priority-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #ecf4f4;
+        }
+
+        .rt-priority-scroll:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        .rt-priority-sort {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            border: 0;
+            border-radius: .25rem;
+            padding: .2rem;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: inherit;
+            cursor: pointer;
+        }
+
+        .rt-priority-sort:hover {
+            background: #dcebe8;
+        }
+
+        .rt-priority-sort:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        .rt-priority-sort .sort-arrow {
+            flex-shrink: 0;
+            color: #176b68;
+        }
+
+        .municipal-priority-scroll {
+            max-height: 27rem;
+            overflow: auto;
+            border: 1px solid #d4e2e7;
+            border-radius: .5rem;
+        }
+
+        .municipal-priority-scroll table {
+            min-width: 1150px;
+        }
+
+        .municipal-priority-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #e9f4f3;
+        }
+
+        .municipal-priority-scroll td:nth-child(8),
+        .municipal-priority-scroll td:nth-child(9) {
+            min-width: 15rem;
+            text-align: left;
+        }
+
+        .municipal-priority-scroll td:nth-child(5),
+        .municipal-priority-scroll td:nth-child(6),
+        .municipal-priority-scroll td:nth-child(7) {
+            text-align: left;
+            min-width: 11rem;
+        }
+
+        .municipal-priority-group-start > * {
+            border-top: 3px solid #176b68;
+        }
+
+        .municipal-priority-scroll strong {
+            display: block;
         }
 
         table {
@@ -512,6 +660,11 @@
             width: 100%;
         }
 
+        .data-specifications {
+            font-style: italic;
+            text-align: right;
+        }
+
         .age-note {
             margin-top: 1rem;
             color: #425c68;
@@ -563,7 +716,7 @@
             font-weight: 600;
         }
 
-        .weekly-filter select {
+        .weekly-filter select, .weekly-filter input {
             max-width: 100%;
             border: 1px solid #a9c5ca;
             border-radius: .5rem;
@@ -573,7 +726,53 @@
             font: inherit;
         }
 
-        .weekly-filter select:focus-visible {
+        .weekly-filter select:focus-visible, .weekly-filter input:focus-visible {
+            outline: 3px solid #176b68;
+            outline-offset: 2px;
+        }
+
+        #rt-filters {
+            min-width: 0;
+            margin: 1.2rem 0;
+            padding: 1rem;
+            border: 1px solid #d4e2e7;
+            border-radius: .65rem;
+        }
+
+        #rt-filters legend, .rt-filter-control label {
+            font-weight: 600;
+        }
+
+        .rt-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+            gap: 1rem;
+            margin-bottom: .8rem;
+        }
+
+        .rt-filter-control:not([hidden]) {
+            display: flex;
+            flex-direction: column;
+            gap: .35rem;
+            min-width: 0;
+        }
+
+        #rt-territory-control:not([hidden]) {
+            display: contents;
+        }
+
+        .rt-filter-control select {
+            width: 100%;
+            min-width: 0;
+            padding: .5rem .7rem;
+            border: 1px solid #a9c5ca;
+            border-radius: .5rem;
+            background: white;
+            color: #173042;
+            font: inherit;
+        }
+
+        .rt-filter-control select:focus-visible {
             outline: 3px solid #176b68;
             outline-offset: 2px;
         }
@@ -590,6 +789,7 @@
         }
 
         .spatial-controls select,
+        .spatial-controls input[type="number"],
         .spatial-combobox input {
             box-sizing: border-box;
             width: min(100%, 28rem);
@@ -602,6 +802,7 @@
         }
 
         .spatial-controls select:focus-visible,
+        .spatial-controls input[type="number"]:focus-visible,
         .spatial-combobox input:focus-visible {
             outline: 3px solid #176b68;
             outline-offset: 2px;
@@ -650,214 +851,6 @@
             border: 1px solid #dce6e8;
             border-radius: .5rem;
             z-index: 0;
-        }
-
-        .spatial-legend {
-            padding: .7rem .8rem;
-            border-radius: .4rem;
-            background: #fff;
-            box-shadow: 0 1px 8px #17304244;
-            color: #173042;
-            font: 12px/1.5 system-ui, sans-serif;
-        }
-
-        .spatial-legend strong {
-            display: block;
-            margin-bottom: .25rem;
-        }
-
-        .spatial-legend-swatch {
-            display: inline-block;
-            width: 1rem;
-            height: .75rem;
-            margin-right: .4rem;
-            border: 1px solid #526b74;
-            vertical-align: middle;
-        }
-
-        footer {
-            padding: 0 0 2rem;
-            color: #4b6470;
-            font-size: .9rem;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                padding: 2.6rem 0;
-            }
-
-            .toc ul {
-                grid-template-columns: 1fr;
-            }
-
-            .chart {
-                min-height: 320px;
-            }
-
-            .scroll-hint {
-                display: block;
-            }
-
-            .spatial-map {
-                height: 440px;
-            }
-        }
-        .climate-map-player button {
-            padding: .45rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-            cursor: pointer;
-        }
-        .climate-map-player {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: .65rem;
-        }
-        .climate-map-player input[type="range"] {
-            flex: 1 1 14rem;
-            accent-color: #176b68;
-        }
-        .climate-map-player select {
-            width: auto;
-            padding: .45rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-        }
-        .secondary-age-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            margin: 1rem 0;
-            padding: .7rem;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-        .secondary-age-options legend {
-            padding: 0 .3rem;
-            font-weight: 700;
-        }
-        .secondary-age-options label {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-            padding: .35rem .55rem;
-            border-radius: .4rem;
-            background: #f3f7f9;
-            cursor: pointer;
-        }
-        .secondary-age-swatch {
-            display: inline-block;
-            width: .75rem;
-            height: .75rem;
-            border-radius: 50%;
-            flex: none;
-        }
-        .data-specifications {
-            font-style: italic;
-            text-align: right;
-        }
-        .rt-priority-scroll {
-            max-height: 25rem;
-            overflow: auto;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-
-        .rt-priority-scroll table {
-            min-width: 70rem;
-        }
-
-        .rt-priority-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: #ecf4f4;
-        }
-
-        .rt-priority-scroll:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
-        }
-
-        .rt-priority-sort {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            border: 0;
-            border-radius: .25rem;
-            padding: .2rem;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            text-align: inherit;
-            cursor: pointer;
-        }
-
-        .rt-priority-sort:hover {
-            background: #dcebe8;
-        }
-
-        .rt-priority-sort:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
-        }
-
-        .rt-priority-sort .sort-arrow {
-            flex-shrink: 0;
-            color: #176b68;
-        }
-
-        #rt-filters {
-            min-width: 0;
-            margin: 1.2rem 0;
-            padding: 1rem;
-            border: 1px solid #d4e2e7;
-            border-radius: .65rem;
-        }
-
-        #rt-filters legend, .rt-filter-control label {
-            font-weight: 600;
-        }
-
-        .rt-filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-            gap: 1rem;
-            margin-bottom: .8rem;
-        }
-
-        .rt-filter-control:not([hidden]) {
-            display: flex;
-            flex-direction: column;
-            gap: .35rem;
-            min-width: 0;
-        }
-
-        #rt-territory-control:not([hidden]) {
-            display: contents;
-        }
-
-        .rt-filter-control select {
-            width: 100%;
-            min-width: 0;
-            padding: .5rem .7rem;
-            border: 1px solid #a9c5ca;
-            border-radius: .5rem;
-            background: white;
-            color: #173042;
-            font: inherit;
-        }
-
-        .rt-filter-control select:focus-visible {
-            outline: 3px solid #176b68;
-            outline-offset: 2px;
         }
 
         .climate-map-controls {
@@ -995,6 +988,12 @@
             transition: fill .3s ease;
         }
 
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+            gap: 1rem;
+        }
+
         .phase-map-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1010,6 +1009,31 @@
 
         .phase-map {
             height: 400px;
+        }
+
+        .anomaly-chart {
+            min-height: 430px;
+        }
+
+        .anomaly-map {
+            height: 510px;
+        }
+
+        .anomaly-lisa-map {
+            height: 520px;
+        }
+
+        .anomaly-toggle {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            margin: 1rem 0 .4rem;
+            font-weight: 600;
+        }
+
+        .anomaly-toggle input {
+            width: 1.1rem;
+            height: 1.1rem;
         }
 
         .lisa-swatch {
@@ -1034,71 +1058,60 @@
             align-items: center;
         }
 
-        @media (max-width: 700px) {
-            .phase-map-grid { grid-template-columns: 1fr; }
-            .phase-map-year-card { max-width: none; }
+        .spatial-legend {
+            padding: .7rem .8rem;
+            border-radius: .4rem;
+            background: #fff;
+            box-shadow: 0 1px 8px #17304244;
+            color: #173042;
+            font: 12px/1.5 system-ui, sans-serif;
         }
 
-        .coverage-incidence-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .6rem 1rem;
-            margin: .75rem 0;
-        }
-
-        .coverage-incidence-legend span {
-            display: inline-flex;
-            align-items: center;
-            gap: .4rem;
-        }
-
-        .municipal-priority-scroll {
-            max-height: 27rem;
-            overflow: auto;
-            border: 1px solid #d4e2e7;
-            border-radius: .5rem;
-        }
-
-        .municipal-priority-scroll table {
-            min-width: 1150px;
-        }
-
-        .municipal-priority-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: #e9f4f3;
-        }
-
-        .municipal-priority-scroll td:nth-child(8),
-        .municipal-priority-scroll td:nth-child(9) {
-            min-width: 15rem;
-            text-align: left;
-        }
-
-        .municipal-priority-scroll td:nth-child(5),
-        .municipal-priority-scroll td:nth-child(6),
-        .municipal-priority-scroll td:nth-child(7) {
-            text-align: left;
-            min-width: 11rem;
-        }
-
-        .municipal-priority-group-start > * {
-            border-top: 3px solid #176b68;
-        }
-
-        .municipal-priority-scroll strong {
+        .spatial-legend strong {
             display: block;
+            margin-bottom: .25rem;
         }
 
-        .anomaly-chart {
-            min-height: 430px;
+        .spatial-legend-swatch {
+            display: inline-block;
+            width: 1rem;
+            height: .75rem;
+            margin-right: .4rem;
+            border: 1px solid #526b74;
+            vertical-align: middle;
         }
 
-        .anomaly-map {
-            height: 510px;
+        footer {
+            padding: 0 0 2rem;
+            color: #4b6470;
+            font-size: .9rem;
         }
 
+        @media (max-width: 700px) {
+            header {
+                padding: 2.6rem 0;
+            }
+
+            .chart {
+                min-height: 320px;
+            }
+
+            .scroll-hint {
+                display: block;
+            }
+
+            .spatial-map {
+                height: 440px;
+            }
+
+            .phase-map-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-map-year-card {
+                max-width: none;
+            }
+        }
     </style>
     <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1106,19 +1119,22 @@
     <script defer src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0/build/vega-embed.min.js"></script>
     <script defer src="annual_territories.js?v=20261107-section-folders"></script>
-    <script defer src="charts.js?v=20261116-r0-individual-age"></script>
-    <script defer src="comparability.js?v=20261107-section-folders"></script>
+    <script defer src="charts.js?v=20261115-r0-individual-age"></script>
+    <script defer src="comparability.js?v=20261122-coverage-evolution"></script>
+    <script defer src="population_density.js?v=20261107-section-folders"></script>
     <script defer src="rt_filters.js?v=20261107-section-folders"></script>
     <script defer src="rt_municipal_priorities.js?v=20261109-decline-note"></script>
-    <script defer src="population_density.js?v=20261107-section-folders"></script>
     <script defer src="spatial.js?v=20261107-section-folders"></script>
     <script defer src="climate_map.js?v=20261107-section-folders"></script>
-    <script defer src="moran_lisa.js?v=20261107-section-folders"></script>
     <script defer src="phase.js?v=20261115-department-selection-fix"></script>
+    <script defer src="moran_lisa.js?v=20261107-section-folders"></script>
+    <script defer src="anomalies.js?v=20261122-annual-cap-100"></script>
     <script defer src="vaccine_coverage_comparison.js?v=20261107-section-folders"></script>
     <script defer src="coverage_incidence.js?v=20261107-section-folders"></script>
     <script defer src="municipal_priority.js?v=20261107-section-folders"></script>
-    <script defer src="anomalies.js?v=20261122-annual-cap-100"></script>
+    <script defer src="sir_coverage_lisa.js?v=20261122-annual-cap-100"></script>
+    <script defer src="climate_lags.js?v=20261107-section-folders"></script>
+    <script defer src="climate_robustness.js?v=20261107-section-folders"></script>
 </head>
 <body>
 <header>
@@ -1143,22 +1159,23 @@
     <nav class="panel toc" aria-labelledby="toc-title">
         <h2 id="toc-title">Contenido</h2>
         <ul>
-            <li><a href="#year-total">Varicela totales por año</a></li>
+            <li><a href="#year-total">1. Varicela totales por año</a></li>
             <li><a href="#age-title">2. Varicela por grupo de edad</a></li>
             <li><a href="#weekly-title">3. Evolución por semana epidemiológica</a></li>
             <li><a href="#rt-title">4. Número reproductivo instantáneo (Rₜ)</a></li>
-            <li><a href="#seasonality-title">Estacionalidad y Gradiente Latitudinal</a></li>
-            <li><a href="#age-shift-title">Impacto vacunación y cambios en la distribución etaria</a></li>
+            <li><a href="#seasonality-title">5. Estacionalidad y Gradiente Latitudinal</a></li>
+            <li><a href="#age-shift-title">6. Impacto vacunación y cambios en la distribución etaria</a></li>
             <li><a href="#r0-age-proxy-title">7. Número reproductivo básico (R₀): escenario prevacunal</a></li>
             <li><a href="#spatial-title">8. Heterogeneidad espacial</a></li>
             <li><a href="#vaccine-comparison-title">9. Cobertura administrativa y dosis sobre población de referencia</a></li>
             <li><a href="#anomalies-title">10. Anomalías (O/E) y cobertura (p<sub>c</sub>)</a></li>
+            <li><a href="#climate-lags-title">11. Clima y rezagos semanales</a></li>
+                        <td><a href="#climate-lags-title">Tabla, líneas y matriz climática</a>: referencia común 2008–2019, sensibilidad de tendencia, ACF y comprobación temporal con ajuste separado.</td>
             <li><a href="#method-title">Datos y método</a></li>
         </ul>
     </nav>
-    <p class="intro">En las series cronológicas con eje de años se señalan tres hitos: 2015, introducción de la vacuna contra la varicela;
-        2019, introducción del refuerzo; y 2020–2021, pandemia. Las líneas discontinuas marcan los dos primeros años
-        y la franja sombreada marca el periodo de pandemia.</p>
+    <!-- <p class="intro">En algunas series temporales se destacan tres hitos: introducción de la vacuna (2015) y del refuerzo
+        (2019), mediante líneas discontinuas, y la pandemia (2020–2021), mediante una franja sombreada.</p> -->
     <section class="panel" aria-labelledby="year-total">
         <h2 id="year-total">1. Varicela totales por año</h2>
         <fieldset id="annual-territory-controls" disabled>
@@ -1223,7 +1240,7 @@
             </div>
 
         </div>
-        <p><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md">Serie anual de notificaciones: Especificaciones de los datos</a>.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md">Serie anual de notificaciones: Especificaciones de los datos</a>.</p>
         <h3 class="component-title" id="population-density-title">Casos e incidencia según la densidad poblacional</h3>
         <p>Cada punto representa una entidad municipal en el año seleccionado. La densidad usa la población total
             de ese año y el área del municipio, expresada en km² y registrada en el campo <code>mpio_narea</code>
@@ -1273,7 +1290,7 @@
             para todos los años, con códigos históricos homologados a esa geografía; estas gráficas no reconstruyen límites históricos.
             La densidad es un promedio territorial, no una medida de hacinamiento. Ambas razones usan la población como parte del cálculo:
             su asociación descriptiva no demuestra un efecto causal de la densidad sobre la incidencia.</p>
-        <p><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
         <div>
             <!--      <section class="panel" aria-labelledby="annual-findings-title">-->
             <h3 id="annual-findings-title">Conclusiones de las series anuales · Colombia</h3>
@@ -1882,7 +1899,7 @@
     </section>
 
     <section class="panel" aria-labelledby="age-shift-title">
-        <h2 id="age-shift-title">Impacto vacunación y cambios en la distribución etaria</h2>
+        <h2 id="age-shift-title">6. Impacto vacunación y cambios en la distribución etaria</h2>
         <p class="intro">Las comparaciones entre periodos de la razón de incidencias y de la incidencia en menores de
             1 año se resumen con la <strong>mediana</strong> de los valores anuales. Se usa la mediana porque es más
             robusta frente a años con valores atípicos que la media aritmética. Los gráficos muestran todos los valores
@@ -2668,6 +2685,7 @@
         </div>
     </section>
 
+
     <section class="panel" aria-labelledby="anomalies-title">
         <h2 id="anomalies-title">10. Anomalías (O/E) y cobertura (p<sub>c</sub>)</h2>
         <p class="intro">Esta sección examina cómo se distribuyen las notificaciones de varicela entre municipios
@@ -2712,7 +2730,7 @@
             de incidencia (SIR)</strong>, por sus siglas en inglés. Este cociente expresa cuántas veces
             las notificaciones observadas equivalen a las esperadas según la referencia por edad.</p>
 
-        <div class="formula">
+        <div class="formula" id="sir-spec">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
                   aria-label="Casos esperados igual a la suma de población por grupo de edad multiplicada por tasa nacional del grupo; SIR igual a casos observados divididos por esperados">
                 <msub><mi>SIR</mi><mrow><mi>m</mi><mo>,</mo><mi>p</mi></mrow></msub><mo>=</mo>
@@ -2740,7 +2758,7 @@
             notificaciones esperadas (SIR ≥ 1) y si su cobertura administrativa alcanza el corte seleccionado
             (<em>p</em><sub>c</sub>). El cruce produce cuatro grupos que pueden explorarse con los mismos
             controles de período, dosis y corte en la matriz, el diagrama y el mapa.</p>
-        <p>La <a href="https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/vaccine_coverage/README.md">fuente PAI procesada</a>
+        <p id="cover-vacc-lag">La <a href="https://github.com/thesis-varicella-colombia/data-processing/blob/main/data/processed/vaccine_coverage/README.md">fuente PAI procesada</a>
             etiqueta cada cobertura con el año de la hoja original <strong>más uno</strong>.
             Así, el dato etiquetado 2022 corresponde a dosis registradas en 2021 y se cruza con el
             SIR del período que contiene 2022. No se aplica un segundo rezago. Para 2015–2019 solo
@@ -2816,6 +2834,71 @@
             Las comparaciones con p<sub>c</sub> usan ocho decimales, la precisión del CSV, para que los límites de los cuadrantes
             sean idénticos en los cálculos y en el navegador.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/anomalias_cobertura/README_sir_coverage.md">Cruce municipal de SIR y cobertura: Especificaciones de los datos</a>.</p>
+        <h3 id="sir-coverage-lisa-title" class="component-title">Cruce de SIR, cobertura y agrupamiento espacial</h3>
+        <p>Este cruce localiza municipios que reúnen tres señales en el mismo período:
+            exceso relativo de notificaciones ajustado por edad, cobertura administrativa por debajo
+            del corte de referencia y pertenencia a un clúster local High–High (HH).</p>
+        <div class="formula">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                  aria-label="SIR mayor o igual que uno, cobertura menor que p sub c y LISA High High">
+                <mtext>SIR</mtext><mo>≥</mo><mn>1</mn><mspace width="0.7em"/>
+                <mo>∧</mo><mspace width="0.7em"/>
+                <mtext>Cobertura</mtext><mo>&lt;</mo><msub><mi>p</mi><mi>c</mi></msub>
+                <mspace width="0.7em"/><mo>∧</mo><mspace width="0.7em"/>
+                <mtext>LISA</mtext><mo>=</mo><mtext>High–High</mtext>
+            </math>
+        </div>
+        <p>Se usó el <a href="#sir-spec">SIR</a> y la
+            <a href="#cover-vacc-lag">cobertura con un año de rezago</a>
+            descritos en el análisis de anomalías y cobertura, con <em>p</em><sub>c</sub> = 92,9 % como corte
+            descriptivo. Se requiere cobertura anual finita y no negativa en todos los años del período;
+            los porcentajes superiores a 100 % se limitan a 100 % antes de promediarlos. El LISA procede de <a href="#moran-lisa-title">los mapas de Moran</a> sobre
+            tasas municipales del mismo período: HH significa una tasa alta rodeada por tasas altas
+            según los ocho vecinos definidos allí. Para 2015–2019, el SIR usa los cinco años,
+            pero la cobertura rezagada disponible comienza en el año de análisis 2016.</p>
+        <p>Se distingue <strong>HH nominal</strong> (<em>p</em> local ≤ 0,05 sin ajuste) de
+            <strong>HH ajustado</strong> (<em>q</em> ≤ 0,05 tras Benjamini–Hochberg entre las
+            1.102 pruebas locales del período). El primero sirve para explorar y el segundo
+            resiste ese ajuste por comparaciones múltiples. La significación corresponde al
+            <strong>LISA</strong>, no a una prueba conjunta de las tres condiciones: el SIR y LISA
+            se calculan a partir de las mismas notificaciones.</p>
+        <div class="table-scroll">
+            <table>
+                <thead><tr>
+                    <th scope="col">Período y dosis</th>
+                    <th scope="col">Cobertura válida</th>
+                    <th scope="col">SIR ≥ 1 y cobertura &lt; p<sub>c</sub></th>
+                    <th scope="col">Además HH nominal</th>
+                    <th scope="col">Además HH ajustado</th>
+                </tr></thead>
+                <tbody id="sir-coverage-lisa-table"><tr><td colspan="5">Calculando intersecciones…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="spatial-controls">
+            <label for="sir-coverage-lisa-period">Período del mapa</label>
+            <select id="sir-coverage-lisa-period">
+                <option value="2015-2019" selected>2015–2019 · transición / primera dosis</option>
+                <option value="2020-2021">2020–2021 · pandemia</option>
+                <option value="2022-2025">2022–2025 · etapa posterior al refuerzo</option>
+            </select>
+            <label for="sir-coverage-lisa-dose">Cobertura usada</label>
+            <select id="sir-coverage-lisa-dose">
+                <option value="first_dose" selected>Primera dosis · cohorte de un año</option>
+                <option value="booster">Refuerzo · cohorte de cinco años</option>
+            </select>
+        </div>
+        <div id="sir-coverage-lisa-legend" class="phase-legend"
+             aria-label="Leyenda del cruce de SIR, cobertura y LISA"></div>
+        <div id="sir-coverage-lisa-map" class="spatial-map anomaly-lisa-map" role="img"
+             aria-label="Mapa municipal del cruce entre exceso relativo, baja cobertura y clúster High High"></div>
+        <p id="sir-coverage-lisa-status" class="age-note" role="status">Cargando cruce espacial…</p>
+        <p class="age-note">El mapa distingue el cruce HH que resiste el ajuste, el cruce solo
+            nominal y los municipios con SIR ≥ 1 y cobertura baja sin HH. Los municipios con
+            cobertura incompleta o inválida se muestran en gris claro. Los porcentajes superiores a 100 %
+            se incluyen con el tope anual. La tabla incluye también 2020–2021 y ambas dosis cuando
+            existen datos. No compare sus recuentos como si las poblaciones seleccionadas y
+            las dosis fueran iguales entre períodos.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/sir_cobertura_lisa/README_data.md">Cruce municipal de SIR, cobertura y agrupamiento espacial: Especificaciones de los datos</a>.</p>
         <h3>Conclusiones de anomalías y cobertura</h3>
         <p>Las notificaciones se distribuyen de forma desigual entre municipios, incluso al considerar
             su composición por edad. Aunque la mayoría registra menos de lo esperado según la referencia
@@ -2836,12 +2919,323 @@
             las reducciones de los grupos de primera dosis son distintas; frente a los años de pandemia,
             ambos grupos de refuerzo presentan un repunte. En conjunto, no aparece una relación uniforme
             entre menor cobertura reciente y peor evolución de las notificaciones en todas las etapas.</p>
+        <p>El cruce espacial identifica 172 municipios con SIR ≥ 1 y cobertura de primera dosis inferior
+            a 92,9 % en 2015–2019: 48 son HH nominales y 18 mantienen HH tras Benjamini–Hochberg
+            (q ≤ 0,05). La significación corresponde al LISA, no a una prueba conjunta de SIR y cobertura.</p>
+        <p>En 2020–2021 hay 18 HH nominales con primera dosis y 41 con refuerzo; en 2022–2025,
+            56 y 63, respectivamente. Ninguno mantiene HH ajustado con ocho vecinos en esos dos períodos.
+            Los 63 del refuerzo reciente proceden de 267 municipios con SIR ≥ 1 y cobertura baja;
+            otros 90 municipios tienen SIR ≥ 1 y cobertura igual o superior a 92,9 %.</p>
         <p>El análisis permite describir qué municipios combinan cobertura baja y exceso relativo,
             pero no atribuir ese exceso a la vacunación. Los grupos se forman con cobertura reciente,
             no con la historia de vacunación de las personas, y sus diferencias pueden depender también
             de la vigilancia y de otros factores territoriales. La cobertura administrativa infantil
             tampoco permite establecer la proporción inmune de toda la población.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/anomalias_cobertura/README_coverage_incidence_evolution.md">Evolución de la incidencia ajustada según cobertura: Especificaciones de los datos</a>.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="climate-lags-title">
+        <h2 id="climate-lags-title">11. Clima y rezagos semanales</h2>
+        <p>Una posible relación entre clima y varicela puede aparecer después de la semana en que
+            se mide el clima: entre una infección, el inicio de síntomas y su notificación transcurre
+            tiempo. Por eso se compara el clima inusual de cada semana con las notificaciones de esa
+            misma semana y de las cuatro siguientes. Se analizan 2008–2014, 2015–2019, 2020–2021 y
+            2022–2025 por separado; se excluyen las semanas 53.</p>
+
+
+
+        <h3>Descripción y sensibilidad de las asociaciones</h3>
+        <p>Para estudiar estas asociaciones se usan estimaciones de lluvia de CHIRPS y de lluvia,
+            humedad y temperatura de ERA5. Como contexto, el siguiente resumen muestra la disponibilidad
+            de esos datos y cuánto difieren las estimaciones de lluvia de ambas fuentes para un mismo
+            municipio y semana. Describe los datos climáticos utilizados; no incorpora las notificaciones
+            de varicela ni permite determinar cuál fuente es más precisa.</p>
+        <p id="climate-source-summary" role="status">Cargando comparación de fuentes…</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_source_comparison.md">Comparación de fuentes climáticas: Especificaciones de los datos</a>.</p>
+
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README.md">Anomalías climáticas y de notificaciones: Metodología del cálculo</a>.</p>
+        <p>La tabla muestra la asociación entre las <strong>anomalías semanales del clima y de las
+            notificaciones de varicela</strong> para el territorio y período elegidos. Una anomalía expresa
+            cuánto se aparta un valor de lo habitual para esa semana del año: con la referencia inicial,
+            se resta el promedio de la misma semana de 2008–2019, calculado para ese territorio y variable.
+            Por ejemplo, una anomalía de lluvia positiva indica una semana más lluviosa que su referencia;
+            una negativa, una semana menos lluviosa. En las notificaciones, primero se transforma la tasa
+            por 100.000 habitantes con <em>ln(1 + tasa)</em> para reducir el peso de los picos y luego se
+            resta su referencia semanal. Así se examina si las desviaciones del clima se asocian con
+            desviaciones de las notificaciones respecto a su patrón estacional habitual.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_weekly_regions.md">Panel regional de tasas, clima y anomalías: Especificaciones de los datos</a>.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_seasonal_reference.md">Referencias estacionales: Especificaciones de los datos</a>.</p>
+        <p>Por ejemplo, la correlación pregunta: «Cuando llueve más de lo habitual para esa época,
+            ¿las notificaciones también están por encima de lo habitual?». Con rezago de dos semanas,
+            pregunta lo mismo sobre las notificaciones dos semanas después.</p>
+        <p>Cada fila corresponde a una variable climática y un rezago. Un rezago de 2 compara la anomalía
+            del clima con la anomalía de notificaciones de dos semanas después; «Semanas comparadas» cuenta
+            las parejas con ambos datos válidos. Se muestran resultados para Colombia, departamentos y
+            pisos térmicos; la temperatura aparece al elegir un piso o departamento y la vista inicial
+            muestra el piso frío.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_thermal_floors.md">Clasificación municipal por piso térmico: Especificaciones de los datos</a>.</p>
+
+        <div class="weekly-filter">
+            <label for="climate-reference">Referencia y tratamiento de tendencia</label>
+            <select id="climate-reference">
+                <option value="common_2008_2019">Referencia común 2008–2019</option>
+                <option value="common_2008_2019_detrended">Referencia 2008–2019 · sin tendencia lineal</option>
+                <option value="common_2008_2014">Referencia común prevacunal 2008–2014</option>
+                <option value="period_reference">Referencia de cada período · cálculo anterior</option>
+            </select>
+        </div>
+        <p id="climate-reference-note" class="age-note" role="status"></p>
+        <div class="spatial-controls">
+            <label for="climate-region">Territorio</label>
+            <select id="climate-region"><option value="CO">Colombia</option></select>
+            <label for="climate-period">Período</label>
+            <select id="climate-period">
+                <option value="2008-2014">2008–2014</option>
+                <option value="2015-2019" selected>2015–2019</option>
+                <option value="2020-2021">2020–2021</option>
+                <option value="2022-2025">2022–2025</option>
+            </select>
+        </div>
+        <div id="climate-table-filters">
+            <fieldset class="secondary-age-options">
+                <legend>Variable climática (fuente) · filtrar tabla</legend>
+                <label><input type="checkbox" name="climate-table-variable" value="chirps" checked> Precipitación CHIRPS</label>
+                <label><input type="checkbox" name="climate-table-variable" value="era5" checked> Precipitación ERA5</label>
+                <label><input type="checkbox" name="climate-table-variable" value="humidity_specific" checked> Humedad específica ERA5</label>
+                <label><input type="checkbox" name="climate-table-variable" value="humidity_relative" checked> Humedad relativa ERA5</label>
+                <label><input type="checkbox" name="climate-table-variable" value="temperature" checked> Temperatura ERA5</label>
+            </fieldset>
+            <fieldset class="secondary-age-options">
+                <legend>Rezago (semanas) · filtrar tabla</legend>
+                <label><input type="checkbox" name="climate-table-lag" value="0" checked> 0</label>
+                <label><input type="checkbox" name="climate-table-lag" value="1" checked> 1</label>
+                <label><input type="checkbox" name="climate-table-lag" value="2" checked> 2</label>
+                <label><input type="checkbox" name="climate-table-lag" value="3" checked> 3</label>
+                <label><input type="checkbox" name="climate-table-lag" value="4" checked> 4</label>
+            </fieldset>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <caption id="climate-lag-caption">Asociación de la anomalía climática en t − k con la anomalía de notificaciones en t</caption>
+                <thead><tr><th scope="col">Variable climática (fuente)</th><th scope="col">Rezago (semanas)</th>
+                    <th scope="col">Semanas comparadas</th><th scope="col">Pearson r</th><th scope="col">Spearman ρ</th></tr></thead>
+                <tbody id="climate-lag-table"><tr><td colspan="5">Cargando correlaciones…</td></tr></tbody>
+            </table>
+        </div>
+        <p class="age-note">«—» indica menos de 30 parejas válidas o una serie constante. Estos
+            coeficientes son descriptivos: vigilancia, vacunación y otros factores también afectan
+            las notificaciones.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_lag_correlations.md">Correlaciones por región y piso térmico: Especificaciones de los datos</a>.</p>
+        <h4>Correlación según el rezago</h4>
+        <p>Este gráfico muestra cómo cambia la correlación entre la anomalía del clima y la de las notificaciones
+            a medida que aumenta el rezago, de 0 a 4 semanas. Usa el <strong>territorio y el período seleccionados arriba</strong>
+            (por defecto, piso frío y 2015–2019) y la referencia estacional común 2008–2019; el alcance puede ser Colombia,
+            un departamento o un piso térmico, según lo elegido. Cada línea es una variable climática y el eje vertical,
+            el coeficiente seleccionado. Si existiera un efecto diferido, la correlación debería crecer con el rezago.</p>
+        <div class="spatial-controls">
+            <label for="climate-correlation-method">Coeficiente en el gráfico</label>
+            <select id="climate-correlation-method"><option value="pearson_r">Pearson r</option><option value="spearman_r">Spearman ρ</option></select>
+        </div>
+        <fieldset id="climate-variable-options" class="secondary-age-options">
+            <legend>Variables climáticas visibles en el gráfico</legend>
+        </fieldset>
+        <div id="climate-lag-chart" class="chart" role="img"
+             aria-label="Correlaciones climáticas por variable y rezago semanal">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_lag_sensitivity.md">Sensibilidad de las correlaciones por período: Especificaciones de los datos</a>.</p>
+        <h4>Comparación entre pisos térmicos y departamentos</h4>
+        <p>Cada celda correlaciona la anomalía climática de la semana <em>t − k</em> con la
+            anomalía de <em>log(1 + tasa semanal de notificación por 100.000 habitantes)</em> en
+            la semana <em>t</em>, dentro del piso o departamento indicado. El coeficiente usa todos
+            los pares semanales válidos del año o período elegido en esta matriz; el tipo de correlación
+            es el seleccionado arriba. El color
+            conserva la misma escala entre estratos y períodos; una celda vacía indica que no hubo
+            un coeficiente estimable.</p>
+        <div class="spatial-controls">
+            <label for="climate-comparison-horizon">Año o período de la matriz</label>
+            <select id="climate-comparison-horizon">
+                <optgroup label="Períodos">
+                    <option value="2008-2014">2008–2014</option>
+                    <option value="2015-2019" selected>2015–2019</option>
+                    <option value="2020-2021">2020–2021</option>
+                    <option value="2022-2025">2022–2025</option>
+                </optgroup>
+            </select>
+            <label for="climate-comparison-mode">Estratificación</label>
+            <select id="climate-comparison-mode">
+                <option value="floors">Pisos térmicos</option>
+                <option value="departments">Departamentos</option>
+            </select>
+            <label for="climate-comparison-variable">Variable climática</label>
+            <select id="climate-comparison-variable">
+                <option value="temperature" selected>Temperatura media ERA5</option>
+                <option value="chirps">Precipitación CHIRPS</option>
+                <option value="era5">Precipitación ERA5</option>
+                <option value="humidity_specific">Humedad específica ERA5</option>
+                <option value="humidity_relative">Humedad relativa ERA5</option>
+            </select>
+        </div>
+        <p class="age-note">La animación recorre los cuatro períodos o los años 2008–2025 según el tipo
+            de horizonte elegido. Conserva la variable, la estratificación y la escala de color.</p>
+        <div class="climate-map-player">
+            <button id="climate-comparison-play" type="button" aria-label="Reproducir matriz">▶ Reproducir</button>
+            <label for="climate-comparison-timeline">Línea de tiempo</label>
+            <input id="climate-comparison-timeline" type="range" min="0" max="3" value="1">
+            <output id="climate-comparison-frame" for="climate-comparison-timeline">2015–2019</output>
+            <label for="climate-comparison-speed">Velocidad</label>
+            <select id="climate-comparison-speed">
+                <option value="0.5">0,5× · 1600 ms</option>
+                <option value="1" selected>1× · 800 ms</option>
+                <option value="2">2× · 400 ms</option>
+            </select>
+        </div>
+        <div id="climate-comparison-chart" class="chart" role="img"
+             aria-label="Matriz de correlaciones climáticas por piso térmico o departamento y rezago semanal">Cargando gráfico…</div>
+        <p id="climate-comparison-summary" class="age-note" role="status"></p>
+        <p class="age-note">La matriz anual selecciona las semanas de notificación del año y usa la referencia
+            elegida arriba. Los coeficientes anuales tienen menos pares y pueden ser más inestables.
+            En el cálculo anterior por período, la referencia de 2020–2021 solo tiene dos años: las anomalías
+            de un año son las opuestas a las del otro y las correlaciones a rezago cero son iguales por construcción.
+            Esa igualdad no es evidencia independiente de estabilidad. La vista principal usa la referencia fija de doce años.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_lag_sensitivity_annual.md">Sensibilidad anual de las correlaciones: Especificaciones de los datos</a>.</p>
+        <h3>Municipios que destacan por su correlación</h3>
+        <p>Las mismas correlaciones se calculan por municipio, para las 1.103 entidades del panel climático, por período y rezago.
+            A escala municipal las notificaciones semanales son escasas (muchas semanas sin casos), por lo que la correlación
+            es inestable y propensa a ruido. Esta tabla muestra solo los municipios que superan un filtro de robustez
+            —al menos 52 semanas con algún caso y 100 semanas comparadas— y, de cada uno, su correlación de Pearson más
+            fuerte por período. Es una lista exploratoria para detectar candidatos, no evidencia de asociación: conviene
+            leer el coeficiente junto a las semanas con casos y contrastar Pearson con Spearman.</p>
+        <div class="weekly-filter">
+            <label for="climate-municipal-period">Período</label>
+            <select id="climate-municipal-period">
+                <option value="all" selected>Todos los períodos</option>
+                <option value="2008-2014">2008–2014</option>
+                <option value="2015-2019">2015–2019</option>
+                <option value="2020-2021">2020–2021</option>
+                <option value="2022-2025">2022–2025</option>
+            </select>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <caption>Municipios con filtro de robustez, ordenados por el mayor valor absoluto de Pearson. Se muestran hasta 50 filas.</caption>
+                <thead><tr><th scope="col">Municipio · código</th><th scope="col">Departamento</th><th scope="col">Período</th>
+                    <th scope="col">Variable climática</th><th scope="col">Rezago (semanas)</th><th scope="col">Semanas comparadas</th>
+                    <th scope="col">Semanas con casos</th><th scope="col">Pearson r</th><th scope="col">Spearman ρ</th></tr></thead>
+                <tbody id="climate-municipal-table"><tr><td colspan="9">Cargando municipios…</td></tr></tbody>
+            </table>
+        </div>
+        <p id="climate-municipal-summary" class="age-note" role="status"></p>
+        <p class="age-note">Un coeficiente alto sobre pocas semanas con casos es muy probablemente ruido. La mayoría de los
+            valores más altos corresponden a 2020–2021, donde la pandemia alteró a la vez clima observado, movilidad y notificación.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_lag_correlations_municipal.md">Correlaciones climáticas municipales: Especificaciones de los datos</a>.</p>
+        <h3>Tendencia y autocorrelación: diagnóstico descriptivo</h3>
+        <p>Este diagnóstico usa el territorio y período seleccionados arriba y la referencia común 2008–2019.
+            «Anomalía común» muestra las desviaciones respecto al promedio histórico de la misma semana
+            del año. Para obtener la versión «Sin tendencia lineal», se ajusta una regresión lineal simple
+            por mínimos cuadrados de esas anomalías frente al tiempo, por separado para cada territorio,
+            período y variable. La recta resume el aumento o disminución promedio durante ese período;
+            su pendiente expresa el cambio por año, en las unidades de la serie. Después se resta a cada
+            anomalía el valor estimado por la recta en esa fecha. Lo que queda son los residuos de la
+            regresión, es decir, las anomalías después de retirar ese movimiento lineal general.
+            El objetivo es examinar si las anomalías de semanas cercanas siguen relacionadas después de
+            descontar la tendencia estimada por la regresión.</p>
+        <p>La función de autocorrelación (ACF, por sus siglas en inglés) mide cuánto se relacionan las anomalías
+            de una serie con sus propios valores de semanas anteriores. Por ejemplo, la ACF de 1 semana compara
+            cada anomalía con la de una semana antes y permite examinar si las desviaciones de lo habitual
+            tienden a persistir. Se calcula por separado para el clima y las notificaciones, con separaciones
+            exactas de 1, 4, 13 o 52 semanas, conservando los huecos del calendario.
+            Comparar la ACF de ambas versiones permite examinar cuánto depende esa persistencia de la
+            tendencia lineal. Estos resultados son descriptivos: retirar la recta no elimina todos los
+            patrones temporales ni explica sus causas. No son pruebas de significación ni una corrección causal.</p>
+        <div class="weekly-filter">
+            <label for="climate-diagnostics-variable">Variable climática del diagnóstico</label>
+            <select id="climate-diagnostics-variable">
+                <option value="chirps">Precipitación CHIRPS</option>
+                <option value="era5">Precipitación ERA5</option>
+                <option value="humidity_specific">Humedad específica ERA5</option>
+                <option value="humidity_relative">Humedad relativa ERA5</option>
+                <option value="temperature">Temperatura ERA5</option>
+            </select>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <caption id="climate-diagnostics-caption">Diagnóstico temporal</caption>
+                <thead><tr><th scope="col">Serie</th><th scope="col">Tratamiento</th><th scope="col">Semanas válidas</th>
+                    <th scope="col">Pendiente/año</th><th scope="col">ACF 1</th><th scope="col">ACF 4</th>
+                    <th scope="col">ACF 13</th><th scope="col">ACF 52</th></tr></thead>
+                <tbody id="climate-diagnostics-table"><tr><td colspan="8">Cargando diagnóstico…</td></tr></tbody>
+            </table>
+        </div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_temporal_diagnostics.md">Tendencia y función de autocorrelación: Especificaciones de los datos</a>.</p>
+        <br>
+        <h3>Comprobación temporal retrospectiva: ajuste separado de la evaluación</h3>
+        <p>Esta tabla examina si añadir una variable climática reduce el error al estimar las notificaciones
+            del territorio elegido. Un primer modelo estima las notificaciones usando su patrón habitual
+            según la semana del año y su aumento o disminución general a lo largo del tiempo.
+            Un segundo modelo usa esa misma información y añade la anomalía de una variable climática,
+            como la lluvia. Se comparan sus errores para ver si incluir el clima mejora la estimación.</p>
+        <p><strong>Rezago fijado:</strong> separación entre el clima y las notificaciones; un 2 usa el clima
+            de una semana para estimar las notificaciones de dos semanas después. Para cada variable se eligió
+            entre 0 y 4 semanas el rezago con menor error en evaluaciones de 2015–2019, ajustando siempre con
+            años anteriores y exigiendo al menos tres años evaluables. Después se ajustó con 2008–2019 y se
+            mantuvieron fijos el rezago, la referencia estacional y los coeficientes para evaluar 2022–2025,
+            cuyos errores muestra la tabla. 2020–2021 queda fuera del ajuste y la evaluación.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_temporal_validation.md">Comprobación temporal retrospectiva: Metodología para la estimación</a>.</p>
+        <p><strong>Semanas evaluadas:</strong> semanas de 2022–2025 con notificaciones y clima disponibles
+            para el rezago elegido. La cantidad puede variar entre variables por datos ausentes o fechas
+            que no se pueden emparejar; los modelos con y sin clima se comparan en las mismas semanas.</p>
+        <p>En la tabla, las columnas <strong>«RMSE sin clima» y «RMSE con clima»</strong> muestran el error
+            de cada modelo en la escala log(1 + tasa); cuanto menor, mejor.
+            La columna <strong>«Ganancia ECM e intervalo nominal 95 %»</strong> muestra la reducción porcentual
+            del error cuadrático medio (ECM), calculada como
+            100 × (1 − ECM con clima / ECM sin clima). Una ganancia negativa indica que añadir clima empeora
+            la estimación. Las columnas de Pearson describen la correlación entre las anomalías del clima
+            y de las notificaciones en 2008–2019 y 2022–2025; la ganancia mide si incorporar clima mejora
+            el modelo que ya incluye estacionalidad y tendencia.</p>
+        <p class="age-note">La evaluación utiliza clima observado y años que el proyecto ya exploró.
+            Es una comprobación retrospectiva con ajuste separado, no una validación prospectiva independiente,
+            un pronóstico operativo ni una estimación del efecto causal del clima o de la vacuna.
+            El referente lineal puede fallar ante cambios de etapa. Las variables se evalúan por separado, sin
+            ajustar simultáneamente sus correlaciones mutuas ni todos los factores de confusión.</p>
+        <div class="weekly-filter">
+            <label for="climate-validation-region">Territorio de la comprobación temporal</label>
+            <select id="climate-validation-region">
+                <option value="PISO_FRIO">Piso frío (&lt;18 °C)</option>
+            </select>
+            <label for="climate-validation-block">Bloques temporales para el intervalo</label>
+            <select id="climate-validation-block">
+                <option value="4">4 semanas</option>
+                <option value="13" selected>13 semanas</option>
+                <option value="26">26 semanas</option>
+            </select>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <caption id="climate-validation-caption">Ajuste 2008–2019 y comprobación 2022–2025</caption>
+                <thead><tr><th scope="col">Variable</th><th scope="col">Rezago fijado</th><th scope="col">Semanas evaluadas</th>
+                    <th scope="col">Pearson ajuste</th><th scope="col">Pearson evaluación</th>
+                    <th scope="col">RMSE sin clima</th><th scope="col">RMSE con clima</th>
+                    <th scope="col">Ganancia ECM e intervalo nominal 95 %</th></tr></thead>
+                <tbody id="climate-validation-table"><tr><td colspan="8">Cargando comprobación…</td></tr></tbody>
+            </table>
+        </div>
+        <p id="climate-validation-summary" class="age-note" role="status"></p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_temporal_validation_data.md">Datos de la comprobación temporal retrospectiva: Especificaciones de los datos</a>.</p>
+        <p class="age-note">Los intervalos remuestrean bloques de semanas consecutivas, usando los mismos bloques
+            para ambos referentes. No unen huecos, no incorporan la incertidumbre del ajuste o de la selección de rezago
+            y no se ajustan por comparaciones múltiples. Cambiar la longitud del bloque muestra sensibilidad;
+            ninguna longitud garantiza recoger toda la dependencia temporal.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/clima_rezagos/README_robustness_metadata.md">Parámetros y alcance del análisis climático: Especificaciones de los datos</a>.</p>
+        <h3>Conclusiones</h3>
+        <div class="climate-lags-conclusions">
+            <p>La asociación entre las anomalías del clima y las de las notificaciones es débil en las tres escalas analizadas: nacional, departamental y por pisos térmicos. A nivel nacional la mediana del valor absoluto de la correlación de Pearson va de 0,05 en 2008–2014 a 0,23 en 2020–2021, y fuera de la pandemia ninguna variable supera 0,26. Son coeficientes pequeños: el clima inusual de una semana explica una fracción mínima de las desviaciones de las notificaciones respecto a su patrón estacional, y conviene leerlos como correlaciones descriptivas y no como una relación establecida.</p>
+            <p>Rezagar el clima entre una y cuatro semanas no hace aparecer una señal mayor en ninguna de las escalas. Si existiera un efecto diferido entre el clima, la infección y su notificación, las correlaciones deberían crecer con el rezago; no lo hacen. A nivel nacional incluso decaen levemente: en Colombia 2015–2019 la humedad específica pasa de 0,26 en rezago cero a 0,23 en rezago cuatro, y la precipitación ERA5 de 0,19 a 0,15. A nivel departamental y por pisos térmicos no hay un cambio sistemático con el rezago, ni al alza ni a la baja. El rezago no revela una relación oculta por el tiempo de incubación.</p>
+            <p>La correlación más fuerte del conjunto, la humedad relativa en 2020–2021 (r = −0,40), coincide con la pandemia y es frágil. Su Spearman cae a −0,21, una distancia grande entre ambos coeficientes que indica que la correlación pesa sobre unos pocos puntos extremos y no sobre un patrón sostenido. Ese período mezcla además caídas simultáneas de movilidad, contactos y notificación, así que no puede leerse como un vínculo climático limpio.</p>
+            <p>La estratificación por pisos térmicos y departamentos tampoco descubre asociaciones fuertes. El mayor coeficiente por piso en 2015–2019 ronda 0,32–0,34 (temperatura en el frío, humedad específica en el templado), y entre los 3.300 pares de departamento, variable, rezago y período, solo el 4 % supera 0,3 en valor absoluto, 57 superan 0,4 y apenas cinco superan 0,5. Esos cinco son de 2020–2021 (temperatura en Risaralda 0,57, Huila 0,53 y Antioquia 0,52), de nuevo el período pandémico y con un Spearman bastante menor (0,36, 0,48 y 0,30), la misma fragilidad del párrafo anterior. La temperatura, que a priori sería la candidata más plausible, tiene fuera de la pandemia una correlación mediana de 0,05 y cambia de signo entre territorios.</p>
+            <p>El cálculo municipal tampoco revela un grupo de municipios con una asociación clara. Tras filtrar por robustez (al menos 52 semanas con casos y 100 semanas comparadas), 694 municipios dejan algún coeficiente, pero su |r| mediano es 0,15, el máximo es 0,503 y solo 15 coeficientes pasan de 0,40, diez de ellos en 2020–2021. Los pocos valores altos descansan en series escasas o en el período pandémico, de modo que funcionan como candidatos a revisar y no como evidencia de una relación local.</p>
+            <p>La prueba más exigente confirma el panorama: añadir una variable climática no mejora la estimación de las notificaciones. En la comprobación retrospectiva sobre 2022–2025, con el rezago y la referencia fijados de antemano, la ganancia de error cuadrático medio es negativa en cerca de dos tercios de los casos y a nivel nacional empeora con las cuatro variables. Un modelo que ya incorpora estacionalidad y tendencia no gana capacidad al sumarle clima.</p>
+            <p>En conjunto, la varicela notificada no muestra una dependencia clara del clima en esta escala semanal, ni directa ni rezagada, ni mejora las estimaciones basadas en su patrón estacional. El análisis es descriptivo y tiene límites conocidos: usa clima observado, evalúa las variables por separado sin controlar su confusión mutua, y la notificación está moldeada por la vacunación y la vigilancia tanto como por la enfermedad. La lectura prudente es que, si hay una huella climática, es pequeña y queda por debajo del ruido de la notificación.</p>
+        </div>
+
     </section>
 
     <section class="panel" aria-labelledby="method-title">

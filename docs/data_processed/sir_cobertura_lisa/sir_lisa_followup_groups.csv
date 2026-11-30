@@ -1,0 +1,5 @@
+group,municipalities,median_years_sir_ge_1,all_four_years_sir_ge_1,median_years_joint,municipalities_with_3_climate_years,median_humidity_g_kg,median_temperature_c,median_precipitation_mm,median_missing_onset_pct,median_delay_over_7_pct,median_notified_elsewhere_pct,median_population_under_15_pct
+candidate_without_hh,204,3.000000,35,2.000000,197,13.288313,18.751565,1906.639956,0.000000,11.288636,5.555556,22.933974
+high_coverage_high_sir,90,3.000000,17,1.000000,89,12.854035,17.786259,1493.605382,0.000000,10.206330,6.147099,22.695330
+other_valid,745,0.000000,0,0.000000,724,13.935083,19.782315,2205.137091,0.000000,11.651584,11.111111,24.775288
+triple_nominal,63,3.000000,24,2.000000,62,13.506407,18.283010,1520.491680,0.000000,10.505837,10.344828,21.482471
