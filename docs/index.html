@@ -1292,6 +1292,35 @@
             La densidad es un promedio territorial, no una medida de hacinamiento. Ambas razones usan la población como parte del cálculo:
             su asociación descriptiva no demuestra un efecto causal de la densidad sobre la incidencia.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
+        <h3 id="territorial-reporting-title">Entidades representadas, registros de notificación y denominadores</h3>
+        <p>El panel geográfico incluye 1.122 entidades por año porque completa los códigos del MGN 2025.
+            Su presencia en una tabla o un mapa no significa que hayan registrado notificaciones ese año.
+            Este diagnóstico distingue los registros encontrados de los ceros usados para completar el panel.</p>
+        <div class="table-scroll">
+            <table>
+                <caption>Disponibilidad anual de registros y denominadores · 2008–2025</caption>
+                <thead><tr><th scope="col">Año</th><th scope="col">Entidades del panel</th>
+                    <th scope="col">Con registro de notificación</th><th scope="col">Sin registro: cero asignado</th>
+                    <th scope="col">Sin población válida para incidencia</th><th scope="col">Sin área válida para densidad</th></tr></thead>
+                <tbody id="territorial-reporting-table"><tr><td colspan="6">Cargando diagnóstico anual…</td></tr></tbody>
+            </table>
+        </div>
+        <p id="territorial-reporting-status" class="age-note" role="status"></p>
+        <ul class="notes">
+            <li><strong>Con registro:</strong> se encontró al menos una fila de notificaciones de la entidad en ese año.
+                Esto no demuestra que la notificación haya sido continua ni que la vigilancia sea completa.</li>
+            <li><strong>Cero asignado:</strong> no se encontró una fila de notificaciones de la entidad y se usó cero
+                para completar un año con información nacional. Es una convención del análisis: no demuestra ausencia
+                de casos ni permite distinguirla de una falta de notificación.</li>
+            <li><strong>Denominadores no válidos:</strong> la población o el área está ausente o no es positiva.
+                Sin población válida no se calcula la incidencia; sin área válida no se calcula la densidad.
+                Estas columnas pueden coincidir con cualquiera de las dos categorías de registro y no deben sumarse a ellas.</li>
+        </ul>
+        <p class="age-note">«Con registro» y «cero asignado» suman el universo del panel de cada año.
+            Se conserva la geografía MGN 2025 para todos los años; los cambios territoriales pueden afectar los denominadores históricos.
+            Estos conteos describen disponibilidad en los archivos analizados, no suficiencia ni representatividad de la vigilancia.
+            No se dispone de notificación negativa para identificar con certeza los ceros verdaderos.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Panel de registros y denominadores: Especificaciones de los datos</a>.</p>
         <div>
             <!--      <section class="panel" aria-labelledby="annual-findings-title">-->
             <h3 id="annual-findings-title">Conclusiones de las series anuales · Colombia</h3>
