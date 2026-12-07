@@ -195,6 +195,7 @@ Python del proyecto (pandas, numpy e ijson) y el ejecutable `duckdb` en `PATH`:
 ```bash
 .venv/bin/python scripts/generate_population_density.py
 .venv/bin/python -m unittest discover -s tests -p 'test_population_density.py'
+.venv/bin/python -m unittest discover -s tests -p 'test_historical_population_harmonization.py'
 node tests/test_population_density_visual.js
 ```
 

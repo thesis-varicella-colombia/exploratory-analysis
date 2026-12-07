@@ -21,6 +21,33 @@ function parsePopulationDensityCsv(text){
   return rows;
 }
 
+function territorialReportingSummary(rows){
+  const years=[...new Set(rows.filter(row=>row.year>=2008&&row.year<=2025).map(row=>row.year))].sort((a,b)=>a-b);
+  return years.map(year=>{
+    const selected=rows.filter(row=>row.year===year);
+    const withRecord=selected.filter(row=>row.notification_record_present===true).length;
+    return {year,entities:selected.length,withRecord,assignedZero:selected.length-withRecord,
+      missingPopulation:selected.filter(row=>!(Number.isFinite(row.population)&&row.population>0)).length,
+      missingArea:selected.filter(row=>!(Number.isFinite(row.area_km2)&&row.area_km2>0)).length};
+  });
+}
+
+function renderTerritorialReporting(rows){
+  const body=document.querySelector("#territorial-reporting-table"),status=document.querySelector("#territorial-reporting-status");
+  body.replaceChildren();
+  const summary=territorialReportingSummary(rows),number=new Intl.NumberFormat("es-CO");
+  for(const record of summary){
+    const tr=document.createElement("tr");
+    for(const key of ["year","entities","withRecord","assignedZero","missingPopulation","missingArea"]){
+      const cell=document.createElement(key==="year"?"th":"td");
+      if(key==="year")cell.scope="row";
+      cell.textContent=key==="year"?String(record[key]):number.format(record[key]);tr.append(cell);
+    }
+    body.append(tr);
+  }
+  status.textContent=`${summary.length} años. Las entidades con registro y las de cero asignado se cuentan antes de excluir denominadores no válidos.`;
+}
+
 function populationDensityRows(rows,year){
   return rows.filter(row=>row.year===Number(year)&&row.status==="available"&&row.density_per_km2>0);
 }
@@ -85,6 +112,7 @@ async function initPopulationDensity(){
     const response=await fetch(POPULATION_DENSITY_URL);
     if(!response.ok)throw new Error("No se pudieron cargar los datos municipales");
     const rows=parsePopulationDensityCsv(await response.text());
+    renderTerritorialReporting(rows);
     const years=[...new Set(rows.map(row=>row.year))].sort((a,b)=>b-a);
     for(const year of years){const option=document.createElement("option");option.value=String(year);option.textContent=year===2007?"2007 (solo diagnóstico)":String(year);yearInput.append(option);}
     yearInput.value=String(years[0]);
@@ -118,6 +146,7 @@ async function initPopulationDensity(){
     yearInput.addEventListener("change",refresh);initPopulationDensityPlayer(yearInput,refresh);
     yearInput.disabled=false;document.querySelector("#population-density-controls").disabled=false;caption(Number(yearInput.value));
   }catch(error){status.textContent=`No se pudieron mostrar las gráficas de densidad: ${error.message}`;
+    if(document.querySelector("#territorial-reporting-table").textContent.includes("Cargando"))document.querySelector("#territorial-reporting-status").textContent=`No se pudo cargar el diagnóstico territorial: ${error.message}`;
     console.error(error);}
 }
 
