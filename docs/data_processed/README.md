@@ -17,6 +17,7 @@ sin duplicarla.
 | anomalias_cobertura | Casos observados/esperados, SIR, referencias por edad, comparaciones temporales y diagnóstico de ceros. |
 | sir_cobertura_lisa | Cruce de SIR, cobertura y LISA; seguimiento, selección y sensibilidad de cobertura. |
 | clima_rezagos | Series climáticas regionales, correlaciones, referencias, sensibilidad y validación temporal. |
+| analisis_secundarios | Hospitalizaciones, fallecimientos, área de residencia, demoras y desgloses complementarios. |
 | cartografia | GeoJSON municipal compartido por mapas y análisis. |
 
 «Impacto vacunación y cambios en la distribución etaria» reutiliza las series

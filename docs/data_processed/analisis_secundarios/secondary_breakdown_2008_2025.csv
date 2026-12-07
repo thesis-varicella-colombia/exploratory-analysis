@@ -1,0 +1,685 @@
+year,dimension,category,notifications,share_of_all_pct,all_notifications,available
+2008,Fuente de notificación,Rutinaria,,,63592,False
+2008,Fuente de notificación,Búsqueda activa institucional (BAI),,,63592,False
+2008,Fuente de notificación,Vigilancia intensificada,,,63592,False
+2008,Fuente de notificación,Búsqueda activa comunitaria,,,63592,False
+2008,Fuente de notificación,Investigaciones,,,63592,False
+2008,Clasificación inicial,Sospechoso,0.000000,0.000000,63592,True
+2008,Clasificación inicial,Probable,0.000000,0.000000,63592,True
+2008,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,63592,True
+2008,Clasificación inicial,Confirmado por clínica,62778.000000,98.719965,63592,True
+2008,Clasificación inicial,Confirmado por nexo,814.000000,1.280035,63592,True
+2008,Ajuste de caso,Sin ajuste,63584.000000,99.987420,63592,True
+2008,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,63592,True
+2008,Ajuste de caso,Confirmado por clínica,7.000000,0.011008,63592,True
+2008,Ajuste de caso,Confirmado por nexo,1.000000,0.001573,63592,True
+2008,Ajuste de caso,Otro ajuste,0.000000,0.000000,63592,True
+2008,Régimen de afiliación,Contributivo,39613.000000,62.292427,63592,True
+2008,Régimen de afiliación,Subsidiado,14561.000000,22.897534,63592,True
+2008,Régimen de afiliación,Excepción,1111.000000,1.747075,63592,True
+2008,Régimen de afiliación,Especial,1572.000000,2.472009,63592,True
+2008,Régimen de afiliación,No asegurado,6735.000000,10.590955,63592,True
+2008,Estrato socioeconómico,Estrato 1,,,63592,False
+2008,Estrato socioeconómico,Estrato 2,,,63592,False
+2008,Estrato socioeconómico,Estrato 3,,,63592,False
+2008,Estrato socioeconómico,Estrato 4,,,63592,False
+2008,Estrato socioeconómico,Estrato 5,,,63592,False
+2008,Estrato socioeconómico,Estrato 6,,,63592,False
+2008,Grupos especiales,Discapacidad,0.000000,0.000000,63592,True
+2008,Grupos especiales,Desplazamiento,269.000000,0.423009,63592,True
+2008,Grupos especiales,Migrantes,73.000000,0.114794,63592,True
+2008,Grupos especiales,Población carcelaria,48.000000,0.075481,63592,True
+2008,Grupos especiales,Gestantes,0.000000,0.000000,63592,True
+2008,Grupos especiales,Indigencia,0.000000,0.000000,63592,True
+2008,Grupos especiales,ICBF,0.000000,0.000000,63592,True
+2008,Grupos especiales,Madres comunitarias,0.000000,0.000000,63592,True
+2008,Grupos especiales,Desmovilizados,0.000000,0.000000,63592,True
+2008,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,63592,True
+2008,Grupos especiales,Víctimas de violencia,0.000000,0.000000,63592,True
+2008,Grupos especiales,Otros grupos,63202.000000,99.386715,63592,True
+2009,Fuente de notificación,Rutinaria,,,72603,False
+2009,Fuente de notificación,Búsqueda activa institucional (BAI),,,72603,False
+2009,Fuente de notificación,Vigilancia intensificada,,,72603,False
+2009,Fuente de notificación,Búsqueda activa comunitaria,,,72603,False
+2009,Fuente de notificación,Investigaciones,,,72603,False
+2009,Clasificación inicial,Sospechoso,0.000000,0.000000,72603,True
+2009,Clasificación inicial,Probable,0.000000,0.000000,72603,True
+2009,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,72603,True
+2009,Clasificación inicial,Confirmado por clínica,72009.000000,99.181852,72603,True
+2009,Clasificación inicial,Confirmado por nexo,594.000000,0.818148,72603,True
+2009,Ajuste de caso,Sin ajuste,72032.000000,99.213531,72603,True
+2009,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,72603,True
+2009,Ajuste de caso,Confirmado por clínica,467.000000,0.643224,72603,True
+2009,Ajuste de caso,Confirmado por nexo,8.000000,0.011019,72603,True
+2009,Ajuste de caso,Otro ajuste,96.000000,0.132226,72603,True
+2009,Régimen de afiliación,Contributivo,41802.000000,57.576133,72603,True
+2009,Régimen de afiliación,Subsidiado,20763.000000,28.597992,72603,True
+2009,Régimen de afiliación,Excepción,1093.000000,1.505447,72603,True
+2009,Régimen de afiliación,Especial,2105.000000,2.899329,72603,True
+2009,Régimen de afiliación,No asegurado,6840.000000,9.421098,72603,True
+2009,Estrato socioeconómico,Estrato 1,,,72603,False
+2009,Estrato socioeconómico,Estrato 2,,,72603,False
+2009,Estrato socioeconómico,Estrato 3,,,72603,False
+2009,Estrato socioeconómico,Estrato 4,,,72603,False
+2009,Estrato socioeconómico,Estrato 5,,,72603,False
+2009,Estrato socioeconómico,Estrato 6,,,72603,False
+2009,Grupos especiales,Discapacidad,0.000000,0.000000,72603,True
+2009,Grupos especiales,Desplazamiento,0.000000,0.000000,72603,True
+2009,Grupos especiales,Migrantes,0.000000,0.000000,72603,True
+2009,Grupos especiales,Población carcelaria,0.000000,0.000000,72603,True
+2009,Grupos especiales,Gestantes,0.000000,0.000000,72603,True
+2009,Grupos especiales,Indigencia,0.000000,0.000000,72603,True
+2009,Grupos especiales,ICBF,0.000000,0.000000,72603,True
+2009,Grupos especiales,Madres comunitarias,0.000000,0.000000,72603,True
+2009,Grupos especiales,Desmovilizados,0.000000,0.000000,72603,True
+2009,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,72603,True
+2009,Grupos especiales,Víctimas de violencia,0.000000,0.000000,72603,True
+2009,Grupos especiales,Otros grupos,72603.000000,100.000000,72603,True
+2010,Fuente de notificación,Rutinaria,,,73979,False
+2010,Fuente de notificación,Búsqueda activa institucional (BAI),,,73979,False
+2010,Fuente de notificación,Vigilancia intensificada,,,73979,False
+2010,Fuente de notificación,Búsqueda activa comunitaria,,,73979,False
+2010,Fuente de notificación,Investigaciones,,,73979,False
+2010,Clasificación inicial,Sospechoso,0.000000,0.000000,73979,True
+2010,Clasificación inicial,Probable,0.000000,0.000000,73979,True
+2010,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,73979,True
+2010,Clasificación inicial,Confirmado por clínica,73119.000000,98.837508,73979,True
+2010,Clasificación inicial,Confirmado por nexo,860.000000,1.162492,73979,True
+2010,Ajuste de caso,Sin ajuste,73113.000000,98.829398,73979,True
+2010,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,73979,True
+2010,Ajuste de caso,Confirmado por clínica,536.000000,0.724530,73979,True
+2010,Ajuste de caso,Confirmado por nexo,26.000000,0.035145,73979,True
+2010,Ajuste de caso,Otro ajuste,304.000000,0.410927,73979,True
+2010,Régimen de afiliación,Contributivo,43903.000000,59.345220,73979,True
+2010,Régimen de afiliación,Subsidiado,21374.000000,28.891983,73979,True
+2010,Régimen de afiliación,Excepción,943.000000,1.274686,73979,True
+2010,Régimen de afiliación,Especial,2389.000000,3.229295,73979,True
+2010,Régimen de afiliación,No asegurado,5370.000000,7.258817,73979,True
+2010,Estrato socioeconómico,Estrato 1,,,73979,False
+2010,Estrato socioeconómico,Estrato 2,,,73979,False
+2010,Estrato socioeconómico,Estrato 3,,,73979,False
+2010,Estrato socioeconómico,Estrato 4,,,73979,False
+2010,Estrato socioeconómico,Estrato 5,,,73979,False
+2010,Estrato socioeconómico,Estrato 6,,,73979,False
+2010,Grupos especiales,Discapacidad,0.000000,0.000000,73979,True
+2010,Grupos especiales,Desplazamiento,248.000000,0.335230,73979,True
+2010,Grupos especiales,Migrantes,41.000000,0.055421,73979,True
+2010,Grupos especiales,Población carcelaria,84.000000,0.113546,73979,True
+2010,Grupos especiales,Gestantes,0.000000,0.000000,73979,True
+2010,Grupos especiales,Indigencia,0.000000,0.000000,73979,True
+2010,Grupos especiales,ICBF,0.000000,0.000000,73979,True
+2010,Grupos especiales,Madres comunitarias,0.000000,0.000000,73979,True
+2010,Grupos especiales,Desmovilizados,0.000000,0.000000,73979,True
+2010,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,73979,True
+2010,Grupos especiales,Víctimas de violencia,0.000000,0.000000,73979,True
+2010,Grupos especiales,Otros grupos,73606.000000,99.495803,73979,True
+2011,Fuente de notificación,Rutinaria,,,120495,False
+2011,Fuente de notificación,Búsqueda activa institucional (BAI),,,120495,False
+2011,Fuente de notificación,Vigilancia intensificada,,,120495,False
+2011,Fuente de notificación,Búsqueda activa comunitaria,,,120495,False
+2011,Fuente de notificación,Investigaciones,,,120495,False
+2011,Clasificación inicial,Sospechoso,0.000000,0.000000,120495,True
+2011,Clasificación inicial,Probable,0.000000,0.000000,120495,True
+2011,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,120495,True
+2011,Clasificación inicial,Confirmado por clínica,119425.000000,99.111996,120495,True
+2011,Clasificación inicial,Confirmado por nexo,1070.000000,0.888004,120495,True
+2011,Ajuste de caso,Sin ajuste,120494.000000,99.999170,120495,True
+2011,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,120495,True
+2011,Ajuste de caso,Confirmado por clínica,1.000000,0.000830,120495,True
+2011,Ajuste de caso,Confirmado por nexo,0.000000,0.000000,120495,True
+2011,Ajuste de caso,Otro ajuste,0.000000,0.000000,120495,True
+2011,Régimen de afiliación,Contributivo,73098.000000,60.664758,120495,True
+2011,Régimen de afiliación,Subsidiado,34959.000000,29.012822,120495,True
+2011,Régimen de afiliación,Excepción,2160.000000,1.792606,120495,True
+2011,Régimen de afiliación,Especial,3246.000000,2.693888,120495,True
+2011,Régimen de afiliación,No asegurado,7032.000000,5.835927,120495,True
+2011,Estrato socioeconómico,Estrato 1,,,120495,False
+2011,Estrato socioeconómico,Estrato 2,,,120495,False
+2011,Estrato socioeconómico,Estrato 3,,,120495,False
+2011,Estrato socioeconómico,Estrato 4,,,120495,False
+2011,Estrato socioeconómico,Estrato 5,,,120495,False
+2011,Estrato socioeconómico,Estrato 6,,,120495,False
+2011,Grupos especiales,Discapacidad,22.000000,0.018258,120495,True
+2011,Grupos especiales,Desplazamiento,355.000000,0.294618,120495,True
+2011,Grupos especiales,Migrantes,52.000000,0.043155,120495,True
+2011,Grupos especiales,Población carcelaria,78.000000,0.064733,120495,True
+2011,Grupos especiales,Gestantes,217.000000,0.180090,120495,True
+2011,Grupos especiales,Indigencia,0.000000,0.000000,120495,True
+2011,Grupos especiales,ICBF,0.000000,0.000000,120495,True
+2011,Grupos especiales,Madres comunitarias,0.000000,0.000000,120495,True
+2011,Grupos especiales,Desmovilizados,0.000000,0.000000,120495,True
+2011,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,120495,True
+2011,Grupos especiales,Víctimas de violencia,0.000000,0.000000,120495,True
+2011,Grupos especiales,Otros grupos,119771.000000,99.399145,120495,True
+2012,Fuente de notificación,Rutinaria,,,99548,False
+2012,Fuente de notificación,Búsqueda activa institucional (BAI),,,99548,False
+2012,Fuente de notificación,Vigilancia intensificada,,,99548,False
+2012,Fuente de notificación,Búsqueda activa comunitaria,,,99548,False
+2012,Fuente de notificación,Investigaciones,,,99548,False
+2012,Clasificación inicial,Sospechoso,0.000000,0.000000,99548,True
+2012,Clasificación inicial,Probable,0.000000,0.000000,99548,True
+2012,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,99548,True
+2012,Clasificación inicial,Confirmado por clínica,98358.000000,98.804597,99548,True
+2012,Clasificación inicial,Confirmado por nexo,1190.000000,1.195403,99548,True
+2012,Ajuste de caso,Sin ajuste,96834.000000,97.273677,99548,True
+2012,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,99548,True
+2012,Ajuste de caso,Confirmado por clínica,1127.000000,1.132117,99548,True
+2012,Ajuste de caso,Confirmado por nexo,44.000000,0.044200,99548,True
+2012,Ajuste de caso,Otro ajuste,1543.000000,1.550006,99548,True
+2012,Régimen de afiliación,Contributivo,59341.000000,59.610439,99548,True
+2012,Régimen de afiliación,Subsidiado,30972.000000,31.112629,99548,True
+2012,Régimen de afiliación,Excepción,1773.000000,1.781050,99548,True
+2012,Régimen de afiliación,Especial,3068.000000,3.081930,99548,True
+2012,Régimen de afiliación,No asegurado,4394.000000,4.413951,99548,True
+2012,Estrato socioeconómico,Estrato 1,,,99548,False
+2012,Estrato socioeconómico,Estrato 2,,,99548,False
+2012,Estrato socioeconómico,Estrato 3,,,99548,False
+2012,Estrato socioeconómico,Estrato 4,,,99548,False
+2012,Estrato socioeconómico,Estrato 5,,,99548,False
+2012,Estrato socioeconómico,Estrato 6,,,99548,False
+2012,Grupos especiales,Discapacidad,52.000000,0.052236,99548,True
+2012,Grupos especiales,Desplazamiento,405.000000,0.406839,99548,True
+2012,Grupos especiales,Migrantes,39.000000,0.039177,99548,True
+2012,Grupos especiales,Población carcelaria,233.000000,0.234058,99548,True
+2012,Grupos especiales,Gestantes,300.000000,0.301362,99548,True
+2012,Grupos especiales,Indigencia,0.000000,0.000000,99548,True
+2012,Grupos especiales,ICBF,0.000000,0.000000,99548,True
+2012,Grupos especiales,Madres comunitarias,0.000000,0.000000,99548,True
+2012,Grupos especiales,Desmovilizados,0.000000,0.000000,99548,True
+2012,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,99548,True
+2012,Grupos especiales,Víctimas de violencia,0.000000,0.000000,99548,True
+2012,Grupos especiales,Otros grupos,98519.000000,98.966328,99548,True
+2013,Fuente de notificación,Rutinaria,,,94017,False
+2013,Fuente de notificación,Búsqueda activa institucional (BAI),,,94017,False
+2013,Fuente de notificación,Vigilancia intensificada,,,94017,False
+2013,Fuente de notificación,Búsqueda activa comunitaria,,,94017,False
+2013,Fuente de notificación,Investigaciones,,,94017,False
+2013,Clasificación inicial,Sospechoso,0.000000,0.000000,94017,True
+2013,Clasificación inicial,Probable,0.000000,0.000000,94017,True
+2013,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,94017,True
+2013,Clasificación inicial,Confirmado por clínica,92388.000000,98.267335,94017,True
+2013,Clasificación inicial,Confirmado por nexo,1629.000000,1.732665,94017,True
+2013,Ajuste de caso,Sin ajuste,91803.000000,97.645107,94017,True
+2013,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,94017,True
+2013,Ajuste de caso,Confirmado por clínica,738.000000,0.784964,94017,True
+2013,Ajuste de caso,Confirmado por nexo,13.000000,0.013827,94017,True
+2013,Ajuste de caso,Otro ajuste,1463.000000,1.556102,94017,True
+2013,Régimen de afiliación,Contributivo,55484.000000,59.014859,94017,True
+2013,Régimen de afiliación,Subsidiado,30353.000000,32.284587,94017,True
+2013,Régimen de afiliación,Excepción,1958.000000,2.082602,94017,True
+2013,Régimen de afiliación,Especial,2709.000000,2.881394,94017,True
+2013,Régimen de afiliación,No asegurado,3513.000000,3.736558,94017,True
+2013,Estrato socioeconómico,Estrato 1,,,94017,False
+2013,Estrato socioeconómico,Estrato 2,,,94017,False
+2013,Estrato socioeconómico,Estrato 3,,,94017,False
+2013,Estrato socioeconómico,Estrato 4,,,94017,False
+2013,Estrato socioeconómico,Estrato 5,,,94017,False
+2013,Estrato socioeconómico,Estrato 6,,,94017,False
+2013,Grupos especiales,Discapacidad,50.000000,0.053182,94017,True
+2013,Grupos especiales,Desplazamiento,229.000000,0.243573,94017,True
+2013,Grupos especiales,Migrantes,33.000000,0.035100,94017,True
+2013,Grupos especiales,Población carcelaria,316.000000,0.336109,94017,True
+2013,Grupos especiales,Gestantes,327.000000,0.347809,94017,True
+2013,Grupos especiales,Indigencia,0.000000,0.000000,94017,True
+2013,Grupos especiales,ICBF,0.000000,0.000000,94017,True
+2013,Grupos especiales,Madres comunitarias,0.000000,0.000000,94017,True
+2013,Grupos especiales,Desmovilizados,0.000000,0.000000,94017,True
+2013,Grupos especiales,Centros psiquiátricos,0.000000,0.000000,94017,True
+2013,Grupos especiales,Víctimas de violencia,0.000000,0.000000,94017,True
+2013,Grupos especiales,Otros grupos,93060.000000,98.982099,94017,True
+2014,Fuente de notificación,Rutinaria,,,107763,False
+2014,Fuente de notificación,Búsqueda activa institucional (BAI),,,107763,False
+2014,Fuente de notificación,Vigilancia intensificada,,,107763,False
+2014,Fuente de notificación,Búsqueda activa comunitaria,,,107763,False
+2014,Fuente de notificación,Investigaciones,,,107763,False
+2014,Clasificación inicial,Sospechoso,0.000000,0.000000,107763,True
+2014,Clasificación inicial,Probable,1.000000,0.000928,107763,True
+2014,Clasificación inicial,Confirmado por laboratorio,1.000000,0.000928,107763,True
+2014,Clasificación inicial,Confirmado por clínica,106143.000000,98.496701,107763,True
+2014,Clasificación inicial,Confirmado por nexo,1618.000000,1.501443,107763,True
+2014,Ajuste de caso,Sin ajuste,587.000000,0.544714,107763,True
+2014,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,107763,True
+2014,Ajuste de caso,Confirmado por clínica,105541.000000,97.938068,107763,True
+2014,Ajuste de caso,Confirmado por nexo,1626.000000,1.508867,107763,True
+2014,Ajuste de caso,Otro ajuste,9.000000,0.008352,107763,True
+2014,Régimen de afiliación,Contributivo,64743.000000,60.079062,107763,True
+2014,Régimen de afiliación,Subsidiado,33808.000000,31.372549,107763,True
+2014,Régimen de afiliación,Excepción,2421.000000,2.246597,107763,True
+2014,Régimen de afiliación,Especial,3488.000000,3.236732,107763,True
+2014,Régimen de afiliación,No asegurado,3303.000000,3.065059,107763,True
+2014,Estrato socioeconómico,Estrato 1,,,107763,False
+2014,Estrato socioeconómico,Estrato 2,,,107763,False
+2014,Estrato socioeconómico,Estrato 3,,,107763,False
+2014,Estrato socioeconómico,Estrato 4,,,107763,False
+2014,Estrato socioeconómico,Estrato 5,,,107763,False
+2014,Estrato socioeconómico,Estrato 6,,,107763,False
+2014,Grupos especiales,Discapacidad,209.000000,0.193944,107763,True
+2014,Grupos especiales,Desplazamiento,561.000000,0.520587,107763,True
+2014,Grupos especiales,Migrantes,186.000000,0.172601,107763,True
+2014,Grupos especiales,Población carcelaria,515.000000,0.477901,107763,True
+2014,Grupos especiales,Gestantes,634.000000,0.588328,107763,True
+2014,Grupos especiales,Indigencia,189.000000,0.175385,107763,True
+2014,Grupos especiales,ICBF,509.000000,0.472333,107763,True
+2014,Grupos especiales,Madres comunitarias,88.000000,0.081661,107763,True
+2014,Grupos especiales,Desmovilizados,131.000000,0.121563,107763,True
+2014,Grupos especiales,Centros psiquiátricos,154.000000,0.142906,107763,True
+2014,Grupos especiales,Víctimas de violencia,189.000000,0.175385,107763,True
+2014,Grupos especiales,Otros grupos,105434.000000,97.838776,107763,True
+2015,Fuente de notificación,Rutinaria,,,110565,False
+2015,Fuente de notificación,Búsqueda activa institucional (BAI),,,110565,False
+2015,Fuente de notificación,Vigilancia intensificada,,,110565,False
+2015,Fuente de notificación,Búsqueda activa comunitaria,,,110565,False
+2015,Fuente de notificación,Investigaciones,,,110565,False
+2015,Clasificación inicial,Sospechoso,0.000000,0.000000,110565,True
+2015,Clasificación inicial,Probable,0.000000,0.000000,110565,True
+2015,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,110565,True
+2015,Clasificación inicial,Confirmado por clínica,109058.000000,98.637001,110565,True
+2015,Clasificación inicial,Confirmado por nexo,1507.000000,1.362999,110565,True
+2015,Ajuste de caso,Sin ajuste,109312.000000,98.866730,110565,True
+2015,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,110565,True
+2015,Ajuste de caso,Confirmado por clínica,1232.000000,1.114277,110565,True
+2015,Ajuste de caso,Confirmado por nexo,21.000000,0.018993,110565,True
+2015,Ajuste de caso,Otro ajuste,0.000000,0.000000,110565,True
+2015,Régimen de afiliación,Contributivo,66582.000000,60.219780,110565,True
+2015,Régimen de afiliación,Subsidiado,35683.000000,32.273323,110565,True
+2015,Régimen de afiliación,Excepción,3101.000000,2.804685,110565,True
+2015,Régimen de afiliación,Especial,2774.000000,2.508931,110565,True
+2015,Régimen de afiliación,No asegurado,2408.000000,2.177904,110565,True
+2015,Estrato socioeconómico,Estrato 1,,,110565,False
+2015,Estrato socioeconómico,Estrato 2,,,110565,False
+2015,Estrato socioeconómico,Estrato 3,,,110565,False
+2015,Estrato socioeconómico,Estrato 4,,,110565,False
+2015,Estrato socioeconómico,Estrato 5,,,110565,False
+2015,Estrato socioeconómico,Estrato 6,,,110565,False
+2015,Grupos especiales,Discapacidad,261.000000,0.236060,110565,True
+2015,Grupos especiales,Desplazamiento,562.000000,0.508298,110565,True
+2015,Grupos especiales,Migrantes,237.000000,0.214354,110565,True
+2015,Grupos especiales,Población carcelaria,1278.000000,1.155881,110565,True
+2015,Grupos especiales,Gestantes,837.000000,0.757021,110565,True
+2015,Grupos especiales,Indigencia,251.000000,0.227016,110565,True
+2015,Grupos especiales,ICBF,569.000000,0.514629,110565,True
+2015,Grupos especiales,Madres comunitarias,119.000000,0.107629,110565,True
+2015,Grupos especiales,Desmovilizados,200.000000,0.180889,110565,True
+2015,Grupos especiales,Centros psiquiátricos,219.000000,0.198074,110565,True
+2015,Grupos especiales,Víctimas de violencia,274.000000,0.247818,110565,True
+2015,Grupos especiales,Otros grupos,107851.000000,97.545335,110565,True
+2016,Fuente de notificación,Rutinaria,,,111930,False
+2016,Fuente de notificación,Búsqueda activa institucional (BAI),,,111930,False
+2016,Fuente de notificación,Vigilancia intensificada,,,111930,False
+2016,Fuente de notificación,Búsqueda activa comunitaria,,,111930,False
+2016,Fuente de notificación,Investigaciones,,,111930,False
+2016,Clasificación inicial,Sospechoso,0.000000,0.000000,111930,True
+2016,Clasificación inicial,Probable,0.000000,0.000000,111930,True
+2016,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,111930,True
+2016,Clasificación inicial,Confirmado por clínica,110328.000000,98.568748,111930,True
+2016,Clasificación inicial,Confirmado por nexo,1602.000000,1.431252,111930,True
+2016,Ajuste de caso,Sin ajuste,111905.000000,99.977665,111930,True
+2016,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,111930,True
+2016,Ajuste de caso,Confirmado por clínica,7.000000,0.006254,111930,True
+2016,Ajuste de caso,Confirmado por nexo,3.000000,0.002680,111930,True
+2016,Ajuste de caso,Otro ajuste,15.000000,0.013401,111930,True
+2016,Régimen de afiliación,Contributivo,66651.000000,59.547038,111930,True
+2016,Régimen de afiliación,Subsidiado,36095.000000,32.247833,111930,True
+2016,Régimen de afiliación,Excepción,3617.000000,3.231484,111930,True
+2016,Régimen de afiliación,Especial,3193.000000,2.852676,111930,True
+2016,Régimen de afiliación,No asegurado,2158.000000,1.927991,111930,True
+2016,Estrato socioeconómico,Estrato 1,,,111930,False
+2016,Estrato socioeconómico,Estrato 2,,,111930,False
+2016,Estrato socioeconómico,Estrato 3,,,111930,False
+2016,Estrato socioeconómico,Estrato 4,,,111930,False
+2016,Estrato socioeconómico,Estrato 5,,,111930,False
+2016,Estrato socioeconómico,Estrato 6,,,111930,False
+2016,Grupos especiales,Discapacidad,180.000000,0.160815,111930,True
+2016,Grupos especiales,Desplazamiento,508.000000,0.453855,111930,True
+2016,Grupos especiales,Migrantes,141.000000,0.125972,111930,True
+2016,Grupos especiales,Población carcelaria,739.000000,0.660234,111930,True
+2016,Grupos especiales,Gestantes,975.000000,0.871080,111930,True
+2016,Grupos especiales,Indigencia,165.000000,0.147414,111930,True
+2016,Grupos especiales,ICBF,375.000000,0.335031,111930,True
+2016,Grupos especiales,Madres comunitarias,61.000000,0.054498,111930,True
+2016,Grupos especiales,Desmovilizados,121.000000,0.108103,111930,True
+2016,Grupos especiales,Centros psiquiátricos,142.000000,0.126865,111930,True
+2016,Grupos especiales,Víctimas de violencia,273.000000,0.243902,111930,True
+2016,Grupos especiales,Otros grupos,109501.000000,97.829894,111930,True
+2017,Fuente de notificación,Rutinaria,,,86752,False
+2017,Fuente de notificación,Búsqueda activa institucional (BAI),,,86752,False
+2017,Fuente de notificación,Vigilancia intensificada,,,86752,False
+2017,Fuente de notificación,Búsqueda activa comunitaria,,,86752,False
+2017,Fuente de notificación,Investigaciones,,,86752,False
+2017,Clasificación inicial,Sospechoso,0.000000,0.000000,86752,True
+2017,Clasificación inicial,Probable,0.000000,0.000000,86752,True
+2017,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,86752,True
+2017,Clasificación inicial,Confirmado por clínica,85587.000000,98.657091,86752,True
+2017,Clasificación inicial,Confirmado por nexo,1165.000000,1.342909,86752,True
+2017,Ajuste de caso,Sin ajuste,86130.000000,99.283014,86752,True
+2017,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,86752,True
+2017,Ajuste de caso,Confirmado por clínica,491.000000,0.565981,86752,True
+2017,Ajuste de caso,Confirmado por nexo,12.000000,0.013833,86752,True
+2017,Ajuste de caso,Otro ajuste,119.000000,0.137173,86752,True
+2017,Régimen de afiliación,Contributivo,49232.000000,56.750277,86752,True
+2017,Régimen de afiliación,Subsidiado,33647.000000,38.785273,86752,True
+2017,Régimen de afiliación,Excepción,1633.000000,1.882377,86752,True
+2017,Régimen de afiliación,Especial,1192.000000,1.374032,86752,True
+2017,Régimen de afiliación,No asegurado,685.000000,0.789607,86752,True
+2017,Estrato socioeconómico,Estrato 1,,,86752,False
+2017,Estrato socioeconómico,Estrato 2,,,86752,False
+2017,Estrato socioeconómico,Estrato 3,,,86752,False
+2017,Estrato socioeconómico,Estrato 4,,,86752,False
+2017,Estrato socioeconómico,Estrato 5,,,86752,False
+2017,Estrato socioeconómico,Estrato 6,,,86752,False
+2017,Grupos especiales,Discapacidad,102.000000,0.117577,86752,True
+2017,Grupos especiales,Desplazamiento,304.000000,0.350424,86752,True
+2017,Grupos especiales,Migrantes,91.000000,0.104897,86752,True
+2017,Grupos especiales,Población carcelaria,646.000000,0.744651,86752,True
+2017,Grupos especiales,Gestantes,807.000000,0.930238,86752,True
+2017,Grupos especiales,Indigencia,76.000000,0.087606,86752,True
+2017,Grupos especiales,ICBF,255.000000,0.293941,86752,True
+2017,Grupos especiales,Madres comunitarias,25.000000,0.028818,86752,True
+2017,Grupos especiales,Desmovilizados,27.000000,0.031123,86752,True
+2017,Grupos especiales,Centros psiquiátricos,42.000000,0.048414,86752,True
+2017,Grupos especiales,Víctimas de violencia,100.000000,0.115271,86752,True
+2017,Grupos especiales,Otros grupos,84785.000000,97.732617,86752,True
+2018,Fuente de notificación,Rutinaria,53864.000000,71.952979,74860,True
+2018,Fuente de notificación,Búsqueda activa institucional (BAI),4046.000000,5.404756,74860,True
+2018,Fuente de notificación,Vigilancia intensificada,203.000000,0.271173,74860,True
+2018,Fuente de notificación,Búsqueda activa comunitaria,739.000000,0.987176,74860,True
+2018,Fuente de notificación,Investigaciones,122.000000,0.162971,74860,True
+2018,Clasificación inicial,Sospechoso,0.000000,0.000000,74860,True
+2018,Clasificación inicial,Probable,0.000000,0.000000,74860,True
+2018,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,74860,True
+2018,Clasificación inicial,Confirmado por clínica,74855.000000,99.993321,74860,True
+2018,Clasificación inicial,Confirmado por nexo,5.000000,0.006679,74860,True
+2018,Ajuste de caso,Sin ajuste,57112.000000,76.291745,74860,True
+2018,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,74860,True
+2018,Ajuste de caso,Confirmado por clínica,290.000000,0.387390,74860,True
+2018,Ajuste de caso,Confirmado por nexo,0.000000,0.000000,74860,True
+2018,Ajuste de caso,Otro ajuste,17458.000000,23.320866,74860,True
+2018,Régimen de afiliación,Contributivo,40267.000000,53.789741,74860,True
+2018,Régimen de afiliación,Subsidiado,30650.000000,40.943094,74860,True
+2018,Régimen de afiliación,Excepción,1378.000000,1.840769,74860,True
+2018,Régimen de afiliación,Especial,1100.000000,1.469410,74860,True
+2018,Régimen de afiliación,No asegurado,1117.000000,1.492119,74860,True
+2018,Estrato socioeconómico,Estrato 1,20491.000000,27.372429,74860,True
+2018,Estrato socioeconómico,Estrato 2,21996.000000,29.382848,74860,True
+2018,Estrato socioeconómico,Estrato 3,7749.000000,10.351322,74860,True
+2018,Estrato socioeconómico,Estrato 4,1220.000000,1.629709,74860,True
+2018,Estrato socioeconómico,Estrato 5,308.000000,0.411435,74860,True
+2018,Estrato socioeconómico,Estrato 6,211.000000,0.281859,74860,True
+2018,Grupos especiales,Discapacidad,136.000000,0.181672,74860,True
+2018,Grupos especiales,Desplazamiento,382.000000,0.510286,74860,True
+2018,Grupos especiales,Migrantes,267.000000,0.356666,74860,True
+2018,Grupos especiales,Población carcelaria,411.000000,0.549025,74860,True
+2018,Grupos especiales,Gestantes,725.000000,0.968474,74860,True
+2018,Grupos especiales,Indigencia,72.000000,0.096180,74860,True
+2018,Grupos especiales,ICBF,259.000000,0.345979,74860,True
+2018,Grupos especiales,Madres comunitarias,16.000000,0.021373,74860,True
+2018,Grupos especiales,Desmovilizados,8.000000,0.010687,74860,True
+2018,Grupos especiales,Centros psiquiátricos,40.000000,0.053433,74860,True
+2018,Grupos especiales,Víctimas de violencia,152.000000,0.203046,74860,True
+2018,Grupos especiales,Otros grupos,73003.000000,97.519369,74860,True
+2019,Fuente de notificación,Rutinaria,61634.000000,91.664064,67239,True
+2019,Fuente de notificación,Búsqueda activa institucional (BAI),4745.000000,7.056916,67239,True
+2019,Fuente de notificación,Vigilancia intensificada,118.000000,0.175493,67239,True
+2019,Fuente de notificación,Búsqueda activa comunitaria,569.000000,0.846235,67239,True
+2019,Fuente de notificación,Investigaciones,171.000000,0.254317,67239,True
+2019,Clasificación inicial,Sospechoso,0.000000,0.000000,67239,True
+2019,Clasificación inicial,Probable,0.000000,0.000000,67239,True
+2019,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,67239,True
+2019,Clasificación inicial,Confirmado por clínica,66662.000000,99.141867,67239,True
+2019,Clasificación inicial,Confirmado por nexo,577.000000,0.858133,67239,True
+2019,Ajuste de caso,Sin ajuste,50714.000000,75.423489,67239,True
+2019,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,67239,True
+2019,Ajuste de caso,Confirmado por clínica,163.000000,0.242419,67239,True
+2019,Ajuste de caso,Confirmado por nexo,5.000000,0.007436,67239,True
+2019,Ajuste de caso,Otro ajuste,16357.000000,24.326656,67239,True
+2019,Régimen de afiliación,Contributivo,35152.000000,52.279183,67239,True
+2019,Régimen de afiliación,Subsidiado,27686.000000,41.175508,67239,True
+2019,Régimen de afiliación,Excepción,2161.000000,3.213909,67239,True
+2019,Régimen de afiliación,Especial,84.000000,0.124927,67239,True
+2019,Régimen de afiliación,No asegurado,1592.000000,2.367674,67239,True
+2019,Estrato socioeconómico,Estrato 1,24613.000000,36.605244,67239,True
+2019,Estrato socioeconómico,Estrato 2,24749.000000,36.807508,67239,True
+2019,Estrato socioeconómico,Estrato 3,9637.000000,14.332456,67239,True
+2019,Estrato socioeconómico,Estrato 4,1483.000000,2.205565,67239,True
+2019,Estrato socioeconómico,Estrato 5,329.000000,0.489299,67239,True
+2019,Estrato socioeconómico,Estrato 6,297.000000,0.441708,67239,True
+2019,Grupos especiales,Discapacidad,107.000000,0.159134,67239,True
+2019,Grupos especiales,Desplazamiento,271.000000,0.403040,67239,True
+2019,Grupos especiales,Migrantes,860.000000,1.279020,67239,True
+2019,Grupos especiales,Población carcelaria,889.000000,1.322149,67239,True
+2019,Grupos especiales,Gestantes,570.000000,0.847722,67239,True
+2019,Grupos especiales,Indigencia,1532.000000,2.278440,67239,True
+2019,Grupos especiales,ICBF,193.000000,0.287036,67239,True
+2019,Grupos especiales,Madres comunitarias,21.000000,0.031232,67239,True
+2019,Grupos especiales,Desmovilizados,14.000000,0.020821,67239,True
+2019,Grupos especiales,Centros psiquiátricos,52.000000,0.077336,67239,True
+2019,Grupos especiales,Víctimas de violencia,58.000000,0.086259,67239,True
+2019,Grupos especiales,Otros grupos,64967.000000,96.621009,67239,True
+2020,Fuente de notificación,Rutinaria,17008.000000,91.220166,18645,True
+2020,Fuente de notificación,Búsqueda activa institucional (BAI),1350.000000,7.240547,18645,True
+2020,Fuente de notificación,Vigilancia intensificada,86.000000,0.461250,18645,True
+2020,Fuente de notificación,Búsqueda activa comunitaria,186.000000,0.997586,18645,True
+2020,Fuente de notificación,Investigaciones,15.000000,0.080451,18645,True
+2020,Clasificación inicial,Sospechoso,0.000000,0.000000,18645,True
+2020,Clasificación inicial,Probable,0.000000,0.000000,18645,True
+2020,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,18645,True
+2020,Clasificación inicial,Confirmado por clínica,18443.000000,98.916600,18645,True
+2020,Clasificación inicial,Confirmado por nexo,202.000000,1.083400,18645,True
+2020,Ajuste de caso,Sin ajuste,17558.000000,94.170019,18645,True
+2020,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,18645,True
+2020,Ajuste de caso,Confirmado por clínica,122.000000,0.654331,18645,True
+2020,Ajuste de caso,Confirmado por nexo,7.000000,0.037544,18645,True
+2020,Ajuste de caso,Otro ajuste,958.000000,5.138107,18645,True
+2020,Régimen de afiliación,Contributivo,9966.000000,53.451327,18645,True
+2020,Régimen de afiliación,Subsidiado,6565.000000,35.210512,18645,True
+2020,Régimen de afiliación,Excepción,1127.000000,6.044516,18645,True
+2020,Régimen de afiliación,Especial,11.000000,0.058997,18645,True
+2020,Régimen de afiliación,No asegurado,715.000000,3.834808,18645,True
+2020,Estrato socioeconómico,Estrato 1,6988.000000,37.479217,18645,True
+2020,Estrato socioeconómico,Estrato 2,6528.000000,35.012068,18645,True
+2020,Estrato socioeconómico,Estrato 3,3007.000000,16.127648,18645,True
+2020,Estrato socioeconómico,Estrato 4,490.000000,2.628050,18645,True
+2020,Estrato socioeconómico,Estrato 5,127.000000,0.681148,18645,True
+2020,Estrato socioeconómico,Estrato 6,81.000000,0.434433,18645,True
+2020,Grupos especiales,Discapacidad,37.000000,0.198445,18645,True
+2020,Grupos especiales,Desplazamiento,99.000000,0.530973,18645,True
+2020,Grupos especiales,Migrantes,411.000000,2.204344,18645,True
+2020,Grupos especiales,Población carcelaria,276.000000,1.480290,18645,True
+2020,Grupos especiales,Gestantes,223.000000,1.196031,18645,True
+2020,Grupos especiales,Indigencia,22.000000,0.117994,18645,True
+2020,Grupos especiales,ICBF,173.000000,0.927863,18645,True
+2020,Grupos especiales,Madres comunitarias,5.000000,0.026817,18645,True
+2020,Grupos especiales,Desmovilizados,6.000000,0.032180,18645,True
+2020,Grupos especiales,Centros psiquiátricos,16.000000,0.085814,18645,True
+2020,Grupos especiales,Víctimas de violencia,17.000000,0.091177,18645,True
+2020,Grupos especiales,Otros grupos,17670.000000,94.770716,18645,True
+2021,Fuente de notificación,Rutinaria,12464.000000,88.529015,14079,True
+2021,Fuente de notificación,Búsqueda activa institucional (BAI),1379.000000,9.794730,14079,True
+2021,Fuente de notificación,Vigilancia intensificada,90.000000,0.639250,14079,True
+2021,Fuente de notificación,Búsqueda activa comunitaria,117.000000,0.831025,14079,True
+2021,Fuente de notificación,Investigaciones,29.000000,0.205981,14079,True
+2021,Clasificación inicial,Sospechoso,0.000000,0.000000,14079,True
+2021,Clasificación inicial,Probable,0.000000,0.000000,14079,True
+2021,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,14079,True
+2021,Clasificación inicial,Confirmado por clínica,13923.000000,98.891967,14079,True
+2021,Clasificación inicial,Confirmado por nexo,156.000000,1.108033,14079,True
+2021,Ajuste de caso,Sin ajuste,13289.000000,94.388806,14079,True
+2021,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,14079,True
+2021,Ajuste de caso,Confirmado por clínica,245.000000,1.740180,14079,True
+2021,Ajuste de caso,Confirmado por nexo,13.000000,0.092336,14079,True
+2021,Ajuste de caso,Otro ajuste,532.000000,3.778677,14079,True
+2021,Régimen de afiliación,Contributivo,7209.000000,51.203921,14079,True
+2021,Régimen de afiliación,Subsidiado,5474.000000,38.880602,14079,True
+2021,Régimen de afiliación,Excepción,892.000000,6.335677,14079,True
+2021,Régimen de afiliación,Especial,0.000000,0.000000,14079,True
+2021,Régimen de afiliación,No asegurado,414.000000,2.940550,14079,True
+2021,Estrato socioeconómico,Estrato 1,5382.000000,38.227147,14079,True
+2021,Estrato socioeconómico,Estrato 2,5314.000000,37.744158,14079,True
+2021,Estrato socioeconómico,Estrato 3,2237.000000,15.888913,14079,True
+2021,Estrato socioeconómico,Estrato 4,302.000000,2.145039,14079,True
+2021,Estrato socioeconómico,Estrato 5,127.000000,0.902053,14079,True
+2021,Estrato socioeconómico,Estrato 6,52.000000,0.369344,14079,True
+2021,Grupos especiales,Discapacidad,24.000000,0.170467,14079,True
+2021,Grupos especiales,Desplazamiento,32.000000,0.227289,14079,True
+2021,Grupos especiales,Migrantes,252.000000,1.789900,14079,True
+2021,Grupos especiales,Población carcelaria,203.000000,1.441864,14079,True
+2021,Grupos especiales,Gestantes,127.000000,0.902053,14079,True
+2021,Grupos especiales,Indigencia,4.000000,0.028411,14079,True
+2021,Grupos especiales,ICBF,70.000000,0.497194,14079,True
+2021,Grupos especiales,Madres comunitarias,2.000000,0.014206,14079,True
+2021,Grupos especiales,Desmovilizados,3.000000,0.021308,14079,True
+2021,Grupos especiales,Centros psiquiátricos,34.000000,0.241494,14079,True
+2021,Grupos especiales,Víctimas de violencia,14.000000,0.099439,14079,True
+2021,Grupos especiales,Otros grupos,13496.000000,95.859081,14079,True
+2022,Fuente de notificación,Rutinaria,19991.000000,88.124311,22685,True
+2022,Fuente de notificación,Búsqueda activa institucional (BAI),2208.000000,9.733304,22685,True
+2022,Fuente de notificación,Vigilancia intensificada,152.000000,0.670046,22685,True
+2022,Fuente de notificación,Búsqueda activa comunitaria,212.000000,0.934538,22685,True
+2022,Fuente de notificación,Investigaciones,122.000000,0.537800,22685,True
+2022,Clasificación inicial,Sospechoso,0.000000,0.000000,22685,True
+2022,Clasificación inicial,Probable,0.000000,0.000000,22685,True
+2022,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,22685,True
+2022,Clasificación inicial,Confirmado por clínica,22310.000000,98.346925,22685,True
+2022,Clasificación inicial,Confirmado por nexo,375.000000,1.653075,22685,True
+2022,Ajuste de caso,Sin ajuste,21228.000000,93.577254,22685,True
+2022,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,22685,True
+2022,Ajuste de caso,Confirmado por clínica,369.000000,1.626626,22685,True
+2022,Ajuste de caso,Confirmado por nexo,4.000000,0.017633,22685,True
+2022,Ajuste de caso,Otro ajuste,1084.000000,4.778488,22685,True
+2022,Régimen de afiliación,Contributivo,12461.000000,54.930571,22685,True
+2022,Régimen de afiliación,Subsidiado,8245.000000,36.345603,22685,True
+2022,Régimen de afiliación,Excepción,1220.000000,5.378003,22685,True
+2022,Régimen de afiliación,Especial,0.000000,0.000000,22685,True
+2022,Régimen de afiliación,No asegurado,520.000000,2.292264,22685,True
+2022,Estrato socioeconómico,Estrato 1,7396.000000,32.603042,22685,True
+2022,Estrato socioeconómico,Estrato 2,9285.000000,40.930130,22685,True
+2022,Estrato socioeconómico,Estrato 3,4064.000000,17.914922,22685,True
+2022,Estrato socioeconómico,Estrato 4,760.000000,3.350231,22685,True
+2022,Estrato socioeconómico,Estrato 5,169.000000,0.744986,22685,True
+2022,Estrato socioeconómico,Estrato 6,89.000000,0.392330,22685,True
+2022,Grupos especiales,Discapacidad,43.000000,0.189553,22685,True
+2022,Grupos especiales,Desplazamiento,75.000000,0.330615,22685,True
+2022,Grupos especiales,Migrantes,481.000000,2.120344,22685,True
+2022,Grupos especiales,Población carcelaria,286.000000,1.260745,22685,True
+2022,Grupos especiales,Gestantes,183.000000,0.806700,22685,True
+2022,Grupos especiales,Indigencia,9.000000,0.039674,22685,True
+2022,Grupos especiales,ICBF,101.000000,0.445228,22685,True
+2022,Grupos especiales,Madres comunitarias,2.000000,0.008816,22685,True
+2022,Grupos especiales,Desmovilizados,5.000000,0.022041,22685,True
+2022,Grupos especiales,Centros psiquiátricos,24.000000,0.105797,22685,True
+2022,Grupos especiales,Víctimas de violencia,79.000000,0.348248,22685,True
+2022,Grupos especiales,Otros grupos,21780.000000,96.010580,22685,True
+2023,Fuente de notificación,Rutinaria,27840.000000,87.826114,31699,True
+2023,Fuente de notificación,Búsqueda activa institucional (BAI),3043.000000,9.599672,31699,True
+2023,Fuente de notificación,Vigilancia intensificada,128.000000,0.403798,31699,True
+2023,Fuente de notificación,Búsqueda activa comunitaria,544.000000,1.716142,31699,True
+2023,Fuente de notificación,Investigaciones,144.000000,0.454273,31699,True
+2023,Clasificación inicial,Sospechoso,0.000000,0.000000,31699,True
+2023,Clasificación inicial,Probable,0.000000,0.000000,31699,True
+2023,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,31699,True
+2023,Clasificación inicial,Confirmado por clínica,30985.000000,97.747563,31699,True
+2023,Clasificación inicial,Confirmado por nexo,714.000000,2.252437,31699,True
+2023,Ajuste de caso,Sin ajuste,28991.000000,91.457144,31699,True
+2023,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,31699,True
+2023,Ajuste de caso,Confirmado por clínica,135.000000,0.425881,31699,True
+2023,Ajuste de caso,Confirmado por nexo,21.000000,0.066248,31699,True
+2023,Ajuste de caso,Otro ajuste,2552.000000,8.050727,31699,True
+2023,Régimen de afiliación,Contributivo,16146.000000,50.935361,31699,True
+2023,Régimen de afiliación,Subsidiado,13106.000000,41.345153,31699,True
+2023,Régimen de afiliación,Excepción,1530.000000,4.826651,31699,True
+2023,Régimen de afiliación,Especial,256.000000,0.807596,31699,True
+2023,Régimen de afiliación,No asegurado,441.000000,1.391211,31699,True
+2023,Estrato socioeconómico,Estrato 1,12132.000000,38.272501,31699,True
+2023,Estrato socioeconómico,Estrato 2,11879.000000,37.474368,31699,True
+2023,Estrato socioeconómico,Estrato 3,5329.000000,16.811256,31699,True
+2023,Estrato socioeconómico,Estrato 4,927.000000,2.924382,31699,True
+2023,Estrato socioeconómico,Estrato 5,347.000000,1.094672,31699,True
+2023,Estrato socioeconómico,Estrato 6,189.000000,0.596233,31699,True
+2023,Grupos especiales,Discapacidad,56.000000,0.176662,31699,True
+2023,Grupos especiales,Desplazamiento,86.000000,0.271302,31699,True
+2023,Grupos especiales,Migrantes,580.000000,1.829711,31699,True
+2023,Grupos especiales,Población carcelaria,417.000000,1.315499,31699,True
+2023,Grupos especiales,Gestantes,205.000000,0.646708,31699,True
+2023,Grupos especiales,Indigencia,5.000000,0.015773,31699,True
+2023,Grupos especiales,ICBF,118.000000,0.372251,31699,True
+2023,Grupos especiales,Madres comunitarias,5.000000,0.015773,31699,True
+2023,Grupos especiales,Desmovilizados,1.000000,0.003155,31699,True
+2023,Grupos especiales,Centros psiquiátricos,32.000000,0.100950,31699,True
+2023,Grupos especiales,Víctimas de violencia,31.000000,0.097795,31699,True
+2023,Grupos especiales,Otros grupos,30464.000000,96.103978,31699,True
+2024,Fuente de notificación,Rutinaria,21853.000000,87.784205,24894,True
+2024,Fuente de notificación,Búsqueda activa institucional (BAI),2595.000000,10.424199,24894,True
+2024,Fuente de notificación,Vigilancia intensificada,48.000000,0.192818,24894,True
+2024,Fuente de notificación,Búsqueda activa comunitaria,284.000000,1.140837,24894,True
+2024,Fuente de notificación,Investigaciones,114.000000,0.457942,24894,True
+2024,Clasificación inicial,Sospechoso,0.000000,0.000000,24894,True
+2024,Clasificación inicial,Probable,0.000000,0.000000,24894,True
+2024,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,24894,True
+2024,Clasificación inicial,Confirmado por clínica,24442.000000,98.184301,24894,True
+2024,Clasificación inicial,Confirmado por nexo,452.000000,1.815699,24894,True
+2024,Ajuste de caso,Sin ajuste,22038.000000,88.527356,24894,True
+2024,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,24894,True
+2024,Ajuste de caso,Confirmado por clínica,415.000000,1.667068,24894,True
+2024,Ajuste de caso,Confirmado por nexo,15.000000,0.060255,24894,True
+2024,Ajuste de caso,Otro ajuste,2426.000000,9.745320,24894,True
+2024,Régimen de afiliación,Contributivo,13196.000000,53.008757,24894,True
+2024,Régimen de afiliación,Subsidiado,9496.000000,38.145738,24894,True
+2024,Régimen de afiliación,Excepción,1415.000000,5.684101,24894,True
+2024,Régimen de afiliación,Especial,287.000000,1.152888,24894,True
+2024,Régimen de afiliación,No asegurado,290.000000,1.164939,24894,True
+2024,Estrato socioeconómico,Estrato 1,8915.000000,35.811842,24894,True
+2024,Estrato socioeconómico,Estrato 2,9616.000000,38.627782,24894,True
+2024,Estrato socioeconómico,Estrato 3,4475.000000,17.976219,24894,True
+2024,Estrato socioeconómico,Estrato 4,767.000000,3.081064,24894,True
+2024,Estrato socioeconómico,Estrato 5,231.000000,0.927934,24894,True
+2024,Estrato socioeconómico,Estrato 6,81.000000,0.325380,24894,True
+2024,Grupos especiales,Discapacidad,46.000000,0.184783,24894,True
+2024,Grupos especiales,Desplazamiento,52.000000,0.208886,24894,True
+2024,Grupos especiales,Migrantes,536.000000,2.153129,24894,True
+2024,Grupos especiales,Población carcelaria,433.000000,1.739375,24894,True
+2024,Grupos especiales,Gestantes,224.000000,0.899815,24894,True
+2024,Grupos especiales,Indigencia,4.000000,0.016068,24894,True
+2024,Grupos especiales,ICBF,185.000000,0.743151,24894,True
+2024,Grupos especiales,Madres comunitarias,3.000000,0.012051,24894,True
+2024,Grupos especiales,Desmovilizados,1.000000,0.004017,24894,True
+2024,Grupos especiales,Centros psiquiátricos,42.000000,0.168715,24894,True
+2024,Grupos especiales,Víctimas de violencia,21.000000,0.084358,24894,True
+2024,Grupos especiales,Otros grupos,23588.000000,94.753756,24894,True
+2025,Fuente de notificación,Rutinaria,25964.000000,88.219904,29431,True
+2025,Fuente de notificación,Búsqueda activa institucional (BAI),2981.000000,10.128776,29431,True
+2025,Fuente de notificación,Vigilancia intensificada,47.000000,0.159696,29431,True
+2025,Fuente de notificación,Búsqueda activa comunitaria,353.000000,1.199416,29431,True
+2025,Fuente de notificación,Investigaciones,86.000000,0.292209,29431,True
+2025,Clasificación inicial,Sospechoso,0.000000,0.000000,29431,True
+2025,Clasificación inicial,Probable,0.000000,0.000000,29431,True
+2025,Clasificación inicial,Confirmado por laboratorio,0.000000,0.000000,29431,True
+2025,Clasificación inicial,Confirmado por clínica,28972.000000,98.440420,29431,True
+2025,Clasificación inicial,Confirmado por nexo,459.000000,1.559580,29431,True
+2025,Ajuste de caso,Sin ajuste,25474.000000,86.554993,29431,True
+2025,Ajuste de caso,Confirmado por laboratorio,0.000000,0.000000,29431,True
+2025,Ajuste de caso,Confirmado por clínica,595.000000,2.021678,29431,True
+2025,Ajuste de caso,Confirmado por nexo,12.000000,0.040773,29431,True
+2025,Ajuste de caso,Otro ajuste,3350.000000,11.382556,29431,True
+2025,Régimen de afiliación,Contributivo,15442.000000,52.468486,29431,True
+2025,Régimen de afiliación,Subsidiado,11629.000000,39.512759,29431,True
+2025,Régimen de afiliación,Excepción,1725.000000,5.861167,29431,True
+2025,Régimen de afiliación,Especial,148.000000,0.502871,29431,True
+2025,Régimen de afiliación,No asegurado,309.000000,1.049913,29431,True
+2025,Estrato socioeconómico,Estrato 1,10582.000000,35.955285,29431,True
+2025,Estrato socioeconómico,Estrato 2,11586.000000,39.366654,29431,True
+2025,Estrato socioeconómico,Estrato 3,5177.000000,17.590296,29431,True
+2025,Estrato socioeconómico,Estrato 4,951.000000,3.231287,29431,True
+2025,Estrato socioeconómico,Estrato 5,240.000000,0.815467,29431,True
+2025,Estrato socioeconómico,Estrato 6,85.000000,0.288811,29431,True
+2025,Grupos especiales,Discapacidad,63.000000,0.214060,29431,True
+2025,Grupos especiales,Desplazamiento,91.000000,0.309198,29431,True
+2025,Grupos especiales,Migrantes,565.000000,1.919744,29431,True
+2025,Grupos especiales,Población carcelaria,484.000000,1.644524,29431,True
+2025,Grupos especiales,Gestantes,219.000000,0.744113,29431,True
+2025,Grupos especiales,Indigencia,5.000000,0.016989,29431,True
+2025,Grupos especiales,ICBF,174.000000,0.591213,29431,True
+2025,Grupos especiales,Madres comunitarias,1.000000,0.003398,29431,True
+2025,Grupos especiales,Desmovilizados,4.000000,0.013591,29431,True
+2025,Grupos especiales,Centros psiquiátricos,50.000000,0.169889,29431,True
+2025,Grupos especiales,Víctimas de violencia,39.000000,0.132513,29431,True
+2025,Grupos especiales,Otros grupos,27979.000000,95.066427,29431,True

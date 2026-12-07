@@ -496,6 +496,38 @@
             font-weight: 700;
         }
 
+        .eda-fold > summary > h3 {
+            display: inline;
+        }
+
+        .eda-findings {
+            padding-left: 1.75rem;
+        }
+
+        .eda-findings > li {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #dce6eb;
+        }
+
+        .eda-findings h4 {
+            margin: 0 0 1rem;
+            font-size: 1.05rem;
+        }
+
+        .eda-findings dl {
+            margin: 0;
+        }
+
+        .eda-findings dt {
+            margin-top: .85rem;
+            font-weight: 700;
+        }
+
+        .eda-findings dd {
+            margin: .25rem 0 0;
+            line-height: 1.6;
+        }
+
         .table-scroll {
             overflow-x: auto;
             margin-top: .9rem;
@@ -1135,6 +1167,7 @@
     <script defer src="sir_coverage_lisa.js?v=20261122-annual-cap-100"></script>
     <script defer src="climate_lags.js?v=20261107-section-folders"></script>
     <script defer src="climate_robustness.js?v=20261107-section-folders"></script>
+    <script defer src="secondary.js?v=20261107-section-folders"></script>
 </head>
 <body>
 <header>
@@ -1170,8 +1203,8 @@
             <li><a href="#vaccine-comparison-title">9. Cobertura administrativa y dosis sobre población de referencia</a></li>
             <li><a href="#anomalies-title">10. Anomalías (O/E) y cobertura (p<sub>c</sub>)</a></li>
             <li><a href="#climate-lags-title">11. Clima y rezagos semanales</a></li>
-                        <td><a href="#climate-lags-title">Tabla, líneas y matriz climática</a>: referencia común 2008–2019, sensibilidad de tendencia, ACF y comprobación temporal con ajuste separado.</td>
-            <li><a href="#method-title">Datos y método</a></li>
+            <li><a href="#secondary-title">12. Análisis secundarios</a></li>
+            <li><a href="#eda-closing-title">13. Cierre ejecutivo del EDA</a></li>
         </ul>
     </nav>
     <!-- <p class="intro">En algunas series temporales se destacan tres hitos: introducción de la vacuna (2015) y del refuerzo
@@ -1198,12 +1231,12 @@
             <div>
 
                 <h3 id="cases-title">Notificaciones por año</h3>
-                <p class="intro">Suma anual de <code>casos_total</code> en la base integrada. El conteo nacional de 2007
+                <p class="intro">Suma anual de <code>casos_total</code> en la base integrada, por año epidemiológico de la fecha de notificación. El conteo nacional de 2007
                     es atípicamente bajo respecto de los años siguientes: 26.294 notificaciones. Esta anomalía se agrava
                     por la discrepancia con la cifra significativamente mayor reportada por el Instituto Nacional de Salud
                     (INS): 69.695 casos, según el <a
                             href="https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/PROTOCOLO%20VARICELA.pdf">documento
-                        oficial de vigilancia de varicela (PDF)</a>. El rombo morado marca esa cifra de 2007 únicamente cuando
+                        oficial de vigilancia de varicela (PDF)</a>, sección 5.1.2, p. 4. El rombo morado marca esa cifra de 2007 únicamente cuando
                     se selecciona el conjunto nacional.</p>
                 <div class="chart" id="chart-cases" role="img"
                      aria-label="Gráfico de barras de notificaciones anuales de varicela, con 2007 destacado y la cifra del documento oficial marcada"></div>
@@ -1234,7 +1267,10 @@
                 </ul>
                 <br>
                 <p>Esta tasa usa las notificaciones de varicela del evento 831 de Sivigila (INS) contenidas en la base
-                    integrada y la población anual. Describe lo registrado en esta fuente.</p>
+                    integrada y la población anual. Cada población municipal se cuenta una sola vez por año, sin sumar
+                    las repeticiones de las filas semanales del Parquet. Describe lo registrado en esta fuente.</p>
+                <p class="data-specifications">La procedencia de los CSV y los comandos para regenerarlos están en el
+                    <a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/data/README.md">README de datos</a>.</p>
                 <!--      </section>-->
 
             </div>
@@ -1291,6 +1327,35 @@
             La densidad es un promedio territorial, no una medida de hacinamiento. Ambas razones usan la población como parte del cálculo:
             su asociación descriptiva no demuestra un efecto causal de la densidad sobre la incidencia.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Datos municipales de densidad: Especificaciones de los datos</a>.</p>
+        <h3 id="territorial-reporting-title">Entidades representadas, registros de notificación y denominadores</h3>
+        <p>El panel geográfico incluye 1.122 entidades por año porque completa los códigos del MGN 2025.
+            Su presencia en una tabla o un mapa no significa que hayan registrado notificaciones ese año.
+            Este diagnóstico distingue los registros encontrados de los ceros usados para completar el panel.</p>
+        <div class="table-scroll">
+            <table>
+                <caption>Disponibilidad anual de registros y denominadores · 2008–2025</caption>
+                <thead><tr><th scope="col">Año</th><th scope="col">Entidades del panel</th>
+                    <th scope="col">Con registro de notificación</th><th scope="col">Sin registro: cero asignado</th>
+                    <th scope="col">Sin población válida para incidencia</th><th scope="col">Sin área válida para densidad</th></tr></thead>
+                <tbody id="territorial-reporting-table"><tr><td colspan="6">Cargando diagnóstico anual…</td></tr></tbody>
+            </table>
+        </div>
+        <p id="territorial-reporting-status" class="age-note" role="status"></p>
+        <ul class="notes">
+            <li><strong>Con registro:</strong> se encontró al menos una fila de notificaciones de la entidad en ese año.
+                Esto no demuestra que la notificación haya sido continua ni que la vigilancia sea completa.</li>
+            <li><strong>Cero asignado:</strong> no se encontró una fila de notificaciones de la entidad y se usó cero
+                para completar un año con información nacional. Es una convención del análisis: no demuestra ausencia
+                de casos ni permite distinguirla de una falta de notificación.</li>
+            <li><strong>Denominadores no válidos:</strong> la población o el área está ausente o no es positiva.
+                Sin población válida no se calcula la incidencia; sin área válida no se calcula la densidad.
+                Estas columnas pueden coincidir con cualquiera de las dos categorías de registro y no deben sumarse a ellas.</li>
+        </ul>
+        <p class="age-note">«Con registro» y «cero asignado» suman el universo del panel de cada año.
+            Se conserva la geografía MGN 2025 para todos los años; los cambios territoriales pueden afectar los denominadores históricos.
+            Estos conteos describen disponibilidad en los archivos analizados, no suficiencia ni representatividad de la vigilancia.
+            No se dispone de notificación negativa para identificar con certeza los ceros verdaderos.</p>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">Panel de registros y denominadores: Especificaciones de los datos</a>.</p>
         <div>
             <!--      <section class="panel" aria-labelledby="annual-findings-title">-->
             <h3 id="annual-findings-title">Conclusiones de las series anuales · Colombia</h3>
@@ -2284,6 +2349,12 @@
             denominador, la unidad aparece en gris. Los límites de 2025 se aplican a todos los años y la escala de
             colores es fija. Mapiripana (código histórico 94663) es un centro poblado de Barrancominas y fue un área no municipalizada,
             no un municipio independiente. Se representa dentro de Barrancominas (94343), incluyendo su población histórica en los denominadores.</p>
+        <p id="historical-population-title" class="age-note">En la fuente, ambos territorios tienen población separada hasta 2019. En 2008, el denominador de Barrancominas es
+            5.159 + 1.055 = <strong>6.214 habitantes</strong>. Desde 2020, Mapiripana tiene población cero en todos los grupos de edad:
+            se conserva la población que ya figura en Barrancominas, sin duplicarla. Para calcular las tasas del mapa, las poblaciones de ambos territorios se agrupan de la misma forma que sus notificaciones.
+            Esta regla también se aplica a cada grupo de edad en los análisis posteriores, antes de seleccionar los municipios que se muestran.
+            Así, los conteos y sus denominadores corresponden siempre al mismo territorio. Los archivos de población originales se conservan.</p>
+        <p><a href="data_processed/anomalias_cobertura/age_standardized_sir_municipal_periods.metadata.json" download>Reglas de homologación de la población por edad (JSON)</a>.</p>
         <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/heterogeneidad_espacial/README_spatial_series.md">Incidencia notificada de varicela: Especificaciones de los datos</a>.</p>
         <h3 class="component-title" id="moran-lisa-title">Moran global y clústeres LISA municipales por período</h3>
         <p class="intro">La <strong>I de Moran global</strong> resume si las tasas municipales cercanas son parecidas
@@ -3238,24 +3309,393 @@
 
     </section>
 
-    <section class="panel" aria-labelledby="method-title">
-        <h2 id="method-title">Datos y método</h2>
-        <p>El numerador suma notificaciones del evento 831 por año epidemiológico reportado. El denominador suma una vez
-            la población anual de todos los municipios del archivo de población local; no se suma la población repetida
-            en las filas semanales del Parquet.</p>
-        <p>El valor de 2007 de la base es 43.254 registros menor que los 69.695 casos informados en el <a
-                href="https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/PROTOCOLO%20VARICELA.pdf">documento
-            oficial de vigilancia de varicela (PDF)</a>, aproximadamente un 62 %. El contraste motiva excluir 2007 del
-            análisis principal, pero no identifica la causa de la diferencia.</p>
-        <ul class="notes">
-            <li>La procedencia de los CSV y los comandos para regenerarlos están en el <a
-                        href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/data/README.md">README
-                    de datos</a>.
-            </li>
-            <li><a href="https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/PROTOCOLO%20VARICELA.pdf">Documento
-                oficial de vigilancia de varicela (PDF)</a>, sección 5.1.2, p. 4: 69.695 casos en 2007.
-            </li>
-        </ul>
+
+
+    <section class="panel" aria-labelledby="secondary-title">
+        <h2 id="secondary-title">12. Análisis secundarios</h2>
+        <p>Estas series complementan las tasas y los patrones espaciales anteriores. Usan las
+            notificaciones de 2008–2025 por año de notificación y la población municipal anual,
+            contada una sola vez por municipio. Las cifras corresponden a los casos notificados a Sivigila.
+            Las diferencias entre territorios o años pueden deberse a cambios en la enfermedad,
+            en el acceso a los servicios de salud o en la forma de registrar y notificar los casos.
+            La tabla de seguimiento espacial ya resume medianas municipales de demora &gt;7 días,
+            notificación fuera del municipio de residencia y proporción de menores de 15 años;
+            aquí se examina su contexto temporal y se añaden resultados de severidad y área.</p>
+
+        <h3>Hospitalizaciones registradas</h3>
+        <p>Se muestran la cantidad anual de notificaciones con hospitalización, su tasa por 100.000
+            habitantes (<em>hospitalizados / población × 100.000</em>) y su proporción por 100
+            notificaciones (<em>hospitalizados / casos notificados × 100</em>). Esta última depende
+            también de cuántos casos se detectan y notifican; no mide por sí sola la gravedad clínica.
+            Las casillas muestran u ocultan cada grupo de edad en las tres gráficas. En cada línea
+            por edad, los denominadores corresponden a ese grupo. «Todos» incluye registros sin edad interpretable.</p>
+        <fieldset id="secondary-hospital-age-options" class="secondary-age-options">
+            <legend>Grupos de edad visibles en hospitalizaciones</legend>
+        </fieldset>
+        <div class="severity-chart-grid">
+            <div class="severity-count"><h4>Cantidad</h4><div id="secondary-hospital-count" class="chart" role="img"
+                 aria-label="Cantidad anual de hospitalizaciones por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Por población</h4><div id="secondary-hospital-pop" class="chart" role="img"
+                 aria-label="Hospitalizaciones por 100.000 habitantes, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Entre notificaciones</h4><div id="secondary-hospital-case" class="chart" role="img"
+                 aria-label="Hospitalizaciones por 100 notificaciones, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+        </div>
+
+        <h3>Fallecimientos registrados</h3>
+        <p>Se usan los registros cuya condición final figura como fallecido en Sivigila. Se muestran
+            cantidad anual, fallecimientos por 100.000 habitantes y fallecimientos por 100
+            notificaciones, con los mismos denominadores anteriores. Esta marca no establece que
+            la varicela haya sido la causa de muerte; además, algunos registros carecen de condición
+            final conocida. Las casillas muestran u ocultan cada grupo en las tres gráficas, con denominadores
+            propios de cada grupo; «Todos» incluye registros sin edad interpretable.</p>
+        <fieldset id="secondary-death-age-options" class="secondary-age-options">
+            <legend>Grupos de edad visibles en fallecimientos</legend>
+        </fieldset>
+        <div class="severity-chart-grid">
+            <div class="severity-count"><h4>Cantidad</h4><div id="secondary-death-count" class="chart" role="img"
+                 aria-label="Cantidad anual de fallecimientos registrados por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Por población</h4><div id="secondary-death-pop" class="chart" role="img"
+                 aria-label="Fallecimientos registrados por 100.000 habitantes, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+            <div><h4>Entre notificaciones</h4><div id="secondary-death-case" class="chart" role="img"
+                 aria-label="Fallecimientos registrados por 100 notificaciones, por grupo de edad y total, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_severity_age.md">Hospitalizaciones y fallecimientos por edad: Especificaciones de los datos</a>.</p></div>
+        </div>
+
+        <h3>Cabecera y rural</h3>
+        <p>Las tasas anuales usan numeradores y poblaciones distintos: cabecera municipal
+            (<em>casos de cabecera / población de cabecera</em>) y rural (<em>casos de centro poblado
+            + rural disperso / población rural</em>), ambas por 100.000. Así se conserva la
+            definición rural del archivo de población.</p>
+        <div id="secondary-urban-rural" class="chart" role="img"
+             aria-label="Tasas anuales de notificación en cabecera y rural, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_annual.md">Series anuales de área de residencia y demora: Especificaciones de los datos</a>.</p>
+
+        <h3>Oportunidad de notificación</h3>
+        <p>La demora va del inicio de síntomas a la notificación y se desglosa en 0, 1–3, 4–7 y
+            más de 7 días. Las barras muestran el porcentaje de <strong>todas</strong> las
+            notificaciones; se añade «sin fecha o fecha inversa» para que el faltante sea visible.
+            En 2013, aproximadamente 58,7 % no tuvo fecha interpretable para esta demora, por lo que
+            los porcentajes de los otros intervalos requieren especial cautela.</p>
+        <div id="secondary-delay" class="chart" role="img"
+             aria-label="Distribución anual de la demora entre síntomas y notificación, 2008 a 2025">Cargando gráfico…</div>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_annual.md">Series anuales de área de residencia y demora: Especificaciones de los datos</a>.</p>
+
+        <details>
+            <summary>Desglose complementario: BAI, criterio diagnóstico, régimen, estrato y grupos especiales</summary>
+            <p>Seleccione un año y un grupo de variables. Cada porcentaje usa como denominador
+                todas las notificaciones de ese año. Las categorías no siempre cubren todos los
+                registros y los grupos especiales pueden superponerse; por ello sus porcentajes
+                no necesariamente suman 100 %. Fuente de notificación y estrato no tienen datos
+                clasificados antes de 2018; esos años se muestran como «Sin dato».</p>
+            <label for="secondary-year">Año</label>
+            <select id="secondary-year"></select>
+            <label for="secondary-dimension">Grupo de variables</label>
+            <select id="secondary-dimension"></select>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Categoría</th><th scope="col">Notificaciones</th>
+                        <th scope="col">% del total anual</th></tr></thead>
+                    <tbody id="secondary-breakdown-table"><tr><td colspan="3">Cargando desglose…</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+        <p class="data-specifications"><a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/analisis_secundarios/README_breakdown.md">Desglose complementario de las notificaciones: Especificaciones de los datos</a>.</p>
+
+        <h3>Conclusiones</h3>
+        <div class="secondary-conclusions">
+            <p>Las hospitalizaciones caen de 1.170 en 2019 a 419 en 2021 y se recuperan parcialmente hasta 691 en 2025.
+                Sin embargo, su peso entre las notificaciones aumenta del 1,74 % al 2,35 % entre 2019 y 2025,
+                porque el total de notificaciones disminuye más que las hospitalizaciones.</p>
+            <p>Los menores de un año presentan la mayor tasa de hospitalización por población en todos los años.
+                Entre las notificaciones de personas de 50 años o más, en cambio, la proporción hospitalizada
+                es especialmente alta y alcanza el 11,1 % en 2025, frente al 2,35 % del total.</p>
+            <p>Los fallecimientos registrados fluctúan sin un descenso continuo, con un máximo de 41 en 2011
+                y entre 7 y 19 anuales en 2022–2025. Las personas de 50 años o más reúnen 136 de los 366
+                registros del período completo, el 37 %, aunque representan solo el 1,9 % de las notificaciones.</p>
+            <p>La tasa de notificación en cabecera supera a la rural en los 18 años, entre 1,5 y 2 veces.
+                Ambas caen con fuerza en 2020–2021 y permanecen en 2025 por debajo de 2019,
+                por lo que la reducción reciente abarca los dos ámbitos de residencia.</p>
+            <p>La notificación entre uno y tres días desde los síntomas predomina en todos los años,
+                salvo en 2013, cuando el 58,7 % carece de fechas interpretables. La demora superior a siete días
+                aumenta del 14,4 % en 2015 al 19,5 % en 2022 y baja al 16,7 % en 2025,
+                todavía por encima del nivel de 2015.</p>
+            <p>El desglose complementario muestra un registro basado principalmente en el diagnóstico clínico,
+                que reúne al menos el 97,7 % de la clasificación inicial cada año. La notificación rutinaria
+                domina desde que hay datos de esa fuente, en 2018; en 2025 aporta el 88,2 %,
+                frente al 10,1 % de la búsqueda activa institucional.</p>
+        </div>
+    </section>
+    <section class="panel" aria-labelledby="eda-closing-title">
+        <h2 id="eda-closing-title">13. Cierre ejecutivo del EDA</h2>
+        <p class="intro">El EDA identifica patrones de la varicela notificada y las condiciones que debe representar
+            el modelo espacio-temporal. La síntesis conecta las preguntas iniciales con la evidencia publicada y presenta variables candidatas para el modelo. Una asociación
+            descriptiva orienta una hipótesis; su efecto ajustado y su utilidad predictiva requieren evaluación posterior.</p>
+
+        <details class="eda-fold">
+            <summary><h3>Preguntas e hipótesis: qué responde el EDA</h3></summary>
+            <p>Síntesis de hallazgos, alcance y preguntas pendientes</p>
+            <ol class="eda-findings">
+                <li>
+                    <h4>¿La serie histórica es comparable desde 2007?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Comparabilidad parcial: el análisis principal de notificaciones comienza en 2008.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#year-total">Series anuales</a>: 26.294 notificaciones en la base de 2007
+                            (<a href="data_processed/varicela_totales_por_anio/annual_series_2007_2025.csv">serie anual nacional, fila 2007</a>;
+                            <a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md#origen-de-los-datos">fuente y método de agregación</a>),
+                            frente a 69.695 casos notificados según el
+                            <a href="https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/PROTOCOLO%20VARICELA.pdf#page=4">Instituto Nacional de Salud, <cite>Protocolo de vigilancia de varicela</cite> (2010), sección 5.1.2, p. 4</a>.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>No se ha determinado por qué el conteo de la base es menor que el publicado por el INS. Por esa incertidumbre, 2007 se excluye del análisis principal de notificaciones para evitar interpretar la diferencia como un cambio real en la ocurrencia de varicela. El mapa climático sí puede mostrar 2007: describe condiciones climáticas con datos de otras fuentes, sin utilizar el conteo de notificaciones de ese año.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Cambió el nivel de notificación después de la vacunación y durante la pandemia?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Sí, descriptivamente: descenso en 2017–2019, caída marcada en 2020–2021 y recuperación parcial posterior.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>Las <a href="#year-total">series nacionales de conteos y tasas anuales</a> muestran
+                            un descenso de 111.930 notificaciones en 2016 a 86.752 en 2017, 74.860 en 2018 y 67.239 en 2019.
+                            Durante la pandemia, el conteo baja a 18.645 en 2020 y 14.079 en 2021.
+                            Después aumenta respecto de 2021, aunque con fluctuaciones: 22.685 en 2022, 31.699 en 2023,
+                            24.894 en 2024 y 29.431 en 2025. Cada uno de estos cuatro años queda por debajo de las
+                            67.239 notificaciones de 2019. Las tasas también permanecen por debajo de la de 2019
+                            (136,48 por 100.000 habitantes): 43,93 en 2022, 60,82 en 2023, 47,31 en 2024 y 55,47 en 2025.
+                            Fuente: <a href="data_processed/varicela_totales_por_anio/annual_series_2007_2025.csv">serie anual nacional (CSV), filas 2016–2025</a>;
+                            <a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README_annual_series.md">documentación de fuentes, agregación y cálculo de tasas</a>.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>El descenso de 2017–2019 ocurre después de la introducción de la vacuna, pero esa secuencia temporal no basta para atribuirlo a la vacunación ni para estimar su efecto. La caída adicional de 2020–2021 coincide con la pandemia: en esos dos años, la reducción de las notificaciones puede reflejar tanto una menor transmisión por cambios en el contacto entre personas como una menor detección y notificación por cambios en el acceso a la atención y en la vigilancia. En 2022–2025, los conteos y las tasas siguen por debajo de 2019, pero esa comparación tampoco permite establecer por qué no recuperan el nivel previo. Cada etapa requiere evaluar sus posibles explicaciones; las series descriptivas, por sí solas, no permiten separar ni cuantificar sus efectos.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿La densidad poblacional aporta una explicación clara de la incidencia?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>La comparación visual sugiere que los municipios más densos tienden a registrar más notificaciones, pero la relación es menos clara al comparar las tasas por 100.000 habitantes. Por tanto, la densidad por sí sola no ofrece una explicación suficiente de las diferencias de incidencia entre municipios. Puede evaluarse como una covariable del modelo, pero todavía no se ha comprobado si mejora las estimaciones o las predicciones al considerar otras variables.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>En los <a href="#population-density-title">dos gráficos de dispersión municipal, con selector de año para 2008–2025</a>, cada punto representa un municipio: el primero compara densidad con número de notificaciones y el segundo, con notificaciones por 100.000 habitantes. En este último se observan tasas altas también en municipios de baja o media densidad y tasas diferentes entre municipios con densidades similares. Esa dispersión sustenta la interpretación visual de una relación poco marcada; no equivale a una estimación de su magnitud mediante un coeficiente de correlación o un modelo ajustado. Véanse las <a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/varicela_totales_por_anio/README.md">fuentes y reglas de cálculo del panel municipal</a>.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>La densidad divide la población entre el área municipal; la incidencia notificada divide las notificaciones entre la población y multiplica por 100.000. Como ambas medidas usan la población, su relación debe interpretarse teniendo en cuenta esa dependencia matemática. Además, la densidad es un promedio de todo el municipio: no describe cuántas personas conviven en una vivienda ni la frecuencia de sus contactos. Estos gráficos no permiten concluir que una mayor densidad cause una mayor incidencia. Si se incorpora al modelo, habrá que comprobar si aporta información adicional a la población y a las demás covariables, y si mejora la predicción en datos reservados.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿El riesgo notificado y su evolución son iguales entre edades?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>No. Los menores de cinco años presentan las tasas de notificación más altas, y el peso relativo de los grupos de edad en el total de notificaciones cambia a lo largo del período. Esto distingue dos aspectos: la frecuencia de notificación respecto de la población de cada edad y la proporción de las notificaciones que aporta cada grupo.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#age-title">Series de conteos, tasas y composición por edad</a>: el grupo de 1–4 años alcanza 975 notificaciones por 100.000 habitantes de esa edad en 2014. La población de 5–14 años pasa de 7,78 millones en 2017 a 8,35 millones en 2018, en el empalme de dos series del DANE: la retroproyección de 2005–2017 y la serie de estimaciones y proyecciones de 2018–2042. Ambas se basan en el Censo Nacional de Población y Vivienda de 2018, según la <a href="https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion">documentación del DANE</a>. El salto coincide con ese empalme; su causa específica requiere revisar la compatibilidad de las versiones y su integración.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Los conteos y las proporciones no bastan para comparar edades: las tasas deben calcularse con la población de cada grupo. El salto poblacional de 2017–2018 puede modificar la tasa de 5–14 años sin un cambio equivalente en las notificaciones, por lo que falta comprobar cuánto dependen las conclusiones de esa discontinuidad. Además, la cobertura vacunal de una cohorte no permite conocer la inmunidad de los demás grupos ni atribuir a la vacunación los cambios observados por edad.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Cambió el peso relativo de las edades y qué se observó en menores de un año?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>La incidencia notificada de 15–49 años ganó peso frente a la de 1–4 años, que siguió siendo mayor. En menores de un año, el descenso se observa con claridad en 2022–2025.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>La mediana de la razón de incidencias de 15–49 frente a 1–4 años pasó de 0,17 en 2008–2014 a 0,22 en 2015–2025. En menores de un año, las medianas fueron 570, 571 y 163 por 100.000 en 2008–2014, 2015–2019 y 2022–2025, respectivamente. <a href="#age-shift-title">Análisis de la distribución por edad</a></dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Los cambios son compatibles con una menor exposición infantil. Las notificaciones no permiten atribuirlos a la vacunación ni confirmar protección indirecta.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Existe una estacionalidad común y estable en todo el país?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Hay ciclos estacionales, pero la intensidad de los aumentos y la semana del pico varían entre territorios y períodos. Una misma pauta nacional no describe por igual a todo el país.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#seasonality-title">Estacionalidad y gradiente latitudinal</a>: el orden en que los territorios alcanzan sus picos cambia entre años. Al <a href="#seasonal-sensitivity-title">suavizar las series con ventanas de 3, 5 y 9 semanas</a>, algunos picos se desplazan más de cuatro semanas. La comparación trata el calendario como un ciclo: diciembre y enero son semanas próximas.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>La fecha del pico depende del territorio, del año y del suavizado utilizado. Una curva nacional puede ocultar esas diferencias; la coincidencia de picos con ciertas condiciones climáticas no demuestra que el clima los cause.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Las tasas municipales presentan agrupamiento espacial?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Sí. Con las vecindades evaluadas, los municipios cercanos tienden a presentar tasas similares. Sin embargo, la identificación de agrupaciones locales de tasas altas depende de cuántos vecinos se incluyan.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#moran-lisa-title">Moran y LISA</a>: el índice global de Moran es positivo, con p = 0,0001 en los cuatro períodos. Este valor p indica que, al redistribuir aleatoriamente las tasas entre municipios bajo la hipótesis de ausencia de asociación espacial, sería muy poco frecuente obtener un agrupamiento tan marcado como el observado. Con ocho vecinos, ningún grupo HH (tasa alta rodeada de tasas altas) conserva significación tras corregir las múltiples pruebas locales en 2020–2021 ni 2022–2025; con doce vecinos, 15 municipios sí la conservan en 2022–2025.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Moran global evalúa el patrón del conjunto; LISA identifica agrupaciones concretas. Puede haber agrupamiento global sin municipios HH significativos tras el ajuste. Aunque el agrupamiento sea estadísticamente significativo, estos análisis no permiten concluir que exista transmisión entre municipios.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Son suficientes modelos independientes para cada municipio?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>En muchos municipios hay pocas semanas con notificaciones, lo que dificulta estimar un modelo usando solo su propia serie. Esto justifica evaluar modelos que compartan información entre municipios, sin asegurar todavía que sean superiores.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#anomalies-title">Diagnóstico de ceros</a>: en 2008–2014, la mediana del porcentaje municipal de semanas sin notificaciones es 83,8 %. Además, 719 entidades tienen al menos 26 semanas del calendario cuyos tres cuartiles, calculados entre años, son cero: la escasez se repite en numerosas semanas.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Si se esperan pocas notificaciones por semana, muchos ceros pueden ser normales. Tras ajustar la población, las covariables y los patrones espaciales y temporales, debe comprobarse si hay más ceros de los esperados (inflación de ceros) o mayor variabilidad de la esperada (sobredispersión). El porcentaje de ceros, por sí solo, no determina qué modelo usar.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿De dónde sale el corte de cobertura de 92,9 % y cómo debe interpretarse?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Proviene de un escenario teórico de vacunación y se usa como referencia descriptiva para comparar municipios.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>Con un R₀ aproximado de 6,86, el escenario calcula una fracción inmune crítica de 85,4 %. Si se supone una protección del 92 % frente a la infección, la cobertura teórica es 92,9 %. <a href="#r0-age-proxy-title">Escenario prevacunal de R₀</a></dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>El cálculo aproxima R₀ con la edad al notificar y usa la efectividad frente a varicela clínica como aproximación hipotética de la protección frente a infección. Validar una meta de cobertura para Colombia requeriría evidencia adicional.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Los municipios con menor cobertura presentan una evolución distinta de incidencia?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Los municipios con menor y mayor cobertura reciente de refuerzo muestran reducciones relativas medianas muy parecidas al comparar 2015–2019 con 2022–2025. Esta comparación no identifica una diferencia clara entre los dos grupos.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#coverage-evolution-conclusion">Grupos de cobertura de refuerzo: menor de 92,9 % y mayor o igual a 92,9 %</a>. La razón entre la incidencia de 2022–2025 y la de 2015–2019 tiene medianas de 0,322 y 0,321, respectivamente: reducciones de 67,8 % y 67,9 %. La correlación de Spearman entre cobertura y razón de cambio es ≈ −0,001, sin una tendencia monotónica apreciable.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Los grupos se forman con la cobertura de 2022–2025 y se comparan retrospectivamente; no representan grupos definidos antes del cambio. Las medianas similares no prueban equivalencia ni ausencia de efecto vacunal. Los municipios con incidencia inicial cero no tienen una razón de cambio calculable.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿La cobertura administrativa y la razón dosis/población miden lo mismo?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>No son medidas intercambiables: relacionan las dosis con denominadores distintos. Cambian tanto el porcentaje obtenido como el orden de los municipios según su cobertura; por eso se comparan sus medias, medianas y dispersión.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#vaccine-comparison-findings-title">Comparación de 2025, con 1.121 entidades emparejadas por dosis</a>: para primera dosis, la media municipal es 90,28 % con el denominador administrativo y 64,77 % con la población de 1 año. Para refuerzo, es 89,22 % y 68,70 %, respectivamente, usando población de 5 años en la segunda medida.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Son promedios de porcentajes municipales, no coberturas nacionales. Dividir las dosis anuales de refuerzo entre la población de 5 años no mide directamente su protección ni permite aplicar el corte administrativo de 92,9 %. El cruce con SIR mantiene la cobertura administrativa y el rezago de un año ya aplicado.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Un gran aumento porcentual basta para priorizar un municipio?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Conviene revisar el cambio relativo junto con el número de notificaciones y el tamaño de la población. Una tasa inicial muy baja puede producir un porcentaje alto con pocos casos.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>De los 49 municipios señalados para revisión, 14 suman como máximo 10 notificaciones en 2024–2025. En Alejandría, el indicador pasó del 5.130 % de su tasa basal al 1.083 % con suavizado nacional y al 1.492 % con suavizado por vecinos. <a href="#municipal-priority-title">Municipios para revisión</a> y <a href="#eb-smoothing-title">suavizado de tasas</a></dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>El suavizado atenúa extremos y cambia el orden de los municipios. En este análisis, la lista de revisión conserva los mismos municipios. Confirmar un brote requiere información adicional.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿La cobertura vacunal explica por sí sola por qué algunos municipios registran más notificaciones de las esperadas?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>No se observa una relación simple en la que una mayor cobertura corresponda siempre a un menor exceso de notificaciones. Además, clasificar los municipios como de cobertura baja o alta depende del umbral elegido.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#sir-coverage-lisa-title">Cruce espacial con cobertura administrativa</a>: en 2022–2025 se incluyen 1.102 municipios, tras limitar cada cobertura anual a 100 %. De ellos, 267 tienen SIR ≥ 1 y cobertura menor de 92,9 %, y 90 tienen SIR ≥ 1 y cobertura mayor o igual al corte. Sin dividir en grupos, la correlación de Spearman entre cobertura y SIR es +0,190: positiva y débil.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>El SIR compara las notificaciones observadas con las esperadas según la referencia de cada período; no permite comparar directamente la incidencia absoluta entre etapas. La asociación entre indicadores municipales no estima la eficacia de la vacuna en las personas. Para el cruce, los valores anuales superiores a 100 % se limitan antes de promediar. Esto afecta a 474 municipios (43,0 %), que representan el 16,2 % de las personas-año y el 15,3 % de las notificaciones. Se conserva el valor original junto con la marca de ajuste y los valores faltantes, negativos o no finitos se tratan como ausentes. El tope deja abierta la causa de los porcentajes superiores a 100 %. <a href="https://github.com/thesis-varicella-colombia/exploratory-analysis/blob/main/docs/data_processed/sir_cobertura_lisa/README_data.md#preparación-y-reglas-del-cruce">Refuerzo 2022–2025</a>.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Menos notificaciones implican un Rₜ sostenidamente inferior a 1 y cuándo puede interpretarse a escala municipal?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>A escala nacional, Rₜ siguió oscilando alrededor de 1 pese a la caída de las notificaciones. A escala municipal, Rₜ se usa como resultado complementario y solo se interpreta en tramos con incertidumbre suficientemente acotada según el criterio exploratorio. Para distinguir crecimiento de descenso, también se revisa si su intervalo queda por encima o por debajo de 1.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>El promedio nacional bajó de unas 248 notificaciones diarias en 2008–2014 a 74 en 2022–2025. Las series de Rₜ por notificación y por síntomas volvieron a superar 1 en algunos tramos. <a href="#rt-title">Series nacionales de Rₜ</a>. <a href="#rt-scope-conclusion">Balance municipal por fecha de notificación, 2022–2025</a>: con el criterio intermedio de precisión, en 1.001 de las 1.122 entidades, el criterio no se cumple en ningún día del período evaluado. Solo siete lo cumplen durante al menos la mitad de los 1.463 días evaluados; disponer de una estimación diaria no garantiza que sea precisa.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Esta limitación de Rₜ no excluye municipios del análisis de conteos o tasas ni demuestra vigilancia deficiente. Los intervalos dependen de los supuestos del cálculo y las ventanas solapadas comparten datos. Si Rₜ pasa a ser un resultado principal, debe evaluarse su sensibilidad a la distribución previa, la ventana y el intervalo serial.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Clima y notificación se asocian con rezagos de 0–4 semanas?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Las asociaciones cambian según la variable climática, el territorio, el período y las semanas de desfase. No aparece un único rezago de 0–4 semanas que describa todas las relaciones.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#climate-lags-title">Tabla, líneas y matriz climática</a>: se comparan las asociaciones para rezagos de 0–4 semanas con una referencia común de 2008–2019. Se revisa su sensibilidad al tratamiento de la tendencia, la autocorrelación (dependencia entre semanas) y una comprobación temporal con ajuste separado.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>El aporte del clima, una vez consideradas otras variables, no es uniforme. La evaluación usa clima observado y años ya explorados; no demuestra causalidad, un rezago universal ni el desempeño que se obtendría al predecir con clima futuro desconocido.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿La presencia de 1.122 entidades en el panel demuestra notificación completa?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>No. Las 1.122 entidades aparecen porque el panel completa el universo geográfico, incluso cuando no encuentra registros. En esos casos asigna ceros por convención, lo que permite construir el panel pero no acredita notificación completa.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#territorial-reporting-title">Diagnóstico anual de registros y denominadores</a>: entre 2008 y 2025, solo 756–1.038 entidades tienen algún registro en cada año. La tabla separa entidades con registros, entidades con ceros asignados y entidades sin población o área válidas para calcular tasas o densidad.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Un cero asignado no permite distinguir ausencia de casos de falta de notificación. A su vez, encontrar algún registro anual no demuestra que se haya notificado durante todas las semanas ni que los datos representen todos los casos del territorio.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿Las hospitalizaciones y los fallecimientos registrados siguen el mismo patrón que las notificaciones?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Los patrones difieren. Las hospitalizaciones bajaron en número, pero aumentaron como proporción de las notificaciones. Los fallecimientos registrados fluctuaron sin un descenso continuo.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd>Las hospitalizaciones pasaron de 1.170 en 2019 a 691 en 2025, mientras su proporción subió de 1,74 % a 2,35 %. Entre 2008 y 2025, los menores de un año reunieron 36 de los 366 fallecimientos registrados (9,8 %), frente al 4,6 % de las notificaciones. En las personas de 50 años o más, esas proporciones fueron 37,2 % (136 de 366) y 1,9 %, respectivamente. <a href="#secondary-title">Análisis secundarios</a> y <a href="data_processed/analisis_secundarios/secondary_hospital_age_2008_2025.csv">datos por edad</a>.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>La proporción hospitalizada se calcula entre casos notificados. Sivigila registra por separado la condición final y la causa básica de muerte. El EDA cuenta los casos de varicela notificados con condición final «fallecido». Determinar si la varicela causó o contribuyó a la muerte requiere revisar cada caso. En 2020, por ejemplo, el INS revisó 12 registros con condición final «fallecido», aceptó 10 y descartó dos. <a href="https://www.ins.gov.co/conocenos/sig/SIG/MNL-R02.4000-002.pdf#page=58">Manual de Sivigila</a> e <a href="https://www.ins.gov.co/buscador-eventos/Informesdeevento/VARICELA_2020.pdf#page=12">informe de varicela del INS de 2020</a>.</dd>
+                    </dl>
+                </li>
+                <li>
+                    <h4>¿La vigilancia y el área de residencia pueden modificar los patrones?</h4>
+                    <dl>
+                        <dt>Respuesta del EDA</dt>
+                        <dd>Sí. Las tasas difieren entre cabecera y área rural, y la disponibilidad de fechas para medir la demora varía entre años. Estas diferencias deben considerarse al interpretar los patrones territoriales y temporales.</dd>
+                        <dt>Evidencia verificable</dt>
+                        <dd><a href="#secondary-title">Análisis secundarios</a>: la tasa de notificación en cabecera supera a la rural en los 18 años analizados. En 2013, el 58,7 % de las notificaciones carece de fechas interpretables para calcular el tiempo entre síntomas y notificación.</dd>
+                        <dt>Alcance y límite</dt>
+                        <dd>Estas diferencias no permiten separar exposición al contagio, acceso a la atención y detección por la vigilancia.</dd>
+                    </dl>
+                </li>
+            </ol>
+        </details>
+
+        <details class="eda-fold">
+            <summary><h3>Variables potenciales para el modelo</h3></summary>
+            <p>El EDA aporta razones para probar estas variables. Su asociación ajustada y su significancia se evaluarán al ajustar
+                el modelo. También podrán explorarse variables que el EDA no analizó.</p>
+            <ol class="eda-findings">
+                <li>
+                    <h4>Población municipal</h4>
+                    <p>Los municipios tienen tamaños distintos. La población representa cuántas personas están expuestas y permite interpretar los conteos semanales.</p>
+                </li>
+                <li>
+                    <h4>Densidad poblacional</h4>
+                    <p>La relación con la tasa de notificación es débil en los gráficos. Puede probarse si la densidad aporta información adicional al considerar el tamaño de la población.</p>
+                </li>
+                <li>
+                    <h4>Grupo de edad</h4>
+                    <p>Las tasas son más altas en menores de cinco años y el peso de los grupos de edad cambia con el tiempo.</p>
+                </li>
+                <li>
+                    <h4>Cobertura de primera dosis y de refuerzo</h4>
+                    <p>Las coberturas varían entre municipios. La cobertura administrativa y las razones de dosis sobre población de referencia permiten explorar la asociación con las notificaciones desde denominadores distintos.</p>
+                </li>
+                <li>
+                    <h4>Semana epidemiológica y período</h4>
+                    <p>Los picos se repiten en el año, pero su momento varía entre territorios. Los indicadores de período permiten explorar cambios entre las etapas de vacunación y pandemia.</p>
+                </li>
+                <li>
+                    <h4>Ubicación y vecindad municipal</h4>
+                    <p>Los municipios vecinos tienden a presentar tasas similares, lo que motiva evaluar si la ubicación aporta información sobre los conteos.</p>
+                </li>
+                <li>
+                    <h4>Temperatura, precipitación y humedad</h4>
+                    <p>Las asociaciones con las notificaciones varían según el territorio y el rezago. Pueden explorarse las condiciones de la misma semana y de hasta cuatro semanas antes.</p>
+                </li>
+                <li>
+                    <h4>Área de residencia</h4>
+                    <p>Las tasas notificadas en cabecera superan a las rurales en los 18 años analizados.</p>
+                </li>
+                <li>
+                    <h4>Indicadores de vigilancia</h4>
+                    <p>La disponibilidad de registros y fechas, así como la demora de notificación, varían entre territorios o años y pueden influir en los conteos observados.</p>
+                </li>
+            </ol>
+        </details>
     </section>
 </main>
 

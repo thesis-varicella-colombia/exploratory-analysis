@@ -163,6 +163,54 @@ La [documentación de población del repositorio de origen](https://github.com/t
 La [ficha técnica local](INTEGRATED_DATASETS.md) documenta las 141 columnas, tipos, unidad de observación, uniones, cobertura y diferencias de calendario entre las tres variantes. Los gráficos publicados usan `notification` y se limitan a 2007–2025 porque la serie local de población termina en 2025.
 La variante `symptom` conserva 1.195.823 casos, 55.701 menos que `notification` (4,45 %). Permite comparar series agregadas por semana de inicio de síntomas, pero no identifica pares transmisor–caso secundario y no permite estimar la distribución del intervalo serial.
 
+## Análisis secundarios y cierre
+
+[`generate_secondary_analysis.py`](../scripts/generate_secondary_analysis.py) genera las series
+anuales de hospitalización, fallecimientos registrados, cabecera/rural y oportunidad de notificación y el desglose
+complementario para 2008–2025:
+
+```bash
+.venv/bin/python scripts/generate_secondary_analysis.py
+```
+
+Lee los conteos de la variante `notification` y suma una sola vez la población anual
+de cada municipio. `hospitalizaciones_por_100k` divide los registros con `PAC_HOS=1`
+por población total; `hospitalizaciones_por_100_casos` los divide por todas las
+notificaciones. `casos_fallecidos` cuenta registros con condición final fallecido
+(`CON_FIN=2`); `fallecimientos_por_100k` y `fallecimientos_por_100_casos`
+usan esos mismos denominadores. La condición final no identifica la causa de
+muerte y algunos registros tienen condición desconocida. Las tasas de cabecera y rural usan sus respectivas poblaciones;
+la categoría rural suma centro poblado y rural disperso. El desglose de demora
+usa todas las notificaciones como denominador e incluye fechas faltantes o
+inversas, particularmente numerosas en 2013. El CSV complementario da conteos
+y porcentajes del total anual para fuente de notificación (incluida BAI),
+clasificación inicial, ajuste, régimen, estrato y grupos especiales. Los grupos
+especiales pueden superponerse y las categorías de otras dimensiones pueden
+estar incompletas. Los campos originales de fuente de notificación y estrato
+están vacíos en 2008–2017; sus categorías se marcan como no disponibles en vez
+de presentar ceros. Salidas:
+[`secondary_annual_2008_2025.csv`](../docs/data_processed/analisis_secundarios/secondary_annual_2008_2025.csv) y
+[`secondary_breakdown_2008_2025.csv`](../docs/data_processed/analisis_secundarios/secondary_breakdown_2008_2025.csv).
+
+Las series por edad de hospitalización y fallecimientos registrados usan
+[`generate_hospital_age_series.py`](../scripts/generate_hospital_age_series.py):
+
+```bash
+.venv/bin/python scripts/generate_hospital_age_series.py
+```
+
+El agregado semanal no cruza estos desenlaces con la edad. Este script lee los CSV
+individuales de [`sivigila/csv/`](sivigila/csv/), aplica las mismas exclusiones,
+homologaciones geográficas, fecha de notificación y conversión de edad que el
+procesamiento original, y verifica por año que casos, hospitalizaciones y
+fallecimientos registrados sumen exactamente los totales integrados. Para cada
+grupo etario, la tasa usa su
+población anual y la proporción usa sus notificaciones; los registros de edad
+desconocida permanecen en el total. La misma regla se aplica a los fallecimientos;
+el indicador procede de la condición final registrada, no de una causa de muerte
+atribuida a varicela. Salida:
+[`secondary_hospital_age_2008_2025.csv`](../docs/data_processed/analisis_secundarios/secondary_hospital_age_2008_2025.csv).
+
 ## Uso en los gráficos anuales
 
 `scripts/generate_annual_series.py` suma `casos_total` por año epidemiológico. Estas son **notificaciones**, no personas enfermas deduplicadas. El script divide ese total entre la suma de `poblacion_total` de **todos** los municipios del CSV anual y multiplica por 100.000. No suma la población integrada del Parquet: esta se repite en cada semana y solo está presente donde hubo notificaciones. La salida se llama *tasa anual de notificación por 100.000 habitantes* y describe lo registrado en la fuente procesada. El CSV de población contiene algunas filas con valor cero: se conservan en la suma y su cantidad se informa por año en `zero_population_entities`.
